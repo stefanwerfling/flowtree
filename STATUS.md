@@ -9,6 +9,9 @@
 - Step 4 done: SPI with in-memory defaults (`src/Spi/`: store, queue, routers, credentials/`Secret`), protocol schemas +
   `Protocol`/`StepResultCodec` (`src/Protocol/`), remote steps in the runtime (`call`/`execute` + `complete()`),
   `StepExecutor`, `ProcessEngine` (`src/Engine/`), `WorkerPool` (`flowtree/node`).
-- Next: step 5 (figtree `ClusterQueue`) / step 6 (flowtree-node server); open in flowtree: performance (split 1000 +
+- Step 5 done in figtree: `ClusterQueue` / `RedisClusterQueue` / `MemoryClusterQueue`.
+- Step 6 done in flowtree-node (uncommitted there): MariaDB `ProcessStore`, Redis lease + `ExecutionQueue` adapter,
+  AES-256-GCM vault, scrypt users + roles, REST/WS API, UI (bambooo + jsNGraph editor, live processes).
+- Next: step 7 (federation: registry, API keys, routing, remote executor); open in flowtree: performance (split 1000 +
   join 2.5–4 ms vs. target ≤ 1 ms), remote sub-workflows (schemas only). — `docs/runtime-api.md`, `docs/architecture.md`.
 - Details: `docs/porting.md` (file map, execution model, deviations).

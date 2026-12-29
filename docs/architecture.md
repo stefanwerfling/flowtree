@@ -184,6 +184,8 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
    token, a pre-signed URL) for one step to a trusted node — never the long-lived secret. Admin rule per credential.
 6. **At rest** (flowtree-node): envelope encryption — per-credential data keys encrypted with the node master key
    (rotatable data keys, as n8n moved to); external secret stores (Vault, env) as further `CredentialProvider`s.
+   Implemented so far (step 6, format `v1`): AES-256-GCM per value directly with the node key, credential id as AAD;
+   envelope keys + key rotation are still open (a `v2` value format can be added next to `v1`).
 7. **Optional payload encryption** for params in queue/store (Temporal-style codec), so Redis/DB only see
    ciphertext; the UI decodes through the owner node.
 
@@ -218,8 +220,8 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
 | 3a | flowtree | vts schemas (vtseditor); format v2 (`WorkflowDefinition`) + validator, converter format 1 ↔ 2 — **done** |
 | 3b | flowtree | handler API, compiler, token runtime (split/join, limits, stops, breakpoints, trace), basic entries — **done** |
 | 4 | flowtree | SPI + in-memory implementations (store, queue, router, credentials), `WorkerPool`, protocol types, `ProcessEngine` — **done** |
-| 5 | figtree | `ClusterQueue` on Redis Streams |
-| 6 | flowtree-node | server skeleton, MariaDB store, Redis queue, vault, REST/WS API from the protocol |
+| 5 | figtree | `ClusterQueue` on Redis Streams (`RedisClusterQueue`, `MemoryClusterQueue`) — **done** |
+| 6 | flowtree-node | server skeleton, MariaDB store, Redis queue, vault, REST/WS API from the protocol, UI — **done** |
 | 7 | flowtree-node | federation (registry, API keys, routing rules, remote executor) |
 | 8 | flowtree-node | plugin system for entries, UI |
 
