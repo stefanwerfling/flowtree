@@ -176,6 +176,25 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
   (`StepExecutor` has no abort signal yet), rate limits per peer, concurrency/offload/data-residency rules on top of
   `PlacementRouter`, remote sub-workflows, mTLS, key rotation; CSRF must stay off or exempt `/json/v1/federation/*`.
 
+### 5.6 Entry plugins (step 8)
+
+- **Contract in flowtree** (`src/Plugin/`): `EntryPlugin` (`getName`, `onEnable`, `onDisable`, `registerEntries(registry)`),
+  `EntryPluginBase`, `isEntryPlugin` (structural: a plugin may bring its own copy of flowtree). The manifest is the
+  `"flowtree"` key of the package.json (`EntryPluginManifest`, same fields as a figtree plugin definition); `main`'s
+  default export is constructed with `(info, host)`. Any TypeScript host can load plugins this way.
+- **flowtree-node** (`EntryPluginService`, `Plugins/EntryPluginHost`): scans the node_modules of the backend and the
+  project root with figtree's `PluginManager` (key `flowtree`, optional `distHash` check). Found plugins stay
+  **disabled** until an admin enables them (table `plugin`, page "Plugins") or `flowtree.plugins.enabled` lists them;
+  changes apply on the next start, so all workers of a node run the same entries. Every plugin registers into its own
+  registry first: a type + version that exists already (basic entries, another plugin) fails the plugin instead of
+  replacing a handler. Plugin entries appear in the editor palette (`EntryTypeInfo.plugin`), get their config form from
+  `configSchema`, and are announced to peers by the federation hello.
+- **Example** `flowtree-plugin-http` (workspace `plugins/http` of flowtree-node): `HttpRequest` entry with credential
+  slot `auth` (type `http-header`), response size limit, and a private-network guard (off per entry with
+  `allowPrivateNetwork`; DNS rebinding is not covered).
+- **Open**: plugins run in the node process with its rights (no sandbox; `WorkerPool` isolation per plugin would be the
+  next step), no runtime enable / disable, no install from the UI, no per-plugin settings page (`AUiPlugin`).
+
 ## 6. Credentials
 
 ### 6.1 What others do
@@ -241,7 +260,7 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
 | 5 | figtree | `ClusterQueue` on Redis Streams (`RedisClusterQueue`, `MemoryClusterQueue`) — **done** |
 | 6 | flowtree-node | server skeleton, MariaDB store, Redis queue, vault, REST/WS API from the protocol, UI — **done** |
 | 7 | flowtree-node | federation (registry, API keys, routing rules, remote executor) — **done** (see §5.5) |
-| 8 | flowtree-node | plugin system for entries, UI |
+| 8 | flowtree-node | plugin system for entries, UI — **done** (see §5.6) |
 
 ## 10. Decisions (2026-12-29)
 

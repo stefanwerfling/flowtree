@@ -15,6 +15,8 @@
 - Validation via vts `SchemaCompiler` (top-level schemas marked "Compiled" in vtseditor), 2–6× faster for valid data.
 - Step 7 done in flowtree-node (branch `feature/node-server`): federation — peers with encrypted keys per direction, HMAC-signed
   node API, hello exchange → `PeerDirectory` for the `PlacementRouter`, steps on peers with results posted back.
-- Next: step 8 (plugins); open: federation gaps (architecture §5.5), performance split/join (2.5–4 ms vs. ≤ 1 ms),
+- Step 8 done: entry plugin contract (`src/Plugin/`), in flowtree-node plugin host (disabled until enabled by an admin,
+  applies on restart), Plugins page, example `flowtree-plugin-http` (`HttpRequest`).
+- Next: open points of federation and plugins (architecture §5.5, §5.6), performance split/join (2.5–4 ms vs. ≤ 1 ms),
   remote sub-workflows. — `docs/runtime-api.md`, `docs/architecture.md`.
 - Details: `docs/porting.md` (file map, execution model, deviations).
