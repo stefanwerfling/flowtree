@@ -1,6 +1,6 @@
 # Status (as of 2026-12-29)
 
-- Format 1 layer (PHP original) fully ported; build, typecheck, lint and 90 tests pass. `dist/` built. **Not committed or pushed yet.**
+- Format 1 layer (PHP original) fully ported; build, typecheck, lint and 90 tests pass. `dist/` built and committed.
 - Only runtime dependency: `vts` (logictree removed 2026-12-29, foundation in `src/Core/`).
 - Step 3a done: vts schemas designed with vtseditor (`schemas/schema.json` → `src/Schemas/`, `npm run schemas`),
   format v2 `WorkflowDefinition` + `WorkflowDefinitionValidator`, `WorkflowConverter` format 1 ↔ 2 (`src/Model/`).
@@ -10,8 +10,11 @@
   `Protocol`/`StepResultCodec` (`src/Protocol/`), remote steps in the runtime (`call`/`execute` + `complete()`),
   `StepExecutor`, `ProcessEngine` (`src/Engine/`), `WorkerPool` (`flowtree/node`).
 - Step 5 done in figtree: `ClusterQueue` / `RedisClusterQueue` / `MemoryClusterQueue`.
-- Step 6 done in flowtree-node (uncommitted there): MariaDB `ProcessStore`, Redis lease + `ExecutionQueue` adapter,
+- Step 6 done in flowtree-node (branch `feature/node-server`): MariaDB `ProcessStore`, Redis lease + `ExecutionQueue` adapter,
   AES-256-GCM vault, scrypt users + roles, REST/WS API, UI (bambooo + jsNGraph editor, live processes).
-- Next: step 7 (federation: registry, API keys, routing, remote executor); open in flowtree: performance (split 1000 +
-  join 2.5–4 ms vs. target ≤ 1 ms), remote sub-workflows (schemas only). — `docs/runtime-api.md`, `docs/architecture.md`.
+- Validation via vts `SchemaCompiler` (top-level schemas marked "Compiled" in vtseditor), 2–6× faster for valid data.
+- Step 7 done in flowtree-node (branch `feature/node-server`): federation — peers with encrypted keys per direction, HMAC-signed
+  node API, hello exchange → `PeerDirectory` for the `PlacementRouter`, steps on peers with results posted back.
+- Next: step 8 (plugins); open: federation gaps (architecture §5.5), performance split/join (2.5–4 ms vs. ≤ 1 ms),
+  remote sub-workflows. — `docs/runtime-api.md`, `docs/architecture.md`.
 - Details: `docs/porting.md` (file map, execution model, deviations).

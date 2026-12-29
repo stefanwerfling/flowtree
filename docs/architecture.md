@@ -158,6 +158,24 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
 - Requests signed (HMAC over body + timestamp + nonce) on top of TLS; replay protection; optional mTLS.
 - A node only executes what it advertised; results are validated against the protocol schemas.
 
+### 5.5 Implementation (step 7, flowtree-node `backend/src/Federation/`)
+
+- **Peers** (table `peer`, admin page "Peers"): node id, URL, enabled, allowed entry types (null = all), TLS check,
+  one key per direction, both AES-256-GCM encrypted with the vault key (HMAC needs the plain key on both sides).
+- **Signature** (`FederationSigner`, `x-flowtree-*` headers): HMAC-SHA256 over `v1`, sender, receiver, timestamp,
+  nonce, method, path and SHA-256 of the JSON body; ±5 min window, nonces in Redis (`SET NX PX`).
+- **Announce**: `FederationHelloJob` (cron role, default every 15 s) posts the `NodeHello` to every enabled peer, the
+  answer is the peer's hello; every worker applies them via ClusterEvents. `PeerDirectory` lists this node (live
+  handlers, vault credential ids, labels, load) and the peers seen within `stale_ms` → `PlacementRouter` (credential
+  affinity, placement hints, load) + compiler capabilities.
+- **Steps**: fire and forget (`FederationRemoteExecutor.execute`), the token stops `remote`; the peer checks owner =
+  sender, allowed type, handler, concurrency (`max_running`), answers at once, runs the step with its `StepExecutor`
+  + vault and posts the `RemoteStepResult` back (retries 0 / 1 / 4 / 15 / 60 s); the owner checks executing node =
+  sender and calls `ProcessEngine.complete()`. A rejected send stops the token `error` (retry / error port apply).
+- **Open**: a lost result leaves the token `remote` (needs an owner-side deadline), cancel only drops the result
+  (`StepExecutor` has no abort signal yet), rate limits per peer, concurrency/offload/data-residency rules on top of
+  `PlacementRouter`, remote sub-workflows, mTLS, key rotation; CSRF must stay off or exempt `/json/v1/federation/*`.
+
 ## 6. Credentials
 
 ### 6.1 What others do
@@ -222,7 +240,7 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
 | 4 | flowtree | SPI + in-memory implementations (store, queue, router, credentials), `WorkerPool`, protocol types, `ProcessEngine` — **done** |
 | 5 | figtree | `ClusterQueue` on Redis Streams (`RedisClusterQueue`, `MemoryClusterQueue`) — **done** |
 | 6 | flowtree-node | server skeleton, MariaDB store, Redis queue, vault, REST/WS API from the protocol, UI — **done** |
-| 7 | flowtree-node | federation (registry, API keys, routing rules, remote executor) |
+| 7 | flowtree-node | federation (registry, API keys, routing rules, remote executor) — **done** (see §5.5) |
 | 8 | flowtree-node | plugin system for entries, UI |
 
 ## 10. Decisions (2026-12-29)
