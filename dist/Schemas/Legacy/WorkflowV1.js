@@ -1,4 +1,4 @@
-import { Vts } from 'vts';
+import { SchemaCompiler, Vts } from 'vts';
 export const SchemaEntryParamV1 = Vts.object({
     id: Vts.or([Vts.string(), Vts.null()], { description: 'Param id' }),
     name: Vts.string({ description: 'Name' }),
@@ -34,11 +34,11 @@ export const SchemaEntryV1 = Vts.object({
         ignoreAdditionalItems: true
     }
 });
-export const SchemaWorkflowV1 = Vts.object({
+export const SchemaWorkflowV1 = SchemaCompiler.prepare(Vts.object({
     id: Vts.or([Vts.string(), Vts.null()], { description: 'Workflow (start entry) id' }),
     count: Vts.number({ description: 'Count of entries' }),
     entrys: Vts.array(SchemaEntryV1),
 }, {
     description: 'Workflow (entry group), format 1',
-});
+}), { arrays: 'index' });
 //# sourceMappingURL=WorkflowV1.js.map

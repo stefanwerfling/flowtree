@@ -322,7 +322,10 @@
       "name": "WorkflowV1",
       "description": "Workflow (entry group), format 1",
       "extend": {
-        "type": "object"
+        "type": "object",
+        "options": {
+          "compiled": true
+        }
       },
       "pos": {
         "x": 40,

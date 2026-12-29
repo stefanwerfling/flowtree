@@ -1,5 +1,5 @@
 // New: protocol version and validation of messages (node <-> node, node <-> UI)
-import type {Schema, SchemaErrors} from 'vts';
+import {type Schema, SchemaCompiler, type SchemaErrors} from 'vts';
 import {ModelException} from '../Model/ModelException.js';
 import {flattenSchemaErrors} from '../Model/ModelIssue.js';
 
@@ -22,7 +22,7 @@ export class Protocol {
     public static assert<T>(schema: Schema<T>, data: unknown, what: string): T {
         const errors: SchemaErrors = [];
 
-        if (!schema.validate(data, errors)) {
+        if (!SchemaCompiler.validate(schema, data, errors)) {
             throw new ModelException(flattenSchemaErrors(errors), what);
         }
 

@@ -1,4 +1,4 @@
-import { Vts } from 'vts';
+import { SchemaCompiler, Vts } from 'vts';
 import { SchemaEntryDefinition } from './EntryDefinition.js';
 import { SchemaEdgeDefinition } from './EdgeDefinition.js';
 import { SchemaRecordUnknown } from './Common.js';
@@ -17,7 +17,7 @@ export const SchemaWorkflowSettings = Vts.object({
 }, {
     description: 'Settings of a workflow',
 });
-export const SchemaWorkflowDefinition = Vts.object({
+export const SchemaWorkflowDefinition = SchemaCompiler.prepare(Vts.object({
     format: Vts.number({ description: 'Always 2' }),
     id: Vts.string({ description: 'Stable workflow id' }),
     version: Vts.number({ description: 'Increased on every save (integer >= 1)' }),
@@ -30,5 +30,5 @@ export const SchemaWorkflowDefinition = Vts.object({
     meta: Vts.optional(SchemaRecordUnknown),
 }, {
     description: 'Workflow definition, format 2',
-});
+}), { arrays: 'index' });
 //# sourceMappingURL=WorkflowDefinition.js.map

@@ -1,4 +1,4 @@
-import { Vts } from 'vts';
+import { SchemaCompiler, Vts } from 'vts';
 import { SchemaRecordUnknown } from '../Workflow/Common.js';
 export var ProcessStatus;
 (function (ProcessStatus) {
@@ -121,7 +121,7 @@ export const SchemaTraceRecord = Vts.object({
 }, {
     description: 'One step in the trace',
 });
-export const SchemaProcessState = Vts.object({
+export const SchemaProcessState = SchemaCompiler.prepare(Vts.object({
     format: Vts.number({ description: 'Always 2' }),
     id: Vts.string({ description: 'Process id' }),
     revision: Vts.number({ description: 'Optimistic concurrency in the store' }),
@@ -145,5 +145,5 @@ export const SchemaProcessState = Vts.object({
     trace: Vts.optional(Vts.array(SchemaTraceRecord)),
 }, {
     description: 'Persistable state of a process (format 2)',
-});
+}), { arrays: 'index' });
 //# sourceMappingURL=ProcessState.js.map

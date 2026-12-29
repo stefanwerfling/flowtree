@@ -1,3 +1,4 @@
+import { SchemaCompiler } from 'vts';
 import { SchemaWorkflowV1 } from '../Schemas/index.js';
 import { ModelException } from './ModelException.js';
 import { flattenSchemaErrors } from './ModelIssue.js';
@@ -19,7 +20,7 @@ export class WorkflowConverter {
     static V1_META_ATTRIBUTES = ['version', 'start_type', 'end_status', 'parent_id', 'use_as_entry'];
     static assertV1(data) {
         const errors = [];
-        if (!SchemaWorkflowV1.validate(data, errors)) {
+        if (!SchemaCompiler.validate(SchemaWorkflowV1, data, errors)) {
             throw new ModelException(flattenSchemaErrors(errors), 'workflow (format 1)');
         }
         return data;

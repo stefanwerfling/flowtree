@@ -1,4 +1,4 @@
-import { Vts } from 'vts';
+import { SchemaCompiler, Vts } from 'vts';
 import { SchemaCredentialRef } from '../Workflow/Credential.js';
 import { SchemaRecordString } from '../Workflow/Common.js';
 export const SchemaNodeHandlerInfo = Vts.object({
@@ -13,7 +13,7 @@ export const SchemaNodeLimits = Vts.object({
 }, {
     description: 'Limits a node announces',
 });
-export const SchemaNodeHello = Vts.object({
+export const SchemaNodeHello = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({ description: 'Protocol version' }),
     node: Vts.string({ description: 'Node id' }),
     version: Vts.string({ description: 'Software version' }),
@@ -24,8 +24,8 @@ export const SchemaNodeHello = Vts.object({
     load: Vts.number({ description: 'Load 0..1' }),
 }, {
     description: 'Announcement of a node (on connect)',
-});
-export const SchemaNodeHeartbeat = Vts.object({
+}), { arrays: 'index' });
+export const SchemaNodeHeartbeat = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({ description: 'Protocol version' }),
     node: Vts.string({ description: 'Node id' }),
     at: Vts.number({ description: 'Unix ms' }),
@@ -34,5 +34,5 @@ export const SchemaNodeHeartbeat = Vts.object({
     draining: Vts.optional(Vts.boolean({ description: 'Accepts no new steps' })),
 }, {
     description: 'Periodic state of a node',
-});
+}), { arrays: 'index' });
 //# sourceMappingURL=Node.js.map

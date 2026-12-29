@@ -1,4 +1,4 @@
-import {ExtractSchemaResultType, Vts} from 'vts';
+import {ExtractSchemaResultType, SchemaCompiler, Vts} from 'vts';
 import {SchemaCredentialRef} from '../Workflow/Credential.js';
 import {SchemaRecordString} from '../Workflow/Common.js';
 
@@ -38,7 +38,7 @@ export type NodeLimits = ExtractSchemaResultType<typeof SchemaNodeLimits>;
  * Schema of NodeHello
  * Announcement of a node (on connect)
  */
-export const SchemaNodeHello = Vts.object({
+export const SchemaNodeHello = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({description: 'Protocol version'}),
     node: Vts.string({description: 'Node id'}),
     version: Vts.string({description: 'Software version'}),
@@ -49,7 +49,7 @@ export const SchemaNodeHello = Vts.object({
     load: Vts.number({description: 'Load 0..1'}),
 }, {
     description: 'Announcement of a node (on connect)',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema NodeHello
@@ -60,7 +60,7 @@ export type NodeHello = ExtractSchemaResultType<typeof SchemaNodeHello>;
  * Schema of NodeHeartbeat
  * Periodic state of a node
  */
-export const SchemaNodeHeartbeat = Vts.object({
+export const SchemaNodeHeartbeat = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({description: 'Protocol version'}),
     node: Vts.string({description: 'Node id'}),
     at: Vts.number({description: 'Unix ms'}),
@@ -69,7 +69,7 @@ export const SchemaNodeHeartbeat = Vts.object({
     draining: Vts.optional(Vts.boolean({description: 'Accepts no new steps'})),
 }, {
     description: 'Periodic state of a node',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema NodeHeartbeat

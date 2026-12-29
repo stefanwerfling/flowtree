@@ -1,4 +1,4 @@
-import {ExtractSchemaResultType, Vts} from 'vts';
+import {ExtractSchemaResultType, SchemaCompiler, Vts} from 'vts';
 
 /**
  * Schema of EntryParamV1
@@ -69,13 +69,13 @@ export type EntryV1 = ExtractSchemaResultType<typeof SchemaEntryV1>;
  * Schema of WorkflowV1
  * Workflow (entry group), format 1
  */
-export const SchemaWorkflowV1 = Vts.object({
+export const SchemaWorkflowV1 = SchemaCompiler.prepare(Vts.object({
     id: Vts.or([Vts.string(), Vts.null()], {description: 'Workflow (start entry) id'}),
     count: Vts.number({description: 'Count of entries'}),
     entrys: Vts.array(SchemaEntryV1),
 }, {
     description: 'Workflow (entry group), format 1',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema WorkflowV1

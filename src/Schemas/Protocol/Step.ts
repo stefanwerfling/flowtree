@@ -1,4 +1,4 @@
-import {ExtractSchemaResultType, Vts} from 'vts';
+import {ExtractSchemaResultType, SchemaCompiler, Vts} from 'vts';
 import {SchemaRecordUnknown} from '../Workflow/Common.js';
 
 /**
@@ -51,7 +51,7 @@ export type WaitSpec = ExtractSchemaResultType<typeof SchemaWaitSpec>;
  * Schema of StepResultData
  * Serialized StepResult
  */
-export const SchemaStepResultData = Vts.object({
+export const SchemaStepResultData = SchemaCompiler.prepare(Vts.object({
     kind: Vts.enum(StepKind),
     outputs: Vts.optional(Vts.array(SchemaEmitOutput)),
     split: Vts.optional(Vts.boolean({description: 'emit: open a split scope'})),
@@ -61,7 +61,7 @@ export const SchemaStepResultData = Vts.object({
     entry: Vts.optional(Vts.string({description: 'jump: target entry id'})),
 }, {
     description: 'Serialized StepResult',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema StepResultData

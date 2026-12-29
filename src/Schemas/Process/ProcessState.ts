@@ -1,4 +1,4 @@
-import {ExtractSchemaResultType, Vts} from 'vts';
+import {ExtractSchemaResultType, SchemaCompiler, Vts} from 'vts';
 import {SchemaRecordUnknown} from '../Workflow/Common.js';
 
 /**
@@ -245,7 +245,7 @@ export type TraceRecord = ExtractSchemaResultType<typeof SchemaTraceRecord>;
  * Schema of ProcessState
  * Persistable state of a process (format 2)
  */
-export const SchemaProcessState = Vts.object({
+export const SchemaProcessState = SchemaCompiler.prepare(Vts.object({
     format: Vts.number({description: 'Always 2'}),
     id: Vts.string({description: 'Process id'}),
     revision: Vts.number({description: 'Optimistic concurrency in the store'}),
@@ -269,7 +269,7 @@ export const SchemaProcessState = Vts.object({
     trace: Vts.optional(Vts.array(SchemaTraceRecord)),
 }, {
     description: 'Persistable state of a process (format 2)',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema ProcessState

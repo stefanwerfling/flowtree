@@ -1,4 +1,4 @@
-import { Vts } from 'vts';
+import { SchemaCompiler, Vts } from 'vts';
 import { SchemaRecordUnknown } from '../Workflow/Common.js';
 export var StepKind;
 (function (StepKind) {
@@ -23,7 +23,7 @@ export const SchemaWaitSpec = Vts.object({
 }, {
     description: 'Wait of a step',
 });
-export const SchemaStepResultData = Vts.object({
+export const SchemaStepResultData = SchemaCompiler.prepare(Vts.object({
     kind: Vts.enum(StepKind),
     outputs: Vts.optional(Vts.array(SchemaEmitOutput)),
     split: Vts.optional(Vts.boolean({ description: 'emit: open a split scope' })),
@@ -33,5 +33,5 @@ export const SchemaStepResultData = Vts.object({
     entry: Vts.optional(Vts.string({ description: 'jump: target entry id' })),
 }, {
     description: 'Serialized StepResult',
-});
+}), { arrays: 'index' });
 //# sourceMappingURL=Step.js.map

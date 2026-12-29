@@ -1,5 +1,5 @@
 // New: validation of workflow definitions, format 2 (vts schema + semantic checks)
-import type {SchemaErrors} from 'vts';
+import {SchemaCompiler, type SchemaErrors} from 'vts';
 import {EntryRetry, PlacementHint, PlacementMode, SchemaWorkflowDefinition, WorkflowDefinition} from '../Schemas/index.js';
 import {ModelException} from './ModelException.js';
 import {flattenSchemaErrors, type ModelIssue, type ModelResult} from './ModelIssue.js';
@@ -21,7 +21,7 @@ export class WorkflowDefinitionValidator {
     public static validate(data: unknown): ModelResult<WorkflowDefinition> {
         const schemaErrors: SchemaErrors = [];
 
-        if (!SchemaWorkflowDefinition.validate(data, schemaErrors)) {
+        if (!SchemaCompiler.validate(SchemaWorkflowDefinition, data, schemaErrors)) {
             return {ok: false, errors: flattenSchemaErrors(schemaErrors)};
         }
 

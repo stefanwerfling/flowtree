@@ -572,6 +572,14 @@ All messages are versioned (`protocol: 1`) and validated with their vts schemas 
 Router calls are on the hot path: `LocalRouter` must be a constant; rule routers precompute per compiled entry.
 Benchmarks in `tests/bench/` (vitest `bench`), not part of `npm test`.
 
+Validation uses the vts `SchemaCompiler` (vts 7253349): the top-level documents and messages (`WorkflowDefinition`,
+`WorkflowV1`, `ProcessState`, `StepResultData`, `Remote*`, `NodeHello`, `NodeHeartbeat`, `ProcessSnapshot`,
+`WorkflowListItem`, `CompileErrors`) are marked "Compiled" in vtseditor (generated as
+`SchemaCompiler.prepare(..., {arrays: 'index'})`, safe for JSON data), and `Protocol.assert()`, the definition
+validator, the format 1 converter and the handler config check call `SchemaCompiler.validate()`. Same results and
+errors as `validate()`; valid data is 2–6× faster (definition with 200 entries: 564 µs → 161 µs). Compiling freezes a
+schema: handler `configSchema`s must not change after registration.
+
 ## 12. Decisions on the runtime
 
 Decided (2026-12-29), see also `architecture.md` §10 (A1–A5):

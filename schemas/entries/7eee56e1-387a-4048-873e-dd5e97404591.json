@@ -121,7 +121,10 @@
       "name": "StepResultData",
       "description": "Serialized StepResult",
       "extend": {
-        "type": "object"
+        "type": "object",
+        "options": {
+          "compiled": true
+        }
       },
       "pos": {
         "x": 40,

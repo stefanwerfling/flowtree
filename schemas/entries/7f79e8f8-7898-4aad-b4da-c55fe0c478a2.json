@@ -123,7 +123,10 @@
       "name": "WorkflowDefinition",
       "description": "Workflow definition, format 2",
       "extend": {
-        "type": "object"
+        "type": "object",
+        "options": {
+          "compiled": true
+        }
       },
       "pos": {
         "x": 800,

@@ -183,7 +183,8 @@ export type EntryHandler<C = Record<string, unknown>> = {
     readonly start?: boolean;
 
     /**
-     * Config schema (vts), validated by the compiler.
+     * Config schema (vts), validated by the compiler with vts SchemaCompiler: compiling freezes the schema, so it
+     * must not be changed after the handler is registered.
      */
     readonly configSchema?: Schema<C>;
     readonly credentials?: readonly HandlerCredential[];

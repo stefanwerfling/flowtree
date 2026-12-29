@@ -63,7 +63,10 @@
       "name": "ProcessSnapshot",
       "description": "Process for UI / API (secrets redacted)",
       "extend": {
-        "type": "object"
+        "type": "object",
+        "options": {
+          "compiled": true
+        }
       },
       "pos": {
         "x": 420,
@@ -99,7 +102,10 @@
       "name": "WorkflowListItem",
       "description": "Workflow in a list",
       "extend": {
-        "type": "object"
+        "type": "object",
+        "options": {
+          "compiled": true
+        }
       },
       "pos": {
         "x": 800,
@@ -215,7 +221,10 @@
       "name": "CompileErrors",
       "description": "Compile result of a workflow that can not be loaded",
       "extend": {
-        "type": "object"
+        "type": "object",
+        "options": {
+          "compiled": true
+        }
       },
       "pos": {
         "x": 420,

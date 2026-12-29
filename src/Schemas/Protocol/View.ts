@@ -1,4 +1,4 @@
-import {ExtractSchemaResultType, Vts} from 'vts';
+import {ExtractSchemaResultType, SchemaCompiler, Vts} from 'vts';
 import {SchemaProcessState} from '../Process/ProcessState.js';
 
 /**
@@ -23,12 +23,12 @@ export type DefinitionRef = ExtractSchemaResultType<typeof SchemaDefinitionRef>;
  * Schema of ProcessSnapshot
  * Process for UI / API (secrets redacted)
  */
-export const SchemaProcessSnapshot = Vts.object({
+export const SchemaProcessSnapshot = SchemaCompiler.prepare(Vts.object({
     process: SchemaProcessState,
     definition: SchemaDefinitionRef,
 }, {
     description: 'Process for UI / API (secrets redacted)',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema ProcessSnapshot
@@ -39,7 +39,7 @@ export type ProcessSnapshot = ExtractSchemaResultType<typeof SchemaProcessSnapsh
  * Schema of WorkflowListItem
  * Workflow in a list
  */
-export const SchemaWorkflowListItem = Vts.object({
+export const SchemaWorkflowListItem = SchemaCompiler.prepare(Vts.object({
     id: Vts.string({description: 'Workflow id'}),
     version: Vts.number({description: 'Latest version'}),
     name: Vts.string({description: 'Name'}),
@@ -48,7 +48,7 @@ export const SchemaWorkflowListItem = Vts.object({
     updated: Vts.optional(Vts.number({description: 'Unix ms'})),
 }, {
     description: 'Workflow in a list',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema WorkflowListItem
@@ -75,14 +75,14 @@ export type CompileIssueData = ExtractSchemaResultType<typeof SchemaCompileIssue
  * Schema of CompileErrors
  * Compile result of a workflow that can not be loaded
  */
-export const SchemaCompileErrors = Vts.object({
+export const SchemaCompileErrors = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({description: 'Protocol version'}),
     workflow: Vts.string({description: 'Workflow id'}),
     errors: Vts.array(SchemaCompileIssueData),
     warnings: Vts.array(SchemaCompileIssueData),
 }, {
     description: 'Compile result of a workflow that can not be loaded',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema CompileErrors

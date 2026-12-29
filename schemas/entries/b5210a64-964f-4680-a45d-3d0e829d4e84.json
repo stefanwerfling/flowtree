@@ -77,7 +77,10 @@
       "name": "NodeHello",
       "description": "Announcement of a node (on connect)",
       "extend": {
-        "type": "object"
+        "type": "object",
+        "options": {
+          "compiled": true
+        }
       },
       "pos": {
         "x": 800,
@@ -179,7 +182,10 @@
       "name": "NodeHeartbeat",
       "description": "Periodic state of a node",
       "extend": {
-        "type": "object"
+        "type": "object",
+        "options": {
+          "compiled": true
+        }
       },
       "pos": {
         "x": 40,

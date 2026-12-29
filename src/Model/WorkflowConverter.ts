@@ -1,5 +1,5 @@
 // New: conversion between format 1 (EntryGroup JSON, also eworkflow exports) and format 2 (WorkflowDefinition)
-import type {SchemaErrors} from 'vts';
+import {SchemaCompiler, type SchemaErrors} from 'vts';
 import {
     EdgeDefinition,
     EntryDefinition,
@@ -87,7 +87,7 @@ export class WorkflowConverter {
     public static assertV1(data: unknown): WorkflowV1 {
         const errors: SchemaErrors = [];
 
-        if (!SchemaWorkflowV1.validate(data, errors)) {
+        if (!SchemaCompiler.validate(SchemaWorkflowV1, data, errors)) {
             throw new ModelException(flattenSchemaErrors(errors), 'workflow (format 1)');
         }
 

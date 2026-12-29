@@ -1,4 +1,4 @@
-import {ExtractSchemaResultType, Vts} from 'vts';
+import {ExtractSchemaResultType, SchemaCompiler, Vts} from 'vts';
 import {SchemaRecordCredentialRef} from '../Workflow/Credential.js';
 import {SchemaRecordUnknown} from '../Workflow/Common.js';
 import {SchemaStepResultData} from './Step.js';
@@ -30,7 +30,7 @@ export type RemoteStepEntry = ExtractSchemaResultType<typeof SchemaRemoteStepEnt
  * Schema of RemoteStepRequest
  * Request to execute one step on another node
  */
-export const SchemaRemoteStepRequest = Vts.object({
+export const SchemaRemoteStepRequest = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({description: 'Protocol version'}),
     request: Vts.string({description: 'Request id'}),
     owner: Vts.string({description: 'Node that owns the process'}),
@@ -46,7 +46,7 @@ export const SchemaRemoteStepRequest = Vts.object({
     trace: Vts.boolean({description: 'Trace requested'}),
 }, {
     description: 'Request to execute one step on another node',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema RemoteStepRequest
@@ -57,7 +57,7 @@ export type RemoteStepRequest = ExtractSchemaResultType<typeof SchemaRemoteStepR
  * Schema of RemoteStepResult
  * Result of a remote step
  */
-export const SchemaRemoteStepResult = Vts.object({
+export const SchemaRemoteStepResult = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({description: 'Protocol version'}),
     request: Vts.string({description: 'Request id'}),
     process: Vts.string({description: 'Process id'}),
@@ -68,7 +68,7 @@ export const SchemaRemoteStepResult = Vts.object({
     ms: Vts.number({description: 'Duration'}),
 }, {
     description: 'Result of a remote step',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema RemoteStepResult
@@ -79,7 +79,7 @@ export type RemoteStepResult = ExtractSchemaResultType<typeof SchemaRemoteStepRe
  * Schema of RemoteSubprocessRequest
  * Request to run a sub-process on another node
  */
-export const SchemaRemoteSubprocessRequest = Vts.object({
+export const SchemaRemoteSubprocessRequest = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({description: 'Protocol version'}),
     request: Vts.string({description: 'Request id'}),
     owner: Vts.string({description: 'Owner node of the parent'}),
@@ -91,7 +91,7 @@ export const SchemaRemoteSubprocessRequest = Vts.object({
     params: SchemaRecordUnknown,
 }, {
     description: 'Request to run a sub-process on another node',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema RemoteSubprocessRequest
@@ -102,7 +102,7 @@ export type RemoteSubprocessRequest = ExtractSchemaResultType<typeof SchemaRemot
  * Schema of RemoteSubprocessResult
  * Result of a remote sub-process
  */
-export const SchemaRemoteSubprocessResult = Vts.object({
+export const SchemaRemoteSubprocessResult = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({description: 'Protocol version'}),
     request: Vts.string({description: 'Request id'}),
     node: Vts.string({description: 'Executing node'}),
@@ -112,7 +112,7 @@ export const SchemaRemoteSubprocessResult = Vts.object({
     error: Vts.optional(SchemaStopError),
 }, {
     description: 'Result of a remote sub-process',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema RemoteSubprocessResult
@@ -123,13 +123,13 @@ export type RemoteSubprocessResult = ExtractSchemaResultType<typeof SchemaRemote
  * Schema of RemoteCancel
  * Cancel a remote request
  */
-export const SchemaRemoteCancel = Vts.object({
+export const SchemaRemoteCancel = SchemaCompiler.prepare(Vts.object({
     protocol: Vts.number({description: 'Protocol version'}),
     request: Vts.string({description: 'Request id'}),
     reason: Vts.optional(Vts.string({description: 'Reason'})),
 }, {
     description: 'Cancel a remote request',
-});
+}), {arrays: 'index'});
 
 /**
  * Type of schema RemoteCancel
