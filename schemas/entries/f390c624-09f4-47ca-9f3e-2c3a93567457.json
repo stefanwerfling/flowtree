@@ -1,0 +1,320 @@
+{
+  "schemas": [
+    {
+      "unid": "a6229869-7339-4afa-8301-b1b2ed354508",
+      "name": "EntryUi",
+      "description": "Editor data of an entry (eworkflow: position, colors, icon)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "93b5f1e5-2390-4cc2-8d68-fe8ed5c95369",
+          "name": "x",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Position x in px"
+        },
+        {
+          "unid": "c146efd0-00de-4bb3-ad23-f835af3af40f",
+          "name": "y",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Position y in px"
+        },
+        {
+          "unid": "0d3dcb84-defb-4e32-b58e-18f43ae89bd2",
+          "name": "color",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Body color"
+        },
+        {
+          "unid": "653366dd-6fb6-49ba-ad1a-3abce97d0ee3",
+          "name": "border",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Border color"
+        },
+        {
+          "unid": "0d15605f-3651-439d-89da-3f4c29fd5e45",
+          "name": "connector",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Color of incoming connections"
+        },
+        {
+          "unid": "38e84fc6-7637-4c00-aff5-3f9c4903cbde",
+          "name": "icon",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Icon name"
+        }
+      ]
+    },
+    {
+      "unid": "d0c16484-9163-4d7e-814e-9271fdcaf9ed",
+      "name": "EntryDefinition",
+      "description": "An entry (node) of a workflow",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "f54e3f73-07ae-4fdf-95a9-30232ce1375a",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Stable entry id: resume point and edge target"
+        },
+        {
+          "unid": "5f6cde37-09bb-4911-ad5c-37f9dc543898",
+          "name": "type",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Registered entry type name"
+        },
+        {
+          "unid": "4b1b6906-88d3-49a2-b55a-3cd4447ba298",
+          "name": "typeVersion",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Handler version the config was written for (integer >= 1)"
+        },
+        {
+          "unid": "4b5a53ca-da5e-4889-a4d9-53b3a50ec899",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Label (format 1: description)"
+        },
+        {
+          "unid": "0ac0ce4f-273d-41d3-a297-afe162d27b2f",
+          "name": "config",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Configuration, validated by the entry handler"
+        },
+        {
+          "unid": "3b2f3596-cd65-438d-bbf1-9764ea162602",
+          "name": "credentials",
+          "type": {
+            "type": "879bc519-6e07-406e-9f3a-3bd47c672dd0",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Credential references"
+        },
+        {
+          "unid": "e00413cb-6636-458d-b57f-e7727e1a86cb",
+          "name": "settings",
+          "type": {
+            "type": "49cfe1dd-4330-44e5-a0ca-d8c0d4a877e1",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Timeout, retry, error handling, breakpoint, placement"
+        },
+        {
+          "unid": "0860c203-5542-4a1b-8e1c-8d302acb8c97",
+          "name": "ui",
+          "type": {
+            "type": "a6229869-7339-4afa-8301-b1b2ed354508",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Editor data"
+        },
+        {
+          "unid": "fd439069-6fd6-4bc2-9a8e-148efe9aadab",
+          "name": "meta",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Free application data"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "links": [],
+  "history": {
+    "d0c16484-9163-4d7e-814e-9271fdcaf9ed": [
+      {
+        "ts": 1798539771445,
+        "kind": "schema",
+        "snapshot": {
+          "unid": "d0c16484-9163-4d7e-814e-9271fdcaf9ed",
+          "name": "EntryDefinition",
+          "description": "An entry (node) of a workflow",
+          "extend": {
+            "type": "object"
+          },
+          "pos": {
+            "x": 420,
+            "y": 40
+          },
+          "fields": [
+            {
+              "unid": "f54e3f73-07ae-4fdf-95a9-30232ce1375a",
+              "name": "id",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Stable entry id: resume point and edge target"
+            },
+            {
+              "unid": "5f6cde37-09bb-4911-ad5c-37f9dc543898",
+              "name": "type",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Registered entry type name"
+            },
+            {
+              "unid": "4b1b6906-88d3-49a2-b55a-3cd4447ba298",
+              "name": "typeVersion",
+              "type": {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Handler version the config was written for (integer >= 1)"
+            },
+            {
+              "unid": "4b5a53ca-da5e-4889-a4d9-53b3a50ec899",
+              "name": "name",
+              "type": {
+                "type": "string",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Label (format 1: description)"
+            },
+            {
+              "unid": "0ac0ce4f-273d-41d3-a297-afe162d27b2f",
+              "name": "config",
+              "type": {
+                "type": "1ca53e89-51a1-422b-952c-937009aea960",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Configuration, validated by the entry handler"
+            },
+            {
+              "unid": "3b2f3596-cd65-438d-bbf1-9764ea162602",
+              "name": "credentials",
+              "type": {
+                "type": "879bc519-6e07-406e-9f3a-3bd47c672dd0",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Credential references"
+            },
+            {
+              "unid": "e00413cb-6636-458d-b57f-e7727e1a86cb",
+              "name": "settings",
+              "type": {
+                "type": "49cfe1dd-4330-44e5-a0ca-d8c0d4a877e1",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Timeout, retry, error handling, breakpoint, placement"
+            },
+            {
+              "unid": "0860c203-5542-4a1b-8e1c-8d302acb8c97",
+              "name": "ui",
+              "type": {
+                "type": "a6229869-7339-4afa-8301-b1b2ed354508",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Editor data"
+            },
+            {
+              "unid": "fd439069-6fd6-4bc2-9a8e-148efe9aadab",
+              "name": "meta",
+              "type": {
+                "type": "1ca53e89-51a1-422b-952c-937009aea960",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Free application data"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

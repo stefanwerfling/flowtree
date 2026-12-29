@@ -1,0 +1,44 @@
+import { Vts } from 'vts';
+export const SchemaEntryParamV1 = Vts.object({
+    id: Vts.or([Vts.string(), Vts.null()], { description: 'Param id' }),
+    name: Vts.string({ description: 'Name' }),
+    value: Vts.unknown(),
+}, {
+    description: 'Param of an entry, format 1',
+});
+export const SchemaEntryLinkV1 = Vts.object({
+    id: Vts.string({ description: 'Link id' }),
+    name: Vts.string({ description: 'Link name' }),
+    entryid: Vts.string({ description: 'Target entry id' }),
+}, {
+    description: 'Link of an entry, format 1',
+});
+export const SchemaEntryV1 = Vts.object({
+    id: Vts.string({ description: 'Entry id' }),
+    class: Vts.string({ description: 'Entry class or registered type name' }),
+    groupid: Vts.or([Vts.string(), Vts.null()], { description: 'Workflow (start entry) id' }),
+    description: Vts.string({ description: 'Description' }),
+    params: Vts.array(SchemaEntryParamV1),
+    links: Vts.array(SchemaEntryLinkV1),
+    timeout: Vts.optional(Vts.number({ description: 'Condition timeout, Unix seconds' })),
+    position_x: Vts.optional(Vts.or([Vts.number(), Vts.string()], { description: 'eworkflow editor position x' })),
+    position_y: Vts.optional(Vts.or([Vts.number(), Vts.string()], { description: 'eworkflow editor position y' })),
+    version: Vts.optional(Vts.string({ description: 'eworkflow entry version' })),
+    start_type: Vts.optional(Vts.string({ description: 'eworkflow start type' })),
+    end_status: Vts.optional(Vts.string({ description: 'eworkflow end status' })),
+    parent_id: Vts.optional(Vts.string({ description: 'eworkflow parent id' })),
+    use_as_entry: Vts.optional(Vts.boolean({ description: 'eworkflow use as entry' })),
+}, {
+    description: 'Entry, format 1 (EntryGroup export); unknown keys are ignored',
+    objectSchema: {
+        ignoreAdditionalItems: true
+    }
+});
+export const SchemaWorkflowV1 = Vts.object({
+    id: Vts.or([Vts.string(), Vts.null()], { description: 'Workflow (start entry) id' }),
+    count: Vts.number({ description: 'Count of entries' }),
+    entrys: Vts.array(SchemaEntryV1),
+}, {
+    description: 'Workflow (entry group), format 1',
+});
+//# sourceMappingURL=WorkflowV1.js.map

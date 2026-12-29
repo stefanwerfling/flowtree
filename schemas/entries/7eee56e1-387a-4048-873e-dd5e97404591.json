@@ -1,0 +1,245 @@
+{
+  "schemas": [
+    {
+      "unid": "4a2d495f-bf7f-4b6f-a083-aed080113377",
+      "name": "EmitOutput",
+      "description": "One output of a step",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "f5f8993a-ccf4-4258-91e4-1569d6c3b9b3",
+          "name": "port",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Output port"
+        },
+        {
+          "unid": "7d2e74ed-8b3f-4d75-b032-77a30b0f98ee",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "New params, omitted = unchanged"
+        }
+      ]
+    },
+    {
+      "unid": "218958d4-dde0-4f7b-a6ef-2b32ba6ec535",
+      "name": "WaitSpec",
+      "description": "Wait of a step",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "e9854932-9df4-4426-8e68-faac8237bb5a",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "New params"
+        },
+        {
+          "unid": "ae0765d7-0ed1-41b0-9aaf-5fe862cb84cc",
+          "name": "until",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix ms"
+        },
+        {
+          "unid": "8e31af58-7bb7-4684-83fa-322eda917c5b",
+          "name": "event",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Event name"
+        },
+        {
+          "unid": "7451ec22-940e-49a7-920f-c955a5a31576",
+          "name": "port",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Port when the wait ends, default action"
+        },
+        {
+          "unid": "749b8ed6-d7a8-449a-badd-b5d17346867f",
+          "name": "timeoutPort",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Port when until passed while waiting for the event"
+        },
+        {
+          "unid": "34ca09ad-56b9-49f8-8c7e-5ada0b29f7a0",
+          "name": "rerun",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Run the entry again when the wait ends (instead of a port)"
+        }
+      ]
+    },
+    {
+      "unid": "751de6cc-1fe9-4e92-83bd-371fb65f9373",
+      "name": "StepResultData",
+      "description": "Serialized StepResult",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "2d210845-772c-4d9c-856f-efd3a24c6e97",
+          "name": "kind",
+          "type": {
+            "type": "9b7ada6d-0073-4894-9247-fe37207ed9ad",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Kind"
+        },
+        {
+          "unid": "033964eb-fe4a-4669-85c0-d92a7a0b7917",
+          "name": "outputs",
+          "type": {
+            "type": "4a2d495f-bf7f-4b6f-a083-aed080113377",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "emit: outputs"
+        },
+        {
+          "unid": "325c27c0-c830-4bf6-a3c8-d3479cf12327",
+          "name": "split",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "emit: open a split scope"
+        },
+        {
+          "unid": "cf425b3f-0eee-4c1d-93d5-5af3e98e0aca",
+          "name": "wait",
+          "type": {
+            "type": "218958d4-dde0-4f7b-a6ef-2b32ba6ec535",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "wait"
+        },
+        {
+          "unid": "f93c2826-c96a-4a23-9cd9-6be9c7054046",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "end / jump: params"
+        },
+        {
+          "unid": "3cc43770-5f19-4873-946a-d555fb860880",
+          "name": "terminate",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "end: terminate the process"
+        },
+        {
+          "unid": "e7d07bd4-2ca1-4a7d-9d69-05103890c69e",
+          "name": "entry",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "jump: target entry id"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "9b7ada6d-0073-4894-9247-fe37207ed9ad",
+      "name": "StepKind",
+      "description": "Kind of a step result",
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "2d7cf8f7-1add-491b-bbe6-15dedacbafd3",
+          "name": "emit",
+          "value": "emit"
+        },
+        {
+          "unid": "4e11c476-2d66-4855-b00e-5becc9e5b5ba",
+          "name": "wait",
+          "value": "wait"
+        },
+        {
+          "unid": "741c9419-66e8-4bda-b77b-a43a3e8fbfbe",
+          "name": "end",
+          "value": "end"
+        },
+        {
+          "unid": "36b2d32d-4e42-44e1-863e-ad7c1d8b8a00",
+          "name": "jump",
+          "value": "jump"
+        }
+      ]
+    }
+  ],
+  "links": []
+}

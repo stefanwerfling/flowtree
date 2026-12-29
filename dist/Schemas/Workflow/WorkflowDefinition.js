@@ -1,0 +1,34 @@
+import { Vts } from 'vts';
+import { SchemaEntryDefinition } from './EntryDefinition.js';
+import { SchemaEdgeDefinition } from './EdgeDefinition.js';
+import { SchemaRecordUnknown } from './Common.js';
+export const SchemaWorkflowLimits = Vts.object({
+    maxSteps: Vts.optional(Vts.number({ description: 'Steps per run' })),
+    maxRunTime: Vts.optional(Vts.number({ description: 'Milliseconds per run' })),
+    maxTokens: Vts.optional(Vts.number({ description: 'Tokens per process' })),
+    deadline: Vts.optional(Vts.or([Vts.number(), Vts.null()], { description: 'Unix ms per process' })),
+}, {
+    description: 'Limits of a workflow, runtime defaults apply for missing values',
+});
+export const SchemaWorkflowSettings = Vts.object({
+    autoAdopt: Vts.optional(Vts.boolean({ description: 'Processes follow new versions automatically, default false' })),
+    limits: Vts.optional(SchemaWorkflowLimits),
+    errorWorkflow: Vts.optional(Vts.string({ description: 'Workflow started when a process fails' })),
+}, {
+    description: 'Settings of a workflow',
+});
+export const SchemaWorkflowDefinition = Vts.object({
+    format: Vts.number({ description: 'Always 2' }),
+    id: Vts.string({ description: 'Stable workflow id' }),
+    version: Vts.number({ description: 'Increased on every save (integer >= 1)' }),
+    name: Vts.string({ description: 'Name' }),
+    description: Vts.optional(Vts.string({ description: 'Description' })),
+    tenant: Vts.optional(Vts.string({ description: 'Tenant id, enforced by flowtree-node' })),
+    settings: Vts.optional(SchemaWorkflowSettings),
+    entries: Vts.array(SchemaEntryDefinition),
+    edges: Vts.array(SchemaEdgeDefinition),
+    meta: Vts.optional(SchemaRecordUnknown),
+}, {
+    description: 'Workflow definition, format 2',
+});
+//# sourceMappingURL=WorkflowDefinition.js.map

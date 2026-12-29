@@ -1,0 +1,25 @@
+// New: basic entry End
+import {type EndConfig, SchemaEndConfig} from '../Schemas/index.js';
+import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
+import type {Params} from '../Runtime/Params.js';
+import {Step, type StepResult} from '../Runtime/StepResult.js';
+
+/**
+ * End - ends the token, its params become the process result; terminate ends the whole process.
+ */
+export class EndHandler implements EntryHandler<EndConfig> {
+
+    public readonly type = 'End';
+    public readonly version = 1;
+    public readonly category = 'flow';
+    public readonly configSchema = SchemaEndConfig;
+
+    public outputs(): readonly PortDefinition[] {
+        return [];
+    }
+
+    public run(_ctx: RunContext, params: Params, config: EndConfig): StepResult {
+        return Step.end(params, config.terminate === true);
+    }
+
+}

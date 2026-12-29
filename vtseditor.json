@@ -1,0 +1,34 @@
+{
+  "projects": [
+    {
+      "name": "FlowTree",
+      "schemaPath": "./schemas/schema.json",
+      "autoGenerate": true,
+      "code": {
+        "schemaPrefix": "Schema",
+        "createTypes": true,
+        "createIndex": true,
+        "codeComment": true,
+        "codeIndent": "    "
+      },
+      "destinationPath": "./src/Schemas",
+      "destinationClear": true,
+      "scripts": {
+        "before_generate": [],
+        "after_generate": []
+      }
+    }
+  ],
+  "server": {
+    "port": 5181
+  },
+  "browser": {
+    "open": false
+  },
+  "mcp": {
+    "enabled": true,
+    "policy": {
+      "default": "allow"
+    }
+  }
+}

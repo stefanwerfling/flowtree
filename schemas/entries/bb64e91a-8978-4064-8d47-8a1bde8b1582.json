@@ -1,0 +1,274 @@
+{
+  "schemas": [
+    {
+      "unid": "6b2cb270-bf15-423f-b167-1b7780eb52b3",
+      "name": "DefinitionRef",
+      "description": "Workflow version of a view",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "2f0b85d1-3052-4a6c-847f-94c6a1e91054",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow id"
+        },
+        {
+          "unid": "ef6a6bb2-b8a8-43c0-9440-6643ce977023",
+          "name": "version",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Version"
+        },
+        {
+          "unid": "5382daac-d724-428f-863e-8533111ba3f6",
+          "name": "hash",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Hash"
+        },
+        {
+          "unid": "8f7de1cb-d191-4852-adef-9a66c73bec1b",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Name"
+        }
+      ]
+    },
+    {
+      "unid": "88399b8f-4237-451f-a4ae-443e91055c94",
+      "name": "ProcessSnapshot",
+      "description": "Process for UI / API (secrets redacted)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "f13aba09-85b6-49e8-9eec-4c587d88fa5c",
+          "name": "process",
+          "type": {
+            "type": "4812e5df-08f0-416c-817c-cfe6936f4a8a",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "State"
+        },
+        {
+          "unid": "2e3cf567-4aa5-48db-ba9c-f750d195edab",
+          "name": "definition",
+          "type": {
+            "type": "6b2cb270-bf15-423f-b167-1b7780eb52b3",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Definition version"
+        }
+      ]
+    },
+    {
+      "unid": "84ceea2b-db40-46e4-8c81-b82f94dea61f",
+      "name": "WorkflowListItem",
+      "description": "Workflow in a list",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "0f0eaf7c-c81e-4e8b-8939-7cd49d815687",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow id"
+        },
+        {
+          "unid": "4adb61f0-f846-436d-82e5-03994c100dc4",
+          "name": "version",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Latest version"
+        },
+        {
+          "unid": "ccd0dd79-c03d-48cf-871a-aba5deab4f14",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Name"
+        },
+        {
+          "unid": "c7b1a008-ead0-4b91-84f8-1934e96cecbc",
+          "name": "description",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Description"
+        },
+        {
+          "unid": "d85c4080-6e47-4e3e-81ee-0b031d29c7dc",
+          "name": "tenant",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Tenant"
+        },
+        {
+          "unid": "87c6a669-d9f2-4b6c-b95e-012aeb00d0e0",
+          "name": "updated",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix ms"
+        }
+      ]
+    },
+    {
+      "unid": "c7c671d3-ea0d-4fb8-b6a5-760631883004",
+      "name": "CompileIssueData",
+      "description": "Finding of the compiler",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "5c0c3131-3939-4822-a854-8572843631ed",
+          "name": "path",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Path"
+        },
+        {
+          "unid": "cf07c10f-7128-410b-acd1-a80689db53d0",
+          "name": "message",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Message"
+        }
+      ]
+    },
+    {
+      "unid": "7d2b4947-53a2-427b-bcd9-22abd7527c19",
+      "name": "CompileErrors",
+      "description": "Compile result of a workflow that can not be loaded",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "f3bc8e98-76ef-433f-80b7-b535f8cc4709",
+          "name": "protocol",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Protocol version"
+        },
+        {
+          "unid": "ff83786e-2f14-4492-98e8-818b3082fa53",
+          "name": "workflow",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow id"
+        },
+        {
+          "unid": "77235f82-dd43-4e33-942e-57b01d3509d9",
+          "name": "errors",
+          "type": {
+            "type": "c7c671d3-ea0d-4fb8-b6a5-760631883004",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Errors"
+        },
+        {
+          "unid": "7d00258b-8054-447e-ba95-fead1cb1ea16",
+          "name": "warnings",
+          "type": {
+            "type": "c7c671d3-ea0d-4fb8-b6a5-760631883004",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Warnings"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "links": []
+}

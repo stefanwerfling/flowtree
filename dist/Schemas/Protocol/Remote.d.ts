@@ -1,0 +1,111 @@
+import { ExtractSchemaResultType } from 'vts';
+import { ProcessStatus } from '../Process/ProcessState.js';
+export declare const SchemaRemoteStepEntry: import("vts").ObjectSchema<{
+    workflow: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    id: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    type: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    typeVersion: import("vts").NumberSchema;
+    name: import("vts").OrSchema<import("vts").NullSchema | import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    config: import("vts").UnknownSchema;
+    credentials: import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").ObjectSchema<{
+        id: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        type: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    }>>;
+    timeout: import("vts").OptionalSchema<import("vts").NumberSchema>;
+}>;
+export type RemoteStepEntry = ExtractSchemaResultType<typeof SchemaRemoteStepEntry>;
+export declare const SchemaRemoteStepRequest: import("vts").ObjectSchema<{
+    protocol: import("vts").NumberSchema;
+    request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    owner: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    process: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    tenant: import("vts").OrSchema<import("vts").NullSchema | import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    token: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    port: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    attempt: import("vts").NumberSchema;
+    entry: import("vts").ObjectSchema<{
+        workflow: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        id: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        type: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        typeVersion: import("vts").NumberSchema;
+        name: import("vts").OrSchema<import("vts").NullSchema | import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        config: import("vts").UnknownSchema;
+        credentials: import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").ObjectSchema<{
+            id: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            type: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        }>>;
+        timeout: import("vts").OptionalSchema<import("vts").NumberSchema>;
+    }>;
+    params: import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>;
+    global: import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>;
+    deadline: import("vts").OrSchema<import("vts").NullSchema | import("vts").NumberSchema>;
+    trace: import("vts").BooleanSchema;
+}>;
+export type RemoteStepRequest = ExtractSchemaResultType<typeof SchemaRemoteStepRequest>;
+export declare const SchemaRemoteStepResult: import("vts").ObjectSchema<{
+    protocol: import("vts").NumberSchema;
+    request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    process: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    token: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    node: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    result: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        kind: import("vts").EnumSchema<import("./Step.js").StepKind>;
+        outputs: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+            port: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+        }>>>;
+        split: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        wait: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+            params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+            until: import("vts").OptionalSchema<import("vts").NumberSchema>;
+            event: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            port: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            timeoutPort: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            rerun: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        }>>;
+        params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+        terminate: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        entry: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    }>>;
+    error: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        name: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        message: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        stack: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        code: import("vts").OptionalSchema<import("vts").OrSchema<import("vts").NumberSchema | import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+    }>>;
+    ms: import("vts").NumberSchema;
+}>;
+export type RemoteStepResult = ExtractSchemaResultType<typeof SchemaRemoteStepResult>;
+export declare const SchemaRemoteSubprocessRequest: import("vts").ObjectSchema<{
+    protocol: import("vts").NumberSchema;
+    request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    owner: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    parent: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    tenant: import("vts").OrSchema<import("vts").NullSchema | import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    workflow: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    version: import("vts").OptionalSchema<import("vts").NumberSchema>;
+    start: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    params: import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>;
+}>;
+export type RemoteSubprocessRequest = ExtractSchemaResultType<typeof SchemaRemoteSubprocessRequest>;
+export declare const SchemaRemoteSubprocessResult: import("vts").ObjectSchema<{
+    protocol: import("vts").NumberSchema;
+    request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    node: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    process: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    status: import("vts").EnumSchema<ProcessStatus>;
+    result: import("vts").OrSchema<import("vts").NullSchema | import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+    error: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        name: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        message: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        stack: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        code: import("vts").OptionalSchema<import("vts").OrSchema<import("vts").NumberSchema | import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+    }>>;
+}>;
+export type RemoteSubprocessResult = ExtractSchemaResultType<typeof SchemaRemoteSubprocessResult>;
+export declare const SchemaRemoteCancel: import("vts").ObjectSchema<{
+    protocol: import("vts").NumberSchema;
+    request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    reason: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+}>;
+export type RemoteCancel = ExtractSchemaResultType<typeof SchemaRemoteCancel>;

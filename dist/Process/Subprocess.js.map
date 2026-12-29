@@ -1,0 +1,1 @@
+{"version":3,"file":"Subprocess.js","sourceRoot":"","sources":["../../src/Process/Subprocess.ts"],"names":[],"mappings":"AACA,OAAO,EAAC,OAAO,EAAC,MAAM,cAAc,CAAC;AAKrC,MAAM,OAAO,UAAW,SAAQ,OAAO;IAKzB,gBAAgB,GAAkB,IAAI,CAAC;IAE1C,kBAAkB,CAAC,EAAiB;QACvC,IAAI,CAAC,gBAAgB,GAAG,EAAE,CAAC;IAC/B,CAAC;IAEM,kBAAkB;QACrB,OAAO,IAAI,CAAC,gBAAgB,CAAC;IACjC,CAAC;CAEJ"}

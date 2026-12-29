@@ -1,0 +1,1428 @@
+{
+  "schemas": [
+    {
+      "unid": "011cf487-106e-4778-bac7-139abe8ffb5a",
+      "name": "ScopeFrame",
+      "description": "Split lineage frame of a token",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "6c6399e0-2e7b-48b5-a55d-f366ed317d04",
+          "name": "split",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Id of the split (token id + step)"
+        },
+        {
+          "unid": "daae384d-82c2-411b-a31a-f109930d1105",
+          "name": "index",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Index of the token in the split"
+        },
+        {
+          "unid": "ef14e3c6-9996-4084-a791-14a256b72332",
+          "name": "count",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Count of tokens of the split, null = unknown"
+        }
+      ]
+    },
+    {
+      "unid": "c49cc0b4-bda1-45f1-a35c-39c2263eac16",
+      "name": "StopError",
+      "description": "Serialized error of a stopped token",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "4c5fa1d9-2ebb-4b62-9ecf-d954328a65de",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Error name"
+        },
+        {
+          "unid": "32faba56-33fe-4c03-8fc3-6f55ec1604fb",
+          "name": "message",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Error message"
+        },
+        {
+          "unid": "cc8c1fe0-207f-4fbf-84a7-1221b724bd10",
+          "name": "stack",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Stack"
+        },
+        {
+          "unid": "afb333c2-3332-4331-8b89-aee4d98b8c30",
+          "name": "code",
+          "type": {
+            "type": "or",
+            "optional": true,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Error code"
+        }
+      ]
+    },
+    {
+      "unid": "5519543f-c02c-4edc-af90-9017de12c42c",
+      "name": "TokenStop",
+      "description": "Stop of a token",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "e085e509-a204-4fc7-919d-e8b6e7ee7dfe",
+          "name": "reason",
+          "type": {
+            "type": "9789f638-0197-4e87-9100-f1f4eabfcdb8",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Reason"
+        },
+        {
+          "unid": "6c3a3828-5368-4ea3-a70a-0a368cc66467",
+          "name": "at",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix ms"
+        },
+        {
+          "unid": "47d2acbd-3b3a-49d8-a4a1-1e352163b962",
+          "name": "message",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Message"
+        },
+        {
+          "unid": "7275f99e-1169-48b6-b2f1-2e934043f05d",
+          "name": "error",
+          "type": {
+            "type": "c49cc0b4-bda1-45f1-a35c-39c2263eac16",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Error"
+        }
+      ]
+    },
+    {
+      "unid": "a3a119ad-5b45-48c4-bb91-5d4634cc1e36",
+      "name": "TokenWait",
+      "description": "Wait condition of a stopped token",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 680
+      },
+      "fields": [
+        {
+          "unid": "026c5772-5ff5-4ca0-bdd4-a7c98685e9c3",
+          "name": "until",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Unix ms, the token is ready again after it"
+        },
+        {
+          "unid": "841340b4-8ce1-437c-9990-8da5502cf969",
+          "name": "event",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Event name for resume()"
+        },
+        {
+          "unid": "190d020a-2329-4442-ab8a-6ec1755444ad",
+          "name": "port",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Output port taken on resume, null = run the entry again (retry)"
+        },
+        {
+          "unid": "f186f686-7622-4809-8687-258b52a6174b",
+          "name": "timeoutPort",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Output port taken when until passed while waiting for an event, null = port"
+        }
+      ]
+    },
+    {
+      "unid": "d4f07d34-eb7a-4a2a-b2a6-45b2466a1813",
+      "name": "TokenRemote",
+      "description": "Remote execution of a token",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 680
+      },
+      "fields": [
+        {
+          "unid": "2715b48e-939d-48f6-9ac8-5721be059a43",
+          "name": "node",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Executing node id"
+        },
+        {
+          "unid": "3940f435-b6f3-4295-96a0-9ea11141b47b",
+          "name": "request",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Request id"
+        },
+        {
+          "unid": "19a3ffa7-6ba3-4675-803b-c96e837dd324",
+          "name": "result",
+          "type": {
+            "type": "unknown",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "RemoteStepResult received by complete(), applied on the next run"
+        }
+      ]
+    },
+    {
+      "unid": "058ae149-918e-4496-9033-70482450eb3c",
+      "name": "Token",
+      "description": "Position of a branch of a process",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 680
+      },
+      "fields": [
+        {
+          "unid": "d06cbe40-9854-42e9-9958-e71c2e0f8c8b",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Token id"
+        },
+        {
+          "unid": "23a3a6e9-d7e6-4c11-bc87-5939c923a7f9",
+          "name": "entry",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry id (never an index)"
+        },
+        {
+          "unid": "89914e95-2ae1-48d8-ad6d-8a415c2cd7ff",
+          "name": "port",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Input port it arrived on"
+        },
+        {
+          "unid": "e9d86c09-08bc-420c-9dd9-89a8fda82f8e",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Params"
+        },
+        {
+          "unid": "b66f8453-92e2-4fd0-8691-c9d0ccce846b",
+          "name": "status",
+          "type": {
+            "type": "7eac344e-939f-4fa5-a6e9-50121e3e4c96",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Status"
+        },
+        {
+          "unid": "e10eac61-42a9-4ece-b9c3-f94e547c17a6",
+          "name": "scope",
+          "type": {
+            "type": "011cf487-106e-4778-bac7-139abe8ffb5a",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Split lineage, innermost last"
+        },
+        {
+          "unid": "07283235-8d00-4e37-a699-43eab9b4ebe8",
+          "name": "attempt",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Retries of the current entry"
+        },
+        {
+          "unid": "c2f6fd29-8160-4a78-8d11-e6c176ce2095",
+          "name": "stop",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "5519543f-c02c-4edc-af90-9017de12c42c",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Stop, null while ready"
+        },
+        {
+          "unid": "61d08ed7-db18-4903-a9c0-03a1fcd7f6a1",
+          "name": "wait",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "a3a119ad-5b45-48c4-bb91-5d4634cc1e36",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Wait condition"
+        },
+        {
+          "unid": "59be7701-720b-459e-9716-1efd97968c17",
+          "name": "breakpointPassed",
+          "type": {
+            "type": "boolean",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Breakpoint before of the current entry already passed"
+        },
+        {
+          "unid": "664f6740-2dc2-45e0-9fd9-049142afac88",
+          "name": "remote",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "d4f07d34-eb7a-4a2a-b2a6-45b2466a1813",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Remote execution"
+        }
+      ]
+    },
+    {
+      "unid": "7bcda2eb-29b9-4cb8-83a6-5879923bf6a9",
+      "name": "JoinArrival",
+      "description": "Token that arrived at a join",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1000
+      },
+      "fields": [
+        {
+          "unid": "7bcc3e6e-067a-4946-92ee-706a2d1e7626",
+          "name": "token",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Token id"
+        },
+        {
+          "unid": "be0a0bfa-e625-4787-9ec5-aab23253ce26",
+          "name": "index",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Index in the split"
+        },
+        {
+          "unid": "a833e75a-36e4-453c-bc67-9857f734f0ce",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Params"
+        }
+      ]
+    },
+    {
+      "unid": "ab96d2f5-fc38-4408-b3d8-63c1ab507d5a",
+      "name": "JoinState",
+      "description": "State of a join entry for one split",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 1000
+      },
+      "fields": [
+        {
+          "unid": "42d27dec-f24b-4ccc-b9ac-c1284fb152df",
+          "name": "entry",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Join entry id"
+        },
+        {
+          "unid": "b4881065-1143-45b5-b971-a24733a39351",
+          "name": "split",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Split id (innermost scope frame)"
+        },
+        {
+          "unid": "a4c9486a-9422-43b1-95ba-0a4fc12a71fc",
+          "name": "count",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Expected tokens, null = unknown"
+        },
+        {
+          "unid": "e664454c-2873-41c6-ba8a-d29e4e7fa4cc",
+          "name": "scope",
+          "type": {
+            "type": "011cf487-106e-4778-bac7-139abe8ffb5a",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Scope of the emitted token (outer frames)"
+        },
+        {
+          "unid": "16133812-d1aa-4dea-81bd-593425b37f32",
+          "name": "arrived",
+          "type": {
+            "type": "7bcda2eb-29b9-4cb8-83a6-5879923bf6a9",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Arrived tokens, waiting for the decision"
+        },
+        {
+          "unid": "b7967b01-3da9-4044-a22f-38363d2566df",
+          "name": "received",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Count of tokens received"
+        },
+        {
+          "unid": "26e830d7-7443-4b0b-a66c-26731c7b3d4b",
+          "name": "done",
+          "type": {
+            "type": "boolean",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Join already emitted, later arrivals are absorbed"
+        },
+        {
+          "unid": "9b2aa9e1-f533-4e4b-9889-5a2a1206f668",
+          "name": "deadline",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Unix ms of the join timeout"
+        }
+      ]
+    },
+    {
+      "unid": "72094611-64c3-4f4f-b967-b738b1dc2754",
+      "name": "RecordJoinState",
+      "description": "Join states by key entryId|splitId",
+      "extend": {
+        "type": "object2",
+        "value": "ab96d2f5-fc38-4408-b3d8-63c1ab507d5a"
+      },
+      "pos": {
+        "x": 800,
+        "y": 1000
+      },
+      "fields": []
+    },
+    {
+      "unid": "13db6c13-6a69-4bb8-a561-a9e833367b07",
+      "name": "ProcessStats",
+      "description": "Statistics of a process",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1320
+      },
+      "fields": [
+        {
+          "unid": "7542f8c4-8a76-4b5f-a531-46553fd0f5fb",
+          "name": "steps",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Steps of the current/last run"
+        },
+        {
+          "unid": "8a185dcc-08fd-49fa-bfc8-1de99a39ad75",
+          "name": "stepsTotal",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Steps over all runs"
+        },
+        {
+          "unid": "6e583ef2-4093-4dd0-99d2-e99bf4af0809",
+          "name": "runTime",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Ms of the current/last run"
+        },
+        {
+          "unid": "0ec83be9-c5cc-4163-85b3-7982b9c02919",
+          "name": "workTime",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Ms over all runs"
+        },
+        {
+          "unid": "44081715-7f63-457e-9d6a-13a90b65e063",
+          "name": "began",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Unix ms of the first run"
+        },
+        {
+          "unid": "f66c64f4-1cee-4270-a540-d3ca25716a69",
+          "name": "ended",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Unix ms of the end"
+        }
+      ]
+    },
+    {
+      "unid": "926c6cb5-c48e-4f6b-8380-7db233575447",
+      "name": "TraceRecord",
+      "description": "One step in the trace",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 1320
+      },
+      "fields": [
+        {
+          "unid": "3e30b36b-1b1c-4299-9e9b-b052891d0c02",
+          "name": "at",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix ms"
+        },
+        {
+          "unid": "6d72be72-76fb-4d78-b75c-99a0117c9a61",
+          "name": "token",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Token id"
+        },
+        {
+          "unid": "c323b343-002e-4293-8209-47d3aab3e762",
+          "name": "entry",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry id"
+        },
+        {
+          "unid": "71be5f72-acf8-4abe-9e73-a704089fc4f9",
+          "name": "type",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry type"
+        },
+        {
+          "unid": "134d2d95-95b1-4db9-b687-71c3964eed82",
+          "name": "kind",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "emit, wait, end, jump, join, error, stop, cancel"
+        },
+        {
+          "unid": "ccd43fce-ef45-4bc2-ad48-3b8abb2d8ce9",
+          "name": "ports",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Emitted ports"
+        },
+        {
+          "unid": "b58ef191-8665-477a-949d-2f2e926a4bc8",
+          "name": "ms",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Duration"
+        },
+        {
+          "unid": "92a9e7b6-844c-4cdf-ac87-1cf23f8547e7",
+          "name": "message",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Message"
+        },
+        {
+          "unid": "8c11f742-eb10-408e-9744-cf5b82bdc149",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Params (only with trace params)"
+        }
+      ]
+    },
+    {
+      "unid": "4812e5df-08f0-416c-817c-cfe6936f4a8a",
+      "name": "ProcessState",
+      "description": "Persistable state of a process (format 2)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 1320
+      },
+      "fields": [
+        {
+          "unid": "b8b1fdea-bf2d-47d3-93c3-0b4992f1cfd9",
+          "name": "format",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Always 2"
+        },
+        {
+          "unid": "a7d715da-c2a3-4a06-9090-3a7a8f1ec3f8",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Process id"
+        },
+        {
+          "unid": "c4e50800-6629-4c7c-b515-13c4f4a9fe88",
+          "name": "revision",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Optimistic concurrency in the store"
+        },
+        {
+          "unid": "d53ceac6-7ccf-4a30-a254-3d334739b073",
+          "name": "workflow",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow id"
+        },
+        {
+          "unid": "e4537074-d46c-4a1a-a322-005302116c27",
+          "name": "version",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Definition version the process runs on"
+        },
+        {
+          "unid": "1b21bc99-91d7-4aa9-8a3b-826dcd695f0a",
+          "name": "hash",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Hash of that version"
+        },
+        {
+          "unid": "54576e82-3ebd-4ed2-8691-f7acfab9ac28",
+          "name": "autoAdopt",
+          "type": {
+            "type": "boolean",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Follow new versions automatically"
+        },
+        {
+          "unid": "174433c7-138e-4b95-a1c7-574f4e9f37f8",
+          "name": "status",
+          "type": {
+            "type": "a83b959f-3cd8-4526-982f-184df60a1c78",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Status"
+        },
+        {
+          "unid": "b8e71552-6425-46b4-af26-a4e1ea8ce5be",
+          "name": "parentId",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Parent process"
+        },
+        {
+          "unid": "0140e9e8-25d1-4474-a1dc-0823cea7428b",
+          "name": "rootId",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Root process"
+        },
+        {
+          "unid": "543fc51e-9a74-49bd-bede-7c92a2f314a0",
+          "name": "owner",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Owner node"
+        },
+        {
+          "unid": "6ee85469-1c60-47a9-9d55-d72ef1b8ff37",
+          "name": "tenant",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Tenant"
+        },
+        {
+          "unid": "5e1ae4a9-8072-4b1a-8db6-d511c4c1ded9",
+          "name": "triggerSource",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Trigger source"
+        },
+        {
+          "unid": "3bce6d49-b988-43c1-b1ac-df909c0a5d4c",
+          "name": "meta",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Free data: name, percent, responsible ..."
+        },
+        {
+          "unid": "fc8e5b08-6091-47cb-9a0b-3423605ca318",
+          "name": "global",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Process global data"
+        },
+        {
+          "unid": "7099e3fa-5629-4d5c-9fe7-03cc1ecdfa57",
+          "name": "tokens",
+          "type": {
+            "type": "058ae149-918e-4496-9033-70482450eb3c",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Active and stopped tokens"
+        },
+        {
+          "unid": "d447719b-8a44-4c8b-b0e7-c2ed43237650",
+          "name": "joins",
+          "type": {
+            "type": "72094611-64c3-4f4f-b967-b738b1dc2754",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Join states"
+        },
+        {
+          "unid": "0ef9cf58-3abc-4628-8e2b-2fbe0d66d4e5",
+          "name": "stats",
+          "type": {
+            "type": "13db6c13-6a69-4bb8-a561-a9e833367b07",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Statistics"
+        },
+        {
+          "unid": "71afc804-e338-4607-ae23-4ca33ee7e3ee",
+          "name": "result",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "1ca53e89-51a1-422b-952c-937009aea960",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Params of the End reached"
+        },
+        {
+          "unid": "fb721969-847a-4271-90ad-347a19a3ce03",
+          "name": "wakeAt",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Unix ms when a waiting token or join gets due, for the scheduler"
+        },
+        {
+          "unid": "a3a9c279-8d18-4520-bcbc-f324ddc1a7cc",
+          "name": "trace",
+          "type": {
+            "type": "926c6cb5-c48e-4f6b-8380-7db233575447",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Trace (optional)"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "a83b959f-3cd8-4526-982f-184df60a1c78",
+      "name": "ProcessStatus",
+      "description": "Status of a process, derived from its tokens",
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "570e82d0-c808-4c16-b227-3f313a256576",
+          "name": "new",
+          "value": "new"
+        },
+        {
+          "unid": "56812058-eadd-49be-90f5-561a9c5f6de2",
+          "name": "running",
+          "value": "running"
+        },
+        {
+          "unid": "be726d91-6462-41a3-ac60-f6c5aae81b4a",
+          "name": "waiting",
+          "value": "waiting"
+        },
+        {
+          "unid": "27bc8a64-21c6-4c12-b5aa-14df92a76a2e",
+          "name": "ended",
+          "value": "ended"
+        },
+        {
+          "unid": "13578567-0de8-46ef-8b5b-d147a914e7ef",
+          "name": "failed",
+          "value": "failed"
+        },
+        {
+          "unid": "e608804d-696a-462d-aaee-1201753c3934",
+          "name": "aborted",
+          "value": "aborted"
+        }
+      ]
+    },
+    {
+      "unid": "7eac344e-939f-4fa5-a6e9-50121e3e4c96",
+      "name": "TokenStatus",
+      "description": "Status of a stored token (ended, joined and cancelled tokens are removed)",
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "c9be75fb-fe44-404e-bcf4-10430cc18d6f",
+          "name": "ready",
+          "value": "ready"
+        },
+        {
+          "unid": "d1a8bdb0-3007-4b53-8e60-b9dde7376903",
+          "name": "stopped",
+          "value": "stopped"
+        }
+      ]
+    },
+    {
+      "unid": "9789f638-0197-4e87-9100-f1f4eabfcdb8",
+      "name": "StopReason",
+      "description": "Why a token stopped",
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "91e97d34-24a0-4fcc-8a63-dda7340a298e",
+          "name": "error",
+          "value": "error"
+        },
+        {
+          "unid": "758a7794-6bbd-4e6d-a1b4-ad41c241d3ac",
+          "name": "breakpoint",
+          "value": "breakpoint"
+        },
+        {
+          "unid": "a3d5ab44-0f31-418e-8d96-6036c1f13ff2",
+          "name": "wait",
+          "value": "wait"
+        },
+        {
+          "unid": "4f685447-bcc6-4d32-93c7-f4706094a3a9",
+          "name": "remote",
+          "value": "remote"
+        },
+        {
+          "unid": "c443b566-708b-4dee-ade8-586e8ce61028",
+          "name": "guard",
+          "value": "guard"
+        },
+        {
+          "unid": "4b37c269-aebb-4b4c-83d0-4e1901bc3a74",
+          "name": "missing-port",
+          "value": "missing-port"
+        },
+        {
+          "unid": "d555c973-dce3-4309-acd9-cb56d78cde39",
+          "name": "node-missing",
+          "value": "node-missing"
+        },
+        {
+          "unid": "370e9182-e925-41e2-9d25-c58d06290993",
+          "name": "aborted",
+          "value": "aborted"
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "history": {
+    "d4f07d34-eb7a-4a2a-b2a6-45b2466a1813": [
+      {
+        "ts": 1798540300166,
+        "kind": "schema",
+        "snapshot": {
+          "unid": "d4f07d34-eb7a-4a2a-b2a6-45b2466a1813",
+          "name": "TokenRemote",
+          "description": "Remote execution of a token",
+          "extend": {
+            "type": "object"
+          },
+          "pos": {
+            "x": 420,
+            "y": 680
+          },
+          "fields": [
+            {
+              "unid": "2715b48e-939d-48f6-9ac8-5721be059a43",
+              "name": "node",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Executing node id"
+            },
+            {
+              "unid": "3940f435-b6f3-4295-96a0-9ea11141b47b",
+              "name": "request",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Request id"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+import { ProcessStatus, SchemaSubWorkflowConfig } from '../Schemas/index.js';
+import { Ports } from '../Runtime/Ports.js';
+import { Step } from '../Runtime/StepResult.js';
+export class SubWorkflowHandler {
+    static PARAM = '__subprocess';
+    type = 'SubWorkflow';
+    version = 1;
+    category = 'flow';
+    configSchema = SchemaSubWorkflowConfig;
+    static event(childId) {
+        return `subprocess:${childId}`;
+    }
+    outputs() {
+        return [{ name: Ports.ACTION }];
+    }
+    run(ctx, params, config) {
+        const pending = params[SubWorkflowHandler.PARAM];
+        if (pending !== undefined) {
+            if (pending.status === undefined) {
+                throw new Error(`sub-process ${pending.id} (${config.workflow}) is still running`);
+            }
+            const rest = { ...params };
+            delete rest[SubWorkflowHandler.PARAM];
+            return this._finish(rest, config, pending.id, pending.status, pending.result ?? null, pending.message);
+        }
+        const options = {};
+        if (config.version !== undefined) {
+            options.version = config.version;
+        }
+        if (config.start !== undefined) {
+            options.start = config.start;
+        }
+        const done = (child) => {
+            if (child.status !== ProcessStatus.ended && child.status !== ProcessStatus.failed && child.status !== ProcessStatus.aborted && ctx.persistent) {
+                return Step.wait({
+                    event: SubWorkflowHandler.event(child.id),
+                    rerun: true,
+                    params: { ...params, [SubWorkflowHandler.PARAM]: { id: child.id } }
+                });
+            }
+            const stop = child.tokens.find((t) => t.stop !== null)?.stop;
+            const message = stop ? `${stop.reason}${stop.message === undefined ? '' : ` ${stop.message}`}` : undefined;
+            return this._finish(params, config, child.id, child.status, child.result, message);
+        };
+        const child = ctx.subprocess(config.workflow, params, options);
+        return child instanceof Promise ? child.then(done) : done(child);
+    }
+    _finish(params, config, id, status, result, message) {
+        if (status !== ProcessStatus.ended) {
+            throw new Error(`sub-process ${id} (${config.workflow}) is ${status}${message === undefined ? '' : `: ${message}`}`);
+        }
+        const data = result ?? {};
+        return Step.next(Ports.ACTION, config.as === undefined ? { ...params, ...data } : { ...params, [config.as]: data });
+    }
+}
+//# sourceMappingURL=SubWorkflowHandler.js.map

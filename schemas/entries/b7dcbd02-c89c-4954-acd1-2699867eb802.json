@@ -1,0 +1,142 @@
+{
+  "schemas": [
+    {
+      "unid": "c54f2b14-1f9b-4a9e-944f-04cbd01690d7",
+      "name": "EqualConfig",
+      "description": "Config of Equal (format 1): ports true / false",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "a451fadf-0b6d-4095-bf81-6dfeed9a6684",
+          "name": "checkField",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param name"
+        },
+        {
+          "unid": "2d05a204-cf8b-4ec8-97d5-614b87837664",
+          "name": "checkValue",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Value, compared case-insensitive as string"
+        }
+      ]
+    },
+    {
+      "unid": "5ad7198b-f8d9-4450-98e6-556d35445677",
+      "name": "FieldToConfig",
+      "description": "Config of FieldTo (format 1): renames params",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "c47cfd7d-9caa-4cf6-9429-fdb9576a729d",
+          "name": "fieldTo",
+          "type": {
+            "type": "be9adfeb-d298-4471-b51b-684a4f4ee0a3",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Old name -> new name"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "links": [],
+  "history": {
+    "c54f2b14-1f9b-4a9e-944f-04cbd01690d7": [
+      {
+        "ts": 1798539771448,
+        "kind": "schema",
+        "snapshot": {
+          "unid": "c54f2b14-1f9b-4a9e-944f-04cbd01690d7",
+          "name": "EqualConfig",
+          "description": "Config of Equal (format 1): ports true / false",
+          "extend": {
+            "type": "object"
+          },
+          "pos": {
+            "x": 40,
+            "y": 40
+          },
+          "fields": [
+            {
+              "unid": "a451fadf-0b6d-4095-bf81-6dfeed9a6684",
+              "name": "checkField",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Param name"
+            },
+            {
+              "unid": "2d05a204-cf8b-4ec8-97d5-614b87837664",
+              "name": "checkValue",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Value, compared case-insensitive as string"
+            }
+          ]
+        }
+      }
+    ],
+    "5ad7198b-f8d9-4450-98e6-556d35445677": [
+      {
+        "ts": 1798539771448,
+        "kind": "schema",
+        "snapshot": {
+          "unid": "5ad7198b-f8d9-4450-98e6-556d35445677",
+          "name": "FieldToConfig",
+          "description": "Config of FieldTo (format 1): renames params",
+          "extend": {
+            "type": "object"
+          },
+          "pos": {
+            "x": 420,
+            "y": 40
+          },
+          "fields": [
+            {
+              "unid": "c47cfd7d-9caa-4cf6-9429-fdb9576a729d",
+              "name": "fieldTo",
+              "type": {
+                "type": "be9adfeb-d298-4471-b51b-684a4f4ee0a3",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Old name -> new name"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

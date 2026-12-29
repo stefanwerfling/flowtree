@@ -1,0 +1,1 @@
+{"version":3,"file":"EngineException.js","sourceRoot":"","sources":["../../src/Engine/EngineException.ts"],"names":[],"mappings":"AACA,OAAO,EAAC,SAAS,EAAC,MAAM,sBAAsB,CAAC;AAK/C,MAAM,OAAO,eAAgB,SAAQ,SAAS;IAEnC,MAAM,CAAU,eAAe,GAAG,CAAC,CAAC;IACpC,MAAM,CAAU,gBAAgB,GAAG,CAAC,CAAC;IACrC,MAAM,CAAU,IAAI,GAAG,CAAC,CAAC;IACzB,MAAM,CAAU,OAAO,GAAG,CAAC,CAAC"}

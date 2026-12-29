@@ -1,0 +1,649 @@
+{
+  "schemas": [
+    {
+      "unid": "98b952ba-f777-477a-bd12-361dcc19adde",
+      "name": "EndConfig",
+      "description": "Config of End",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "9b099bb8-31f2-479b-9290-fcee9640a2a2",
+          "name": "terminate",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "End the whole process (cancel the other tokens)"
+        }
+      ]
+    },
+    {
+      "unid": "548bf9d4-75a7-45c3-86ca-7676eaa73889",
+      "name": "ConditionConfig",
+      "description": "Config of Condition: ports true / false",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "726d0349-0657-40f9-b180-803898c1a69f",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path, e.g. order.total"
+        },
+        {
+          "unid": "7e0acfcd-8b60-4b6c-b486-683c3a306c40",
+          "name": "op",
+          "type": {
+            "type": "e239307f-fc61-43c2-a3d2-282c067e4bf6",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Operator"
+        },
+        {
+          "unid": "ca4a3b00-1542-499b-83ee-4fa018cbd750",
+          "name": "value",
+          "type": {
+            "type": "unknown",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Value to compare with (array for in)"
+        },
+        {
+          "unid": "b3a64365-46db-4aa0-a949-dce7040c8351",
+          "name": "ignoreCase",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Compare strings case-insensitive"
+        }
+      ]
+    },
+    {
+      "unid": "defa7257-430a-48b3-841d-e3e193af5eda",
+      "name": "SwitchCase",
+      "description": "Case of a Switch",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 680
+      },
+      "fields": [
+        {
+          "unid": "57f8851d-260b-4430-a400-3ce8e11d8c0c",
+          "name": "port",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Output port"
+        },
+        {
+          "unid": "a50c73a2-2e7b-457e-b372-6d63ed779e86",
+          "name": "value",
+          "type": {
+            "type": "unknown",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Value"
+        }
+      ]
+    },
+    {
+      "unid": "131ec369-39ee-4ece-9a4a-2bea821bfd68",
+      "name": "SwitchConfig",
+      "description": "Config of Switch: one port per case + default",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 680
+      },
+      "fields": [
+        {
+          "unid": "03010c77-d51a-41aa-b073-0282a3a093a1",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path"
+        },
+        {
+          "unid": "5941d48c-20b0-448e-a222-3170bb7da0d5",
+          "name": "cases",
+          "type": {
+            "type": "defa7257-430a-48b3-841d-e3e193af5eda",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Cases, first match wins"
+        },
+        {
+          "unid": "a7c2496e-9fe6-4a2e-99c8-9ea2ce68a05e",
+          "name": "ignoreCase",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Compare strings case-insensitive"
+        }
+      ]
+    },
+    {
+      "unid": "04181ebf-1289-4006-92f2-7e460d49c7bb",
+      "name": "SetConfig",
+      "description": "Config of Set: params mapping (paths, no code)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 680
+      },
+      "fields": [
+        {
+          "unid": "d22f3662-a5e7-4dd0-9614-9e2332c4fee2",
+          "name": "values",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Target path -> literal value"
+        },
+        {
+          "unid": "c21ebc02-125e-4d08-9945-2e5405f2e20e",
+          "name": "copy",
+          "type": {
+            "type": "be9adfeb-d298-4471-b51b-684a4f4ee0a3",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Target path -> source path"
+        },
+        {
+          "unid": "90650ade-45ab-4089-8c17-0e43e0200577",
+          "name": "remove",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Paths to remove"
+        },
+        {
+          "unid": "2e55b398-5757-4b2d-a3d6-dfb96399bda5",
+          "name": "keepOnly",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Keep only these top-level keys (applied first)"
+        }
+      ]
+    },
+    {
+      "unid": "13126240-c2db-4f57-8688-dff971f2a5ad",
+      "name": "SplitConfig",
+      "description": "Config of Split: one token per array element (port item, empty array: port empty)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1000
+      },
+      "fields": [
+        {
+          "unid": "ca704f25-4134-4f21-9d60-8ef83e3cd0f3",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the array"
+        },
+        {
+          "unid": "f3c89b99-5a6a-497b-b11a-70701bce465c",
+          "name": "as",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param name of the element, default item"
+        },
+        {
+          "unid": "c7ac7595-44fc-41bf-a67a-19b234c06d04",
+          "name": "batchSize",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Elements per token (integer >= 1), default 1"
+        }
+      ]
+    },
+    {
+      "unid": "b9f20575-be94-4153-9591-053a3c2e5152",
+      "name": "JoinConfig",
+      "description": "Config of Join: collects the tokens of a split (ports action, timeout)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 1000
+      },
+      "fields": [
+        {
+          "unid": "c8635851-ea97-4a2d-8a5d-ca801a7f08a4",
+          "name": "mode",
+          "type": {
+            "type": "fd43c0b5-93b9-4951-830f-f9698594a060",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Default all"
+        },
+        {
+          "unid": "2980ad29-0f8c-4fcf-a22b-130d9483e243",
+          "name": "count",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Tokens for mode count"
+        },
+        {
+          "unid": "55c74f45-6da0-4815-95b8-ba55fd4a551b",
+          "name": "merge",
+          "type": {
+            "type": "652874ce-0d45-4e2d-b6d6-b7de74509043",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Default array"
+        },
+        {
+          "unid": "89489711-61ca-4a98-b909-e967577ba7f2",
+          "name": "key",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param name for merge array, default items"
+        },
+        {
+          "unid": "3991f1d5-fc7b-4734-87d9-bdef2a3478e0",
+          "name": "timeout",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Ms after the first arrival, then emit what arrived on port timeout"
+        },
+        {
+          "unid": "09a0f922-ad9e-47e7-9c0e-f1f4b383ee39",
+          "name": "rest",
+          "type": {
+            "type": "1230bdf2-8a38-4699-9ca8-6713f7fe3fcc",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Default cancel"
+        }
+      ]
+    },
+    {
+      "unid": "d3ff7fab-22f8-41ec-b744-4688f460a3b8",
+      "name": "AggregateConfig",
+      "description": "Config of Aggregate: collects one field of all tokens of a split",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 1000
+      },
+      "fields": [
+        {
+          "unid": "8108bffb-392f-4630-b174-cfaecca28e77",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path to collect"
+        },
+        {
+          "unid": "e6a2ae48-3a29-406b-ac95-ca2cbf2b0978",
+          "name": "as",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param name of the list, default the field name"
+        }
+      ]
+    },
+    {
+      "unid": "c7279011-c84f-41e2-9621-7e4e8970caa8",
+      "name": "WaitConfig",
+      "description": "Config of Wait (port action, timeout when waiting for an event)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1320
+      },
+      "fields": [
+        {
+          "unid": "032a5554-4282-4569-9d51-da7763b22fd4",
+          "name": "seconds",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Wait seconds"
+        },
+        {
+          "unid": "e2ee3836-c633-4306-81c2-8b49304fceea",
+          "name": "until",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Wait until Unix ms"
+        },
+        {
+          "unid": "986b0bdb-7cac-4b93-91e8-f8e43329844d",
+          "name": "event",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Wait for an event (resume)"
+        },
+        {
+          "unid": "ab93f8da-b545-45cc-bc67-d4d65f49156a",
+          "name": "timeout",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Seconds to wait for the event, then port timeout"
+        }
+      ]
+    },
+    {
+      "unid": "9e33b98d-daac-4891-b410-c5065450791c",
+      "name": "SubWorkflowConfig",
+      "description": "Config of SubWorkflow: runs a workflow as child process (ports action, error)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 1320
+      },
+      "fields": [
+        {
+          "unid": "acfd9932-23b3-4277-b822-98968b795878",
+          "name": "workflow",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow id"
+        },
+        {
+          "unid": "5c4c41b5-a0c5-46d6-a1ab-de7eb6356f23",
+          "name": "version",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Version, default the latest"
+        },
+        {
+          "unid": "298d685e-8910-4b1c-b68a-b98aa2e4bb3d",
+          "name": "start",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Start entry id, default the first start"
+        },
+        {
+          "unid": "8ad89b0b-b6dd-44f3-a52f-7938fe5d12f9",
+          "name": "as",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param name for the child result, default merged into the params"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "e239307f-fc61-43c2-a3d2-282c067e4bf6",
+      "name": "ConditionOperator",
+      "description": "Operator of a Condition",
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "ff2b5248-2c96-4595-b861-8916beba9497",
+          "name": "eq",
+          "value": "eq"
+        },
+        {
+          "unid": "c3bf7694-0343-4870-8a4c-aadc304881cd",
+          "name": "ne",
+          "value": "ne"
+        },
+        {
+          "unid": "3ba22a4e-eb02-4b71-81b9-e24b31096abd",
+          "name": "gt",
+          "value": "gt"
+        },
+        {
+          "unid": "cbf1f792-f48e-42f8-88e5-acf1189aff0f",
+          "name": "gte",
+          "value": "gte"
+        },
+        {
+          "unid": "45f16f82-b86e-42e6-b1a1-f9be5fda6c1f",
+          "name": "lt",
+          "value": "lt"
+        },
+        {
+          "unid": "14ccfd32-be1c-43e0-9be3-f56e937b28b6",
+          "name": "lte",
+          "value": "lte"
+        },
+        {
+          "unid": "8b29f256-ddaf-43c4-b12a-1af7bf8306d0",
+          "name": "exists",
+          "value": "exists"
+        },
+        {
+          "unid": "4878f671-4baf-4a7b-944f-d671bf9e714d",
+          "name": "empty",
+          "value": "empty"
+        },
+        {
+          "unid": "fe5f530d-a0e7-4202-b235-c8fae5e22c69",
+          "name": "in",
+          "value": "in"
+        },
+        {
+          "unid": "f4c4384d-4898-4453-ba32-e574f8b07c2d",
+          "name": "contains",
+          "value": "contains"
+        },
+        {
+          "unid": "bc6d816e-ddc4-4df4-82cf-2dd2420e8fa6",
+          "name": "regex",
+          "value": "regex"
+        }
+      ]
+    },
+    {
+      "unid": "fd43c0b5-93b9-4951-830f-f9698594a060",
+      "name": "JoinMode",
+      "description": "Join mode",
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "57defc64-0ae0-4649-9ef3-bc5f0dc025f6",
+          "name": "all",
+          "value": "all"
+        },
+        {
+          "unid": "9c72dfaf-960a-4d64-841b-68b3a2e6f64d",
+          "name": "any",
+          "value": "any"
+        },
+        {
+          "unid": "2d5d033d-c797-4531-b052-389f93a6f773",
+          "name": "count",
+          "value": "count"
+        }
+      ]
+    },
+    {
+      "unid": "652874ce-0d45-4e2d-b6d6-b7de74509043",
+      "name": "JoinMerge",
+      "description": "How a join merges the params",
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "3bc49d0e-e974-4ce4-814f-4368ebc39165",
+          "name": "array",
+          "value": "array"
+        },
+        {
+          "unid": "eed74aeb-96fe-4043-a9d3-7d7dc767a6bd",
+          "name": "object",
+          "value": "object"
+        },
+        {
+          "unid": "bab86e0b-28ab-48f0-8fd4-69c272498264",
+          "name": "first",
+          "value": "first"
+        }
+      ]
+    },
+    {
+      "unid": "1230bdf2-8a38-4699-9ca8-6713f7fe3fcc",
+      "name": "JoinRest",
+      "description": "What happens to the other tokens after a join any/count emitted",
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "values": [
+        {
+          "unid": "ae1cadf8-93fb-492b-8516-2d0a20fcf240",
+          "name": "cancel",
+          "value": "cancel"
+        },
+        {
+          "unid": "966cbc42-6cc4-43f5-9817-345e4d198b4f",
+          "name": "continue",
+          "value": "continue"
+        }
+      ]
+    }
+  ],
+  "links": []
+}

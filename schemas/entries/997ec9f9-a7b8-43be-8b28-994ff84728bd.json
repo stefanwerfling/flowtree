@@ -1,0 +1,205 @@
+{
+  "schemas": [
+    {
+      "unid": "5c88321f-2804-4bf3-9cc4-da33d6ea6a08",
+      "name": "EdgeFrom",
+      "description": "Source of an edge",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "5251278d-e76b-4c3e-a813-bfff4f1dc53d",
+          "name": "entry",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry id"
+        },
+        {
+          "unid": "219a13fb-d1de-4228-bd38-9c5518475467",
+          "name": "port",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Output port name"
+        }
+      ]
+    },
+    {
+      "unid": "124966eb-ad8f-4936-9ecb-ef889f8e920d",
+      "name": "EdgeTo",
+      "description": "Target of an edge inside the workflow",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "e159eeba-9426-426b-ad16-6e3f6b97b144",
+          "name": "entry",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry id"
+        },
+        {
+          "unid": "893029d3-e7d1-4855-982d-bbdba46e1e45",
+          "name": "port",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Input port, default in"
+        }
+      ]
+    },
+    {
+      "unid": "983e279d-ab8c-42a5-82ef-37b5ed63668a",
+      "name": "EdgeTarget",
+      "description": "Target of an edge outside the workflow (format 1: Connector)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "5445cf63-2b31-4f81-8fdf-a4738d7922e2",
+          "name": "entry",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry id"
+        },
+        {
+          "unid": "b74b43a4-7cd7-4cd7-9194-013847b2cd79",
+          "name": "workflow",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow id if known"
+        }
+      ]
+    },
+    {
+      "unid": "e3d7c0e7-6846-4425-9e60-6a0821e5fcfa",
+      "name": "EdgeDefinition",
+      "description": "Edge from an output port to an entry; exactly one of to and target",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "b5bbc87f-2ccc-44bb-842c-891254d38764",
+          "name": "from",
+          "type": {
+            "type": "5c88321f-2804-4bf3-9cc4-da33d6ea6a08",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Source"
+        },
+        {
+          "unid": "87d24683-0867-48d8-ad27-fb23493e9053",
+          "name": "to",
+          "type": {
+            "type": "124966eb-ad8f-4936-9ecb-ef889f8e920d",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Target in this workflow"
+        },
+        {
+          "unid": "79823a7f-27b5-4ecf-a600-32ec6290efc8",
+          "name": "target",
+          "type": {
+            "type": "983e279d-ab8c-42a5-82ef-37b5ed63668a",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Target outside this workflow"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "links": [],
+  "history": {
+    "983e279d-ab8c-42a5-82ef-37b5ed63668a": [
+      {
+        "ts": 1798539771445,
+        "kind": "schema",
+        "snapshot": {
+          "unid": "983e279d-ab8c-42a5-82ef-37b5ed63668a",
+          "name": "EdgeTarget",
+          "description": "Target of an edge outside the workflow (format 1: Connector)",
+          "extend": {
+            "type": "object"
+          },
+          "pos": {
+            "x": 800,
+            "y": 40
+          },
+          "fields": [
+            {
+              "unid": "5445cf63-2b31-4f81-8fdf-a4738d7922e2",
+              "name": "entry",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Entry id"
+            },
+            {
+              "unid": "b74b43a4-7cd7-4cd7-9194-013847b2cd79",
+              "name": "workflow",
+              "type": {
+                "type": "string",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Workflow id if known"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

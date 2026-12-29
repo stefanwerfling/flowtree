@@ -1,0 +1,88 @@
+{
+  "name": "@stefanwerfling/flowtree",
+  "version": "0.1.0",
+  "description": "FlowTree - workflow engine with token runtime, format 2 definitions and vts schemas",
+  "author": "Stefan Werfling",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./schemas": {
+      "import": "./dist/Schemas/index.js",
+      "types": "./dist/Schemas/index.d.ts"
+    },
+    "./model": {
+      "import": "./dist/Model/index.js",
+      "types": "./dist/Model/index.d.ts"
+    },
+    "./node": {
+      "import": "./dist/Node/index.js",
+      "types": "./dist/Node/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "schemas"
+  ],
+  "keywords": [
+    "workflow",
+    "process",
+    "engine"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run clean && npm run compile",
+    "clean": "rm -rf dist",
+    "compile": "tsc --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.test.json",
+    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "schemas": "vtseditor"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@types/node": "^22.15.18",
+    "@typescript-eslint/eslint-plugin": "^8.21.0",
+    "@typescript-eslint/parser": "^8.21.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-prefer-arrow": "^1.2.3",
+    "globals": "^17.15.1",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2",
+    "vtseditor": "git+https://github.com/stefanwerfling/vtseditor.git"
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stefanwerfling/flowtree.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stefanwerfling/flowtree/issues"
+  },
+  "homepage": "https://github.com/stefanwerfling/flowtree#readme",
+  "dependencies": {
+    "vts": "git+https://github.com/OpenSourcePKG/vts.git#9b4ed6ac16df11e6154149fdc0095094d64beee1"
+  },
+  "vtseditor": {
+    "exports": [
+      {
+        "schemaFile": "schemas/schema.json",
+        "schemaPrefix": "Schema"
+      }
+    ]
+  }
+}

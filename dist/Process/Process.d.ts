@@ -1,0 +1,35 @@
+import { Logger } from '../Core/index.js';
+import type { Entry } from '../Entry/Entry.js';
+import type { EntryParams } from '../Entry/IEntry.js';
+import { ProcessGlobalData } from './ProcessGlobalData.js';
+import { ProcessInfo } from './ProcessInfo.js';
+import { ProcessParamList } from './ProcessParamList.js';
+export declare class Process {
+    protected _global_data: ProcessGlobalData;
+    protected _id: string;
+    protected _params: ProcessParamList;
+    protected _workflow_start: Entry | null;
+    protected _current_workflow_entry: Entry | null;
+    protected _workflow_end: Entry | null;
+    protected _processinfo: ProcessInfo;
+    constructor(id?: string | null);
+    protected _getLogger(): Logger;
+    getGlobalData(): ProcessGlobalData;
+    getId(): string;
+    getParamList(): ProcessParamList;
+    setWorkflowStart(start: Entry): void;
+    getWorkflowStart(): Entry | null;
+    setCurrentWorkflowEntry(entry: Entry): void;
+    getCurrentWorkflowEntry(): Entry | null;
+    isEnd(): boolean;
+    isWorked(): boolean;
+    setWorkflowEnd(end: Entry): void;
+    getWorkflowEnd(): Entry | null;
+    getProcessInfo(): ProcessInfo;
+    protected _getRunParams(params: EntryParams): EntryParams;
+    protected _getRunEntry(): Entry | null | false;
+    protected _beginRun(): void;
+    protected _endRun(): void;
+    execute(params?: EntryParams): boolean;
+    executeAsync(params?: EntryParams): Promise<boolean>;
+}

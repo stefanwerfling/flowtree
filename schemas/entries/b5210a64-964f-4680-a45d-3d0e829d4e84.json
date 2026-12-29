@@ -1,0 +1,260 @@
+{
+  "schemas": [
+    {
+      "unid": "fc2aefda-f665-408d-86f8-0f98ab949776",
+      "name": "NodeHandlerInfo",
+      "description": "Entry type a node can execute",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "bf2d7fba-58f9-466b-b003-4d626e5cba5e",
+          "name": "type",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Type name"
+        },
+        {
+          "unid": "486c5153-f516-4ada-92c7-7cfa61334002",
+          "name": "versions",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Handler versions"
+        }
+      ]
+    },
+    {
+      "unid": "3838acb7-e130-4339-b633-029fb9d77503",
+      "name": "NodeLimits",
+      "description": "Limits a node announces",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "1126a995-e0bc-42a0-ad06-207d9be011d0",
+          "name": "maxConcurrency",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Parallel steps"
+        },
+        {
+          "unid": "4d91cbc9-dd90-4747-8c2e-37cfe10aa9ee",
+          "name": "maxPayload",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Max request size in bytes"
+        }
+      ]
+    },
+    {
+      "unid": "737f77e8-9cf8-45d0-ad3c-d91c28978427",
+      "name": "NodeHello",
+      "description": "Announcement of a node (on connect)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "042603b5-4871-401e-8eb5-879c02cb2667",
+          "name": "protocol",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Protocol version"
+        },
+        {
+          "unid": "2695eacc-8590-4aa1-ab2b-dcec4ac4fd3c",
+          "name": "node",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Node id"
+        },
+        {
+          "unid": "2b04adc8-492e-4d1c-a824-d976542156e1",
+          "name": "version",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Software version"
+        },
+        {
+          "unid": "074ff010-7b52-4000-b63a-6b709c2b4ddf",
+          "name": "handlers",
+          "type": {
+            "type": "fc2aefda-f665-408d-86f8-0f98ab949776",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Executable entry types"
+        },
+        {
+          "unid": "22f987c9-436d-4d95-ae23-a497dff0f768",
+          "name": "credentials",
+          "type": {
+            "type": "5df14dc6-8dcf-45a8-bee6-f1c3ee8316fd",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Credentials in the vault (references only)"
+        },
+        {
+          "unid": "2db52363-5788-43c9-99f5-5254947bbd6f",
+          "name": "labels",
+          "type": {
+            "type": "be9adfeb-d298-4471-b51b-684a4f4ee0a3",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Labels for routing"
+        },
+        {
+          "unid": "30646242-c9fb-496a-9e6c-f49909685d06",
+          "name": "limits",
+          "type": {
+            "type": "3838acb7-e130-4339-b633-029fb9d77503",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Limits"
+        },
+        {
+          "unid": "ed3001d7-3a78-4f2f-af0f-d3fed2cd5676",
+          "name": "load",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Load 0..1"
+        }
+      ]
+    },
+    {
+      "unid": "7167922a-a5fb-4b28-851c-401cef830691",
+      "name": "NodeHeartbeat",
+      "description": "Periodic state of a node",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "0fac4a45-d464-498f-9cec-03bce1475dfb",
+          "name": "protocol",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Protocol version"
+        },
+        {
+          "unid": "6e7172e8-15c0-43fe-b831-67cf826ebffe",
+          "name": "node",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Node id"
+        },
+        {
+          "unid": "ee780f4d-796b-4d44-b8a6-5375ec099cb4",
+          "name": "at",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix ms"
+        },
+        {
+          "unid": "3e2fe10b-c8e3-44cb-ad64-9de53e4872bf",
+          "name": "load",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Load 0..1"
+        },
+        {
+          "unid": "c85b45b3-3a92-4a04-a8ab-5c31c8c9c253",
+          "name": "running",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Running steps"
+        },
+        {
+          "unid": "aa641474-b6fe-4e58-9426-1b3d2e4d92ee",
+          "name": "draining",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Accepts no new steps"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "links": []
+}

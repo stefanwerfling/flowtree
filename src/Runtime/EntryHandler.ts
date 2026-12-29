@@ -1,0 +1,220 @@
+// New: handler API of the token runtime (behaviour behind an entry type)
+import type {Schema} from 'vts';
+import type {Logger} from '../Core/Logger/Logger.js';
+import type {JoinArrival, ProcessState, ScopeFrame} from '../Schemas/index.js';
+import type {CredentialAccess} from '../Spi/CredentialProvider.js';
+import type {Params} from './Params.js';
+import type {StepResult} from './StepResult.js';
+
+/**
+ * Port of an entry.
+ */
+export type PortDefinition = {
+    name: string;
+    label?: string;
+    description?: string;
+};
+
+/**
+ * Credential an entry handler needs (resolved in step 4, CredentialProvider).
+ */
+export type HandlerCredential = {
+    name: string;
+    type: string;
+    required?: boolean;
+};
+
+/**
+ * Static info of a compiled entry.
+ */
+export type EntryInfo = {
+    readonly workflow: string;
+    readonly id: string;
+    readonly type: string;
+    readonly typeVersion: number;
+    readonly name: string | null;
+};
+
+/**
+ * Process data visible to handlers (no tokens).
+ */
+export type ProcessView = Readonly<Pick<ProcessState, 'id' | 'workflow' | 'version' | 'tenant' | 'parentId' | 'rootId' | 'meta'>>;
+
+/**
+ * Token data visible to handlers.
+ */
+export type TokenView = {
+    readonly id: string;
+    readonly port: string;
+    readonly attempt: number;
+    readonly scope: readonly ScopeFrame[];
+};
+
+/**
+ * Process global data (R3: last write wins).
+ */
+export type GlobalAccess = {
+    get(key: string): unknown;
+    has(key: string): boolean;
+    set(key: string, value: unknown): void;
+    delete(key: string): void;
+};
+
+/**
+ * Options of RunContext.subprocess().
+ */
+export type SubprocessOptions = {
+    version?: number;
+    start?: string;
+};
+
+/**
+ * Context of one step.
+ */
+export type RunContext = {
+    readonly process: ProcessView;
+    readonly token: TokenView;
+    readonly entry: EntryInfo;
+
+    /**
+     * Aborted on run abort or entry timeout (async handlers).
+     */
+    readonly signal: AbortSignal;
+
+    /**
+     * Unix ms, the earliest of the limits (null = none).
+     */
+    readonly deadline: number | null;
+    readonly global: GlobalAccess;
+
+    /**
+     * Credentials of the entry, resolved on the executing node (values as Secret).
+     */
+    readonly credentials: CredentialAccess;
+    readonly logger: Logger;
+
+    /**
+     * Executed on another node than the process owner (global is a read-only snapshot, no subprocess()).
+     */
+    readonly remote: boolean;
+
+    /**
+     * Child processes that do not end are kept (ProcessEngine): a handler may wait for them.
+     */
+    readonly persistent: boolean;
+
+    /**
+     * Clock of the runtime (Unix ms).
+     */
+    now(): number;
+
+    /**
+     * Create and run a child process (Q5: the parent decides what to do with its state).
+     * Sync while the parent runs with runSync(), else a Promise.
+     */
+    subprocess(workflow: string, params?: Params, options?: SubprocessOptions): ProcessState | Promise<ProcessState>;
+};
+
+/**
+ * What a join entry sees on an arrival or a timeout.
+ */
+export type JoinView = {
+
+    /**
+     * Arrived tokens not yet emitted, in arrival order.
+     */
+    readonly arrived: readonly JoinArrival[];
+
+    /**
+     * Tokens received for this split (also absorbed ones).
+     */
+    readonly received: number;
+
+    /**
+     * Expected tokens (null = unknown).
+     */
+    readonly count: number | null;
+
+    /**
+     * Called because the join deadline passed.
+     */
+    readonly timedOut: boolean;
+
+    /**
+     * Unix ms.
+     */
+    readonly now: number;
+};
+
+/**
+ * Decision of a join.
+ * - wait: keep collecting (deadline: Unix ms of the join timeout, only taken on the first decision)
+ * - emit: one token leaves the join on `port`, the split scope is closed; rest: what happens to the other tokens of
+ *   the split (cancel: removed, continue: they run on and are absorbed when they arrive) (A1)
+ */
+export type JoinDecision =
+    {kind: 'wait'; deadline?: number | null;} |
+    {kind: 'emit'; port: string; params: Params; rest: 'cancel' | 'continue';};
+
+/**
+ * Handler of an entry type. Several versions of a type may be registered (typeVersion).
+ */
+export type EntryHandler<C = Record<string, unknown>> = {
+
+    /**
+     * Registered type name.
+     */
+    readonly type: string;
+
+    /**
+     * Handler version (EntryDefinition.typeVersion).
+     */
+    readonly version: number;
+
+    /**
+     * UI grouping.
+     */
+    readonly category?: string;
+    readonly description?: string;
+
+    /**
+     * Entry can start a process (trigger).
+     */
+    readonly start?: boolean;
+
+    /**
+     * Config schema (vts), validated by the compiler.
+     */
+    readonly configSchema?: Schema<C>;
+    readonly credentials?: readonly HandlerCredential[];
+
+    /**
+     * Input ports, default [in].
+     */
+    inputs?(config: C): readonly PortDefinition[];
+
+    /**
+     * Output ports, may depend on the config.
+     */
+    outputs(config: C): readonly PortDefinition[];
+
+    /**
+     * Migrate a config written for an older handler version.
+     */
+    migrate?(config: unknown, fromVersion: number): unknown;
+
+    /**
+     * Precompute the config once per compiled entry (structured-cloneable result).
+     */
+    compile?(config: C, entry: EntryInfo): C;
+
+    /**
+     * Execute one step. Sync handlers return directly (no Promise).
+     */
+    run(ctx: RunContext, params: Params, config: C): StepResult | Promise<StepResult>;
+
+    /**
+     * Join entries only: called for every arriving token and on the join timeout (instead of run()).
+     */
+    join?(view: JoinView, config: C): JoinDecision;
+};

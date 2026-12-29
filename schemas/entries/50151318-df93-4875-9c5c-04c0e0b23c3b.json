@@ -1,0 +1,601 @@
+{
+  "schemas": [
+    {
+      "unid": "43ba2e04-3e5e-49d2-b46f-e5240141d3cc",
+      "name": "EntryParamV1",
+      "description": "Param of an entry, format 1",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "acd36a5e-32bf-4605-9398-c4573a556c53",
+          "name": "id",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Param id"
+        },
+        {
+          "unid": "1b6b2a7c-42b6-4a35-a402-d7f5882c50cc",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Name"
+        },
+        {
+          "unid": "2adbc54c-aee7-4392-8e43-eeb90374a9e3",
+          "name": "value",
+          "type": {
+            "type": "unknown",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Value"
+        }
+      ]
+    },
+    {
+      "unid": "47fe269b-cdb1-4504-b5b5-ebcae300a6df",
+      "name": "EntryLinkV1",
+      "description": "Link of an entry, format 1",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "f01c8c6f-12ab-47e4-9289-1c4a95f2fe24",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Link id"
+        },
+        {
+          "unid": "a2621b5d-09f7-4199-a471-b3085b5d59c4",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Link name"
+        },
+        {
+          "unid": "4f5c7685-d690-4568-9ccd-7f2409665c35",
+          "name": "entryid",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Target entry id"
+        }
+      ]
+    },
+    {
+      "unid": "6c836fae-c2ef-4dbc-a9bd-258ca14abcaa",
+      "name": "EntryV1",
+      "description": "Entry, format 1 (EntryGroup export); unknown keys are ignored",
+      "extend": {
+        "type": "object",
+        "options": {
+          "ignore_additional_items": true
+        }
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "76d5287f-63a3-4e2e-91a3-5de6d301cfe6",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry id"
+        },
+        {
+          "unid": "a950cf07-ef74-4c55-a72c-f54175391444",
+          "name": "class",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry class or registered type name"
+        },
+        {
+          "unid": "bd887b09-1a7f-47fc-aca3-87f755781b01",
+          "name": "groupid",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Workflow (start entry) id"
+        },
+        {
+          "unid": "7142ad5d-2d81-4dd3-90da-c5e75f25a058",
+          "name": "description",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Description"
+        },
+        {
+          "unid": "73be09c9-b5b6-4406-b1c7-9ab1d0acbb43",
+          "name": "params",
+          "type": {
+            "type": "43ba2e04-3e5e-49d2-b46f-e5240141d3cc",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Params"
+        },
+        {
+          "unid": "980fd5fd-35c9-452b-836a-10ae6450e010",
+          "name": "links",
+          "type": {
+            "type": "47fe269b-cdb1-4504-b5b5-ebcae300a6df",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Links"
+        },
+        {
+          "unid": "559faa08-177e-4d06-9308-3a7cd4a7e523",
+          "name": "timeout",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Condition timeout, Unix seconds"
+        },
+        {
+          "unid": "7377a923-5f76-41bf-be58-a90947a877a4",
+          "name": "position_x",
+          "type": {
+            "type": "or",
+            "optional": true,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "eworkflow editor position x"
+        },
+        {
+          "unid": "6e6ac457-0458-4687-83b1-9fa491c385ea",
+          "name": "position_y",
+          "type": {
+            "type": "or",
+            "optional": true,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "eworkflow editor position y"
+        },
+        {
+          "unid": "63ae7ead-027d-4b1c-8f9c-05dbae66ba94",
+          "name": "version",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "eworkflow entry version"
+        },
+        {
+          "unid": "acc6bdf7-5c83-4b10-8ee3-5971b4c3297d",
+          "name": "start_type",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "eworkflow start type"
+        },
+        {
+          "unid": "1619754b-eebf-4ebc-ad46-a1a278bdfdec",
+          "name": "end_status",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "eworkflow end status"
+        },
+        {
+          "unid": "160f082d-11b0-4319-a600-a8a031888c83",
+          "name": "parent_id",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "eworkflow parent id"
+        },
+        {
+          "unid": "d27e0038-6a36-4aa1-b783-40c5858e6190",
+          "name": "use_as_entry",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "eworkflow use as entry"
+        }
+      ]
+    },
+    {
+      "unid": "65dfae61-a4b4-4e43-a538-dac48e54f249",
+      "name": "WorkflowV1",
+      "description": "Workflow (entry group), format 1",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "4f2decfd-cd49-401f-8f35-e2d4d5034d29",
+          "name": "id",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Workflow (start entry) id"
+        },
+        {
+          "unid": "7f2fbf02-61c7-4cf9-8884-b31b541d1b67",
+          "name": "count",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Count of entries"
+        },
+        {
+          "unid": "f1e035ac-8ef0-4e18-875f-a8e99070652e",
+          "name": "entrys",
+          "type": {
+            "type": "6c836fae-c2ef-4dbc-a9bd-258ca14abcaa",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Entries"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "links": [],
+  "history": {
+    "6c836fae-c2ef-4dbc-a9bd-258ca14abcaa": [
+      {
+        "ts": 1798539771446,
+        "kind": "schema",
+        "snapshot": {
+          "unid": "6c836fae-c2ef-4dbc-a9bd-258ca14abcaa",
+          "name": "EntryV1",
+          "description": "Entry, format 1 (EntryGroup export); unknown keys are ignored",
+          "extend": {
+            "type": "object",
+            "options": {
+              "ignore_additional_items": true
+            }
+          },
+          "pos": {
+            "x": 800,
+            "y": 40
+          },
+          "fields": [
+            {
+              "unid": "76d5287f-63a3-4e2e-91a3-5de6d301cfe6",
+              "name": "id",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Entry id"
+            },
+            {
+              "unid": "a950cf07-ef74-4c55-a72c-f54175391444",
+              "name": "class",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Entry class or registered type name"
+            },
+            {
+              "unid": "bd887b09-1a7f-47fc-aca3-87f755781b01",
+              "name": "groupid",
+              "type": {
+                "type": "or",
+                "optional": false,
+                "array": false,
+                "types": [
+                  {
+                    "type": "string",
+                    "optional": false,
+                    "array": false,
+                    "types": []
+                  },
+                  {
+                    "type": "null",
+                    "optional": false,
+                    "array": false,
+                    "types": []
+                  }
+                ]
+              },
+              "description": "Workflow (start entry) id"
+            },
+            {
+              "unid": "7142ad5d-2d81-4dd3-90da-c5e75f25a058",
+              "name": "description",
+              "type": {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              "description": "Description"
+            },
+            {
+              "unid": "73be09c9-b5b6-4406-b1c7-9ab1d0acbb43",
+              "name": "params",
+              "type": {
+                "type": "43ba2e04-3e5e-49d2-b46f-e5240141d3cc",
+                "optional": false,
+                "array": true,
+                "types": []
+              },
+              "description": "Params"
+            },
+            {
+              "unid": "980fd5fd-35c9-452b-836a-10ae6450e010",
+              "name": "links",
+              "type": {
+                "type": "47fe269b-cdb1-4504-b5b5-ebcae300a6df",
+                "optional": false,
+                "array": true,
+                "types": []
+              },
+              "description": "Links"
+            },
+            {
+              "unid": "559faa08-177e-4d06-9308-3a7cd4a7e523",
+              "name": "timeout",
+              "type": {
+                "type": "number",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Condition timeout, Unix seconds"
+            },
+            {
+              "unid": "7377a923-5f76-41bf-be58-a90947a877a4",
+              "name": "position_x",
+              "type": {
+                "type": "or",
+                "optional": true,
+                "array": false,
+                "types": [
+                  {
+                    "type": "number",
+                    "optional": false,
+                    "array": false,
+                    "types": []
+                  },
+                  {
+                    "type": "string",
+                    "optional": false,
+                    "array": false,
+                    "types": []
+                  }
+                ]
+              },
+              "description": "eworkflow editor position x"
+            },
+            {
+              "unid": "6e6ac457-0458-4687-83b1-9fa491c385ea",
+              "name": "position_y",
+              "type": {
+                "type": "or",
+                "optional": true,
+                "array": false,
+                "types": [
+                  {
+                    "type": "number",
+                    "optional": false,
+                    "array": false,
+                    "types": []
+                  },
+                  {
+                    "type": "string",
+                    "optional": false,
+                    "array": false,
+                    "types": []
+                  }
+                ]
+              },
+              "description": "eworkflow editor position y"
+            },
+            {
+              "unid": "63ae7ead-027d-4b1c-8f9c-05dbae66ba94",
+              "name": "version",
+              "type": {
+                "type": "string",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "eworkflow entry version"
+            },
+            {
+              "unid": "acc6bdf7-5c83-4b10-8ee3-5971b4c3297d",
+              "name": "start_type",
+              "type": {
+                "type": "string",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "eworkflow start type"
+            },
+            {
+              "unid": "1619754b-eebf-4ebc-ad46-a1a278bdfdec",
+              "name": "end_status",
+              "type": {
+                "type": "string",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "eworkflow end status"
+            },
+            {
+              "unid": "160f082d-11b0-4319-a600-a8a031888c83",
+              "name": "parent_id",
+              "type": {
+                "type": "string",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "eworkflow parent id"
+            },
+            {
+              "unid": "d27e0038-6a36-4aa1-b783-40c5858e6190",
+              "name": "use_as_entry",
+              "type": {
+                "type": "boolean",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "eworkflow use as entry"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

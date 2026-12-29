@@ -1,0 +1,56 @@
+{
+  "schemas": [
+    {
+      "unid": "5df14dc6-8dcf-45a8-bee6-f1c3ee8316fd",
+      "name": "CredentialRef",
+      "description": "Reference to a credential in the vault of the owner node, never the value",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "2e2f2943-0e70-4293-a988-c00fd694296c",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Id of the credential in the vault"
+        },
+        {
+          "unid": "2ced4e6d-23e5-42c1-8398-6f43a793a2ae",
+          "name": "type",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Credential type, e.g. smtp or oauth2"
+        }
+      ]
+    },
+    {
+      "unid": "879bc519-6e07-406e-9f3a-3bd47c672dd0",
+      "name": "RecordCredentialRef",
+      "description": "Credential references by the name the entry handler declares",
+      "extend": {
+        "type": "object2",
+        "value": "5df14dc6-8dcf-45a8-bee6-f1c3ee8316fd"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": []
+    }
+  ],
+  "enums": [],
+  "links": []
+}

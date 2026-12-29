@@ -1,0 +1,34 @@
+{
+  "schemas": [
+    {
+      "unid": "1ca53e89-51a1-422b-952c-937009aea960",
+      "name": "RecordUnknown",
+      "description": "Map of string keys to any JSON value",
+      "extend": {
+        "type": "object2",
+        "value": "unknown"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": []
+    },
+    {
+      "unid": "be9adfeb-d298-4471-b51b-684a4f4ee0a3",
+      "name": "RecordString",
+      "description": "Map of string keys to strings",
+      "extend": {
+        "type": "object2",
+        "value": "string"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": []
+    }
+  ],
+  "enums": [],
+  "links": []
+}

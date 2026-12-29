@@ -1,0 +1,231 @@
+{
+  "version": 2,
+  "fs": {
+    "unid": "root",
+    "name": "root",
+    "type": "root",
+    "entrys": [
+      {
+        "unid": "de21b653-9a08-443a-b0f6-5f950b5a8dc6",
+        "name": "Workflow",
+        "type": "folder",
+        "entrys": [
+          {
+            "unid": "ee15a85f-8859-4157-a288-5a5ff414b4bd",
+            "name": "Common",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "729361c8-b6f0-437b-82c1-1ed5a569d605",
+            "name": "Credential",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "577e426f-85a2-4570-80b2-1d9435268516",
+            "name": "EntrySettings",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "f390c624-09f4-47ca-9f3e-2c3a93567457",
+            "name": "EntryDefinition",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "997ec9f9-a7b8-43be-8b28-994ff84728bd",
+            "name": "EdgeDefinition",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "7f79e8f8-7898-4aad-b4da-c55fe0c478a2",
+            "name": "WorkflowDefinition",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          }
+        ],
+        "schemas": [],
+        "enums": [],
+        "icon": "folder",
+        "istoggle": true,
+        "links": []
+      },
+      {
+        "unid": "721bc276-ecab-4108-86c5-6f5feeded630",
+        "name": "Legacy",
+        "type": "folder",
+        "entrys": [
+          {
+            "unid": "50151318-df93-4875-9c5c-04c0e0b23c3b",
+            "name": "WorkflowV1",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          }
+        ],
+        "schemas": [],
+        "enums": [],
+        "icon": "folder",
+        "istoggle": true,
+        "links": []
+      },
+      {
+        "unid": "0945c741-c179-41ca-b3dc-f1e1271a14d3",
+        "name": "Process",
+        "type": "folder",
+        "entrys": [
+          {
+            "unid": "c08261e9-385e-4d14-ae84-b47788f71e11",
+            "name": "ProcessState",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          }
+        ],
+        "schemas": [],
+        "enums": [],
+        "icon": "folder",
+        "istoggle": true,
+        "links": []
+      },
+      {
+        "unid": "a9b3a20d-b2fd-46ea-975b-bf3aa2fd90a7",
+        "name": "Entries",
+        "type": "folder",
+        "entrys": [
+          {
+            "unid": "32c18ea2-ca28-43b4-8288-ec02f14848f6",
+            "name": "Basic",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "b7dcbd02-c89c-4954-acd1-2699867eb802",
+            "name": "Legacy",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          }
+        ],
+        "schemas": [],
+        "enums": [],
+        "icon": "folder",
+        "istoggle": true,
+        "links": []
+      },
+      {
+        "unid": "53260453-13fc-4e37-8715-a9152e70eb1d",
+        "name": "Protocol",
+        "type": "folder",
+        "entrys": [
+          {
+            "unid": "7eee56e1-387a-4048-873e-dd5e97404591",
+            "name": "Step",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "a744bb2c-84fc-499e-a322-29d24d476160",
+            "name": "Remote",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "b5210a64-964f-4680-a45d-3d0e829d4e84",
+            "name": "Node",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          },
+          {
+            "unid": "bb64e91a-8978-4064-8d47-8a1bde8b1582",
+            "name": "View",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
+          }
+        ],
+        "schemas": [],
+        "enums": [],
+        "icon": "folder",
+        "istoggle": true,
+        "links": []
+      }
+    ],
+    "schemas": [],
+    "enums": [],
+    "icon": "root",
+    "istoggle": true
+  },
+  "editor": {
+    "controls_width": 300
+  }
+}

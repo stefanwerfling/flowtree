@@ -1,0 +1,61 @@
+import { JoinMerge, JoinMode, JoinRest, SchemaJoinConfig } from '../Schemas/index.js';
+import { Ports } from '../Runtime/Ports.js';
+import { Step } from '../Runtime/StepResult.js';
+export class JoinHandler {
+    type = 'Join';
+    version = 1;
+    category = 'flow';
+    configSchema = SchemaJoinConfig;
+    static merge(arrived, merge, key) {
+        if (arrived.length === 0) {
+            return {};
+        }
+        if (merge === JoinMerge.first) {
+            return arrived[0].params;
+        }
+        const sorted = [...arrived].sort((a, b) => a.index - b.index);
+        if (merge === JoinMerge.object) {
+            return Object.assign({}, ...sorted.map((a) => a.params));
+        }
+        return { ...sorted[0].params, [key]: sorted.map((a) => a.params) };
+    }
+    outputs(config) {
+        return config.timeout === undefined ? [{ name: Ports.ACTION }] : [{ name: Ports.ACTION }, { name: Ports.TIMEOUT }];
+    }
+    compile(config) {
+        if (config.mode === JoinMode.count && (config.count === undefined || !Number.isInteger(config.count) || config.count < 1)) {
+            throw new Error('count: expected an integer >= 1 for mode count');
+        }
+        return config;
+    }
+    run(_ctx, params) {
+        return Step.next(Ports.ACTION, params);
+    }
+    join(view, config) {
+        const rest = config.rest ?? JoinRest.cancel;
+        const emit = (port) => ({
+            kind: 'emit',
+            port: port,
+            params: JoinHandler.merge(view.arrived, config.merge ?? JoinMerge.array, config.key ?? 'items'),
+            rest: rest
+        });
+        if (view.timedOut) {
+            return emit(Ports.TIMEOUT);
+        }
+        switch (config.mode ?? JoinMode.all) {
+            case JoinMode.any:
+                return emit(Ports.ACTION);
+            case JoinMode.count:
+                if (view.arrived.length >= (config.count ?? 1)) {
+                    return emit(Ports.ACTION);
+                }
+                break;
+            default:
+                if (view.count !== null && view.received >= view.count) {
+                    return emit(Ports.ACTION);
+                }
+        }
+        return { kind: 'wait', deadline: config.timeout === undefined ? null : view.now + config.timeout };
+    }
+}
+//# sourceMappingURL=JoinHandler.js.map

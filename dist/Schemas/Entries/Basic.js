@@ -1,0 +1,107 @@
+import { Vts } from 'vts';
+import { SchemaRecordUnknown, SchemaRecordString } from '../Workflow/Common.js';
+export var ConditionOperator;
+(function (ConditionOperator) {
+    ConditionOperator["eq"] = "eq";
+    ConditionOperator["ne"] = "ne";
+    ConditionOperator["gt"] = "gt";
+    ConditionOperator["gte"] = "gte";
+    ConditionOperator["lt"] = "lt";
+    ConditionOperator["lte"] = "lte";
+    ConditionOperator["exists"] = "exists";
+    ConditionOperator["empty"] = "empty";
+    ConditionOperator["in"] = "in";
+    ConditionOperator["contains"] = "contains";
+    ConditionOperator["regex"] = "regex";
+})(ConditionOperator || (ConditionOperator = {}));
+export var JoinMode;
+(function (JoinMode) {
+    JoinMode["all"] = "all";
+    JoinMode["any"] = "any";
+    JoinMode["count"] = "count";
+})(JoinMode || (JoinMode = {}));
+export var JoinMerge;
+(function (JoinMerge) {
+    JoinMerge["array"] = "array";
+    JoinMerge["object"] = "object";
+    JoinMerge["first"] = "first";
+})(JoinMerge || (JoinMerge = {}));
+export var JoinRest;
+(function (JoinRest) {
+    JoinRest["cancel"] = "cancel";
+    JoinRest["continue"] = "continue";
+})(JoinRest || (JoinRest = {}));
+export const SchemaEndConfig = Vts.object({
+    terminate: Vts.optional(Vts.boolean({ description: 'End the whole process (cancel the other tokens)' })),
+}, {
+    description: 'Config of End',
+});
+export const SchemaConditionConfig = Vts.object({
+    field: Vts.string({ description: 'Param path, e.g. order.total' }),
+    op: Vts.enum(ConditionOperator),
+    value: Vts.optional(Vts.unknown()),
+    ignoreCase: Vts.optional(Vts.boolean({ description: 'Compare strings case-insensitive' })),
+}, {
+    description: 'Config of Condition: ports true / false',
+});
+export const SchemaSwitchCase = Vts.object({
+    port: Vts.string({ description: 'Output port' }),
+    value: Vts.unknown(),
+}, {
+    description: 'Case of a Switch',
+});
+export const SchemaSwitchConfig = Vts.object({
+    field: Vts.string({ description: 'Param path' }),
+    cases: Vts.array(SchemaSwitchCase),
+    ignoreCase: Vts.optional(Vts.boolean({ description: 'Compare strings case-insensitive' })),
+}, {
+    description: 'Config of Switch: one port per case + default',
+});
+export const SchemaSetConfig = Vts.object({
+    values: Vts.optional(SchemaRecordUnknown),
+    copy: Vts.optional(SchemaRecordString),
+    remove: Vts.optional(Vts.array(Vts.string({ description: 'Paths to remove' }))),
+    keepOnly: Vts.optional(Vts.array(Vts.string({ description: 'Keep only these top-level keys (applied first)' }))),
+}, {
+    description: 'Config of Set: params mapping (paths, no code)',
+});
+export const SchemaSplitConfig = Vts.object({
+    field: Vts.string({ description: 'Param path of the array' }),
+    as: Vts.optional(Vts.string({ description: 'Param name of the element, default item' })),
+    batchSize: Vts.optional(Vts.number({ description: 'Elements per token (integer >= 1), default 1' })),
+}, {
+    description: 'Config of Split: one token per array element (port item, empty array: port empty)',
+});
+export const SchemaJoinConfig = Vts.object({
+    mode: Vts.optional(Vts.enum(JoinMode)),
+    count: Vts.optional(Vts.number({ description: 'Tokens for mode count' })),
+    merge: Vts.optional(Vts.enum(JoinMerge)),
+    key: Vts.optional(Vts.string({ description: 'Param name for merge array, default items' })),
+    timeout: Vts.optional(Vts.number({ description: 'Ms after the first arrival, then emit what arrived on port timeout' })),
+    rest: Vts.optional(Vts.enum(JoinRest)),
+}, {
+    description: 'Config of Join: collects the tokens of a split (ports action, timeout)',
+});
+export const SchemaAggregateConfig = Vts.object({
+    field: Vts.string({ description: 'Param path to collect' }),
+    as: Vts.optional(Vts.string({ description: 'Param name of the list, default the field name' })),
+}, {
+    description: 'Config of Aggregate: collects one field of all tokens of a split',
+});
+export const SchemaWaitConfig = Vts.object({
+    seconds: Vts.optional(Vts.number({ description: 'Wait seconds' })),
+    until: Vts.optional(Vts.number({ description: 'Wait until Unix ms' })),
+    event: Vts.optional(Vts.string({ description: 'Wait for an event (resume)' })),
+    timeout: Vts.optional(Vts.number({ description: 'Seconds to wait for the event, then port timeout' })),
+}, {
+    description: 'Config of Wait (port action, timeout when waiting for an event)',
+});
+export const SchemaSubWorkflowConfig = Vts.object({
+    workflow: Vts.string({ description: 'Workflow id' }),
+    version: Vts.optional(Vts.number({ description: 'Version, default the latest' })),
+    start: Vts.optional(Vts.string({ description: 'Start entry id, default the first start' })),
+    as: Vts.optional(Vts.string({ description: 'Param name for the child result, default merged into the params' })),
+}, {
+    description: 'Config of SubWorkflow: runs a workflow as child process (ports action, error)',
+});
+//# sourceMappingURL=Basic.js.map

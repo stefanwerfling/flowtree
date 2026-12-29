@@ -1,0 +1,683 @@
+{
+  "schemas": [
+    {
+      "unid": "7727796f-ba01-42ed-b150-b82df3051f72",
+      "name": "RemoteStepEntry",
+      "description": "Entry of a remote step",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "0be00b90-8b97-4183-a6ee-b251d645cebd",
+          "name": "workflow",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow id"
+        },
+        {
+          "unid": "5add808b-5055-45d0-80d8-9df488357ed1",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry id"
+        },
+        {
+          "unid": "cbe32d5e-3961-4151-9345-6e4ffb3a303f",
+          "name": "type",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry type"
+        },
+        {
+          "unid": "f9ef4076-74c8-4d1a-b502-78a057d2adf1",
+          "name": "typeVersion",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Handler version"
+        },
+        {
+          "unid": "d619b5f4-4fbc-4819-a429-bdd19718d4b6",
+          "name": "name",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Entry name"
+        },
+        {
+          "unid": "f8fb4b1c-ff31-40bd-93f1-4956dd0ef769",
+          "name": "config",
+          "type": {
+            "type": "unknown",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Compiled config"
+        },
+        {
+          "unid": "efe6a7ac-9c4b-4e9f-bcc2-fd67e3c7b7d3",
+          "name": "credentials",
+          "type": {
+            "type": "879bc519-6e07-406e-9f3a-3bd47c672dd0",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Credential references"
+        },
+        {
+          "unid": "56a47cdf-d53c-400d-8d01-4f8d8946ca9e",
+          "name": "timeout",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Ms per execution"
+        }
+      ]
+    },
+    {
+      "unid": "914b873d-5c77-4e24-bbb1-7a29235a0f8d",
+      "name": "RemoteStepRequest",
+      "description": "Request to execute one step on another node",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "d143840c-e083-4241-8898-0380f341917c",
+          "name": "protocol",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Protocol version"
+        },
+        {
+          "unid": "f986c392-1e82-419a-9092-0aa356750172",
+          "name": "request",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Request id"
+        },
+        {
+          "unid": "438e8291-223a-4f37-a4dd-afbe75287e6b",
+          "name": "owner",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Node that owns the process"
+        },
+        {
+          "unid": "ed89f452-5a0c-4bf4-a24f-5cb0b6101104",
+          "name": "process",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Process id"
+        },
+        {
+          "unid": "0d76bb22-4903-4ee8-a24d-2fbe33339ccb",
+          "name": "tenant",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Tenant"
+        },
+        {
+          "unid": "9328a6a1-f184-468c-9b31-620ed9b6c04c",
+          "name": "token",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Token id"
+        },
+        {
+          "unid": "7d816df0-92dd-452a-a1ef-2ab93593ec30",
+          "name": "port",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Input port of the token"
+        },
+        {
+          "unid": "29253394-dea4-4630-975d-7e99bd7a14c6",
+          "name": "attempt",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Retry attempt"
+        },
+        {
+          "unid": "b47bf4c3-4572-4b06-abda-d71d72af3c85",
+          "name": "entry",
+          "type": {
+            "type": "7727796f-ba01-42ed-b150-b82df3051f72",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Entry"
+        },
+        {
+          "unid": "0953f974-d28c-45f4-9d5f-63de24397cee",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Params"
+        },
+        {
+          "unid": "10bd285b-3804-4af2-84a4-b957aeb3b6d4",
+          "name": "global",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Read-only snapshot of process global data"
+        },
+        {
+          "unid": "b8dd478b-ddb0-465e-a1b6-3e6c95507e6e",
+          "name": "deadline",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Unix ms"
+        },
+        {
+          "unid": "20aeb563-6c10-4eeb-a652-61d047b0006f",
+          "name": "trace",
+          "type": {
+            "type": "boolean",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Trace requested"
+        }
+      ]
+    },
+    {
+      "unid": "d62bc6ec-7eb0-4d2d-9a9c-1139797630ee",
+      "name": "RemoteStepResult",
+      "description": "Result of a remote step",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "b30fadb4-62b2-4d46-9b49-03f041de2c4c",
+          "name": "protocol",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Protocol version"
+        },
+        {
+          "unid": "02008f55-516f-4b43-8963-ca51ea866037",
+          "name": "request",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Request id"
+        },
+        {
+          "unid": "1b9c8f8c-314e-4687-a9ed-42d3ab982f2b",
+          "name": "process",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Process id"
+        },
+        {
+          "unid": "33a8e77a-5a39-405f-ac6e-682d859859d7",
+          "name": "token",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Token id"
+        },
+        {
+          "unid": "a53efc65-44fa-4a6f-a997-3ba457506bc7",
+          "name": "node",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Executing node"
+        },
+        {
+          "unid": "f54a5860-6490-415f-a0ae-e3abfb1ebae5",
+          "name": "result",
+          "type": {
+            "type": "751de6cc-1fe9-4e92-83bd-371fb65f9373",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Step result"
+        },
+        {
+          "unid": "6f52c444-f1c1-41a9-8ddd-09c8a16d8d90",
+          "name": "error",
+          "type": {
+            "type": "c49cc0b4-bda1-45f1-a35c-39c2263eac16",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Error of the step"
+        },
+        {
+          "unid": "73c7df34-c706-4e05-bdd2-9ab7437772fb",
+          "name": "ms",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Duration"
+        }
+      ]
+    },
+    {
+      "unid": "5ba27b1b-a54b-4348-b41a-46e2e557a0e6",
+      "name": "RemoteSubprocessRequest",
+      "description": "Request to run a sub-process on another node",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "f5db45ab-1ea6-4cbe-ac5b-09aaa95c5b57",
+          "name": "protocol",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Protocol version"
+        },
+        {
+          "unid": "4b8eb735-5dc6-40df-b5eb-cfb972910516",
+          "name": "request",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Request id"
+        },
+        {
+          "unid": "e1145647-e302-4033-93ba-0d521e3988b6",
+          "name": "owner",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Owner node of the parent"
+        },
+        {
+          "unid": "70f33759-1310-4134-8905-0f71b726dcae",
+          "name": "parent",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Parent process id"
+        },
+        {
+          "unid": "042ee1b2-88c1-44cf-937e-a6771ae10651",
+          "name": "tenant",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Tenant"
+        },
+        {
+          "unid": "ff243be4-2dc0-4000-8f71-dcc5c798a125",
+          "name": "workflow",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow id"
+        },
+        {
+          "unid": "2d926433-e6b6-417e-9307-b9c2d6669ce3",
+          "name": "version",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Version"
+        },
+        {
+          "unid": "37f3810f-cc89-438c-a0f5-a950892debdc",
+          "name": "start",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Start entry"
+        },
+        {
+          "unid": "8f801aef-6653-451b-9646-98f79d1a9125",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Params"
+        }
+      ]
+    },
+    {
+      "unid": "a40bd9b9-f558-4b2d-a393-bf6542af9954",
+      "name": "RemoteSubprocessResult",
+      "description": "Result of a remote sub-process",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "ce508975-e29c-47d6-aeca-e5b24f601530",
+          "name": "protocol",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Protocol version"
+        },
+        {
+          "unid": "649c74dc-d6d7-4867-b0ad-3c5c0f684c22",
+          "name": "request",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Request id"
+        },
+        {
+          "unid": "73e88748-097a-49a2-ab6e-94209190965c",
+          "name": "node",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Executing node"
+        },
+        {
+          "unid": "b77648c6-819a-4a4c-8cb9-4a1f16ec454e",
+          "name": "process",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Child process id"
+        },
+        {
+          "unid": "b30a5a57-dbac-46e2-a55e-382a8cf025e6",
+          "name": "status",
+          "type": {
+            "type": "a83b959f-3cd8-4526-982f-184df60a1c78",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Child status"
+        },
+        {
+          "unid": "af36b59a-35b5-4a24-801f-02fb08f803c1",
+          "name": "result",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "1ca53e89-51a1-422b-952c-937009aea960",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Child result"
+        },
+        {
+          "unid": "56106aac-2835-4a71-82f6-f912a522b22b",
+          "name": "error",
+          "type": {
+            "type": "c49cc0b4-bda1-45f1-a35c-39c2263eac16",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Error"
+        }
+      ]
+    },
+    {
+      "unid": "2a1688d5-37bf-4713-bf19-f80491371a85",
+      "name": "RemoteCancel",
+      "description": "Cancel a remote request",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "49295bc9-80ec-4c26-a432-56fd340b31bc",
+          "name": "protocol",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Protocol version"
+        },
+        {
+          "unid": "9c2bc5c0-250a-4380-b231-d93cb7da6d8b",
+          "name": "request",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Request id"
+        },
+        {
+          "unid": "8d9cb7e3-4387-486a-a338-a050ad9204e6",
+          "name": "reason",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Reason"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "links": []
+}

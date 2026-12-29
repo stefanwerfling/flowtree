@@ -1,0 +1,23 @@
+import { SchemaFieldToConfig } from '../Schemas/index.js';
+import { Ports } from '../Runtime/Ports.js';
+import { Step } from '../Runtime/StepResult.js';
+export class FieldToHandler {
+    type = 'FieldTo';
+    version = 1;
+    category = 'data';
+    configSchema = SchemaFieldToConfig;
+    outputs() {
+        return [{ name: Ports.ACTION }];
+    }
+    run(_ctx, params, config) {
+        const result = { ...params };
+        for (const [from, to] of Object.entries(config.fieldTo)) {
+            if (Object.hasOwn(result, from)) {
+                result[to] = result[from];
+                delete result[from];
+            }
+        }
+        return Step.next(Ports.ACTION, result);
+    }
+}
+//# sourceMappingURL=FieldToHandler.js.map

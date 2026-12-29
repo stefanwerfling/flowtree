@@ -1,0 +1,29 @@
+import { SchemaAggregateConfig } from '../Schemas/index.js';
+import { ParamPath } from '../Runtime/ParamPath.js';
+import { Ports } from '../Runtime/Ports.js';
+import { Step } from '../Runtime/StepResult.js';
+export class AggregateHandler {
+    type = 'Aggregate';
+    version = 1;
+    category = 'data';
+    configSchema = SchemaAggregateConfig;
+    outputs() {
+        return [{ name: Ports.ACTION }];
+    }
+    run(_ctx, params, config) {
+        return Step.next(Ports.ACTION, { ...params, [config.as ?? config.field]: [ParamPath.get(params, config.field)] });
+    }
+    join(view, config) {
+        if (view.count === null || view.received < view.count) {
+            return { kind: 'wait' };
+        }
+        const sorted = [...view.arrived].sort((a, b) => a.index - b.index);
+        return {
+            kind: 'emit',
+            port: Ports.ACTION,
+            params: { ...sorted[0].params, [config.as ?? config.field]: sorted.map((a) => ParamPath.get(a.params, config.field)) },
+            rest: 'cancel'
+        };
+    }
+}
+//# sourceMappingURL=AggregateHandler.js.map

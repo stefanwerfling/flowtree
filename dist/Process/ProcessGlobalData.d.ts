@@ -1,0 +1,33 @@
+import { ProcessParamList } from './ProcessParamList.js';
+export declare class ProcessGlobalData {
+    static readonly PARAM_GLOBAL = "global";
+    static readonly VAR_TIME_WORK = "time_work";
+    static readonly VAR_TIME_WORK_BEGIN = "time_work_begin";
+    static readonly VAR_TIME_WORK_END = "time_work_end";
+    static readonly VAR_ENTRY_EXECUTE_COUNT = "entry_execute_count";
+    static readonly VAR_ENTRY_EXECUTE_MAX = "entry_execute_max";
+    static readonly VAR_SET_CP_TO_PARAM = "set_current_process_to_param";
+    static readonly VAR_CP = "current_process";
+    static readonly VALUE_ENTRY_EXECUTE_MAX = 250;
+    protected _data: Record<string, unknown>;
+    constructor(data?: Record<string, unknown> | ProcessParamList | null);
+    getData(): Record<string, unknown>;
+    set(key: string, value: unknown): void;
+    get(key: string): unknown;
+    reset(): void;
+    protected _getNumber(key: string): number;
+    setTimeWorkBegin(value: number): void;
+    getTimeWorkBegin(): number | null;
+    setEntryExecuteCount(value: number): void;
+    getEntryExecuteCount(): number;
+    setEntryExecuteMax(value: number): void;
+    getEntryExecuteMax(): number;
+    getTimeWork(): number;
+    setTimeWork(value: number): void;
+    setTimeWorkEnd(value: number): void;
+    getTimeWorkEnd(): number | null;
+    getSetCpToParam(): unknown;
+    setSetCpToParam(value: unknown): void;
+    getCp(): Record<string, unknown> | null;
+    setCp(value: Record<string, unknown>): void;
+}

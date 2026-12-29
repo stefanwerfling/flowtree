@@ -1,0 +1,378 @@
+{
+  "schemas": [
+    {
+      "unid": "d73b77a6-bde9-4072-bca5-759e23190b7f",
+      "name": "EntryRetry",
+      "description": "Retry of a failed entry",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "66fd6d49-29a7-4923-9921-a0de81275b2d",
+          "name": "max",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Retries after the first attempt (integer >= 0)"
+        },
+        {
+          "unid": "a07d553c-af33-40a5-a70e-96d343546181",
+          "name": "delay",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Milliseconds before the first retry (integer >= 0)"
+        },
+        {
+          "unid": "36781bbf-9ec4-4cae-b7e1-0f5f9583c96d",
+          "name": "backoff",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Factor per retry (>= 1)"
+        }
+      ]
+    },
+    {
+      "unid": "69321382-1d35-4d68-822e-252045743d0b",
+      "name": "PlacementHint",
+      "description": "Router hint where a step may run",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "89e2d98a-2901-407f-8e1e-8e9db3b0ed64",
+          "name": "mode",
+          "type": {
+            "type": "9f69abf7-e524-4fd5-9694-2a83bee5f69c",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Placement mode"
+        },
+        {
+          "unid": "332955f4-592f-4770-a54c-9b39aca9ebb7",
+          "name": "node",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Node id, required for mode pinned"
+        },
+        {
+          "unid": "94c5ad0d-3ae4-471f-b488-cb95fde5541f",
+          "name": "labels",
+          "type": {
+            "type": "be9adfeb-d298-4471-b51b-684a4f4ee0a3",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Node labels, required for mode label"
+        }
+      ]
+    },
+    {
+      "unid": "49cfe1dd-4330-44e5-a0ca-d8c0d4a877e1",
+      "name": "EntrySettings",
+      "description": "Settings of an entry",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "e1522abd-2371-420c-880b-62ffb9e3e926",
+          "name": "timeout",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Milliseconds per execution"
+        },
+        {
+          "unid": "7799a200-ed1a-4a7f-aa59-f33ecb430759",
+          "name": "deadline",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix seconds, the condition timeout of format 1"
+        },
+        {
+          "unid": "c1bf6ab9-588a-42b6-855f-eae83887ebd9",
+          "name": "retry",
+          "type": {
+            "type": "d73b77a6-bde9-4072-bca5-759e23190b7f",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Retry of a failed execution"
+        },
+        {
+          "unid": "de117a9a-3e38-4b77-b24a-1cb1a8cdec65",
+          "name": "onError",
+          "type": {
+            "type": "38783901-3fc6-497f-bcff-8d8ac3bf26df",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "port continues on the error port"
+        },
+        {
+          "unid": "9b996664-ed55-448e-ab20-33bad7cb9275",
+          "name": "breakpoint",
+          "type": {
+            "type": "or",
+            "optional": true,
+            "array": false,
+            "types": [
+              {
+                "type": "d67dd3f8-2ae0-4d6e-9fd0-9f05236828fa",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Stop before or after the execution"
+        },
+        {
+          "unid": "8d7fe63c-4c8f-463e-addc-bfbb365c152f",
+          "name": "placement",
+          "type": {
+            "type": "69321382-1d35-4d68-822e-252045743d0b",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Router hint"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "38783901-3fc6-497f-bcff-8d8ac3bf26df",
+      "name": "EntryOnError",
+      "description": "What happens when an entry fails after its retries",
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "4c9d8c7c-50b1-49ce-957d-ffa0e831d7d3",
+          "name": "stop",
+          "value": "stop"
+        },
+        {
+          "unid": "c9060fe8-6d01-46cb-a82b-a7e5233a4630",
+          "name": "port",
+          "value": "port"
+        }
+      ]
+    },
+    {
+      "unid": "d67dd3f8-2ae0-4d6e-9fd0-9f05236828fa",
+      "name": "EntryBreakpoint",
+      "description": "Breakpoint position of an entry",
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "725fce4b-9d81-4ee1-9e99-6d559c6eac1e",
+          "name": "before",
+          "value": "before"
+        },
+        {
+          "unid": "6083c757-9801-4c5b-bf3c-a700fdeb7393",
+          "name": "after",
+          "value": "after"
+        }
+      ]
+    },
+    {
+      "unid": "9f69abf7-e524-4fd5-9694-2a83bee5f69c",
+      "name": "PlacementMode",
+      "description": "Where a step may run",
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "4f8dd561-27e9-41ab-9ba3-01c871369679",
+          "name": "local-only",
+          "value": "local-only"
+        },
+        {
+          "unid": "d1e5aebb-f97b-4ed0-8c4f-1246b6123a09",
+          "name": "prefer-local",
+          "value": "prefer-local"
+        },
+        {
+          "unid": "ff7d799c-a168-49ba-aa77-d6ba44977861",
+          "name": "least-loaded",
+          "value": "least-loaded"
+        },
+        {
+          "unid": "e40be665-196f-4554-893c-d387cb27ae5b",
+          "name": "any",
+          "value": "any"
+        },
+        {
+          "unid": "b9bc78e3-600c-4d63-850d-064b623a7ad1",
+          "name": "pinned",
+          "value": "pinned"
+        },
+        {
+          "unid": "700ae794-2aaa-4354-8d6e-299c8f578514",
+          "name": "label",
+          "value": "label"
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "history": {
+    "49cfe1dd-4330-44e5-a0ca-d8c0d4a877e1": [
+      {
+        "ts": 1798539771445,
+        "kind": "schema",
+        "snapshot": {
+          "unid": "49cfe1dd-4330-44e5-a0ca-d8c0d4a877e1",
+          "name": "EntrySettings",
+          "description": "Settings of an entry",
+          "extend": {
+            "type": "object"
+          },
+          "pos": {
+            "x": 800,
+            "y": 360
+          },
+          "fields": [
+            {
+              "unid": "e1522abd-2371-420c-880b-62ffb9e3e926",
+              "name": "timeout",
+              "type": {
+                "type": "number",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Milliseconds per execution"
+            },
+            {
+              "unid": "7799a200-ed1a-4a7f-aa59-f33ecb430759",
+              "name": "deadline",
+              "type": {
+                "type": "number",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Unix seconds, the condition timeout of format 1"
+            },
+            {
+              "unid": "c1bf6ab9-588a-42b6-855f-eae83887ebd9",
+              "name": "retry",
+              "type": {
+                "type": "d73b77a6-bde9-4072-bca5-759e23190b7f",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Retry of a failed execution"
+            },
+            {
+              "unid": "de117a9a-3e38-4b77-b24a-1cb1a8cdec65",
+              "name": "onError",
+              "type": {
+                "type": "38783901-3fc6-497f-bcff-8d8ac3bf26df",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "port continues on the error port"
+            },
+            {
+              "unid": "9b996664-ed55-448e-ab20-33bad7cb9275",
+              "name": "breakpoint",
+              "type": {
+                "type": "or",
+                "optional": true,
+                "array": false,
+                "types": [
+                  {
+                    "type": "d67dd3f8-2ae0-4d6e-9fd0-9f05236828fa",
+                    "optional": false,
+                    "array": false,
+                    "types": []
+                  },
+                  {
+                    "type": "null",
+                    "optional": false,
+                    "array": false,
+                    "types": []
+                  }
+                ]
+              },
+              "description": "Stop before or after the execution"
+            },
+            {
+              "unid": "8d7fe63c-4c8f-463e-addc-bfbb365c152f",
+              "name": "placement",
+              "type": {
+                "type": "69321382-1d35-4d68-822e-252045743d0b",
+                "optional": true,
+                "array": false,
+                "types": []
+              },
+              "description": "Router hint"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+// New: remote execution SPI (steps on other nodes)
+import type {RemoteStepRequest, RemoteStepResult} from '../Schemas/index.js';
+
+/**
+ * Executes steps on other nodes. At least one of call / execute:
+ * - call: request/response (worker pool, HTTP). run() awaits it like an async handler, nothing is stopped.
+ * - execute: fire and forget (queue, WS). The token stops with reason remote; the answer arrives later via
+ *   WorkflowRuntime.complete() (or ProcessEngine.complete()). Used by runSync() and when call is missing.
+ */
+export type RemoteExecutor = {
+    call?(node: string, request: RemoteStepRequest): Promise<RemoteStepResult>;
+    execute?(node: string, request: RemoteStepRequest): Promise<void>;
+    cancel?(node: string, request: string): Promise<void>;
+};

@@ -1,0 +1,248 @@
+{
+  "schemas": [
+    {
+      "unid": "90f60b92-7341-4060-8de0-6d91b577db2d",
+      "name": "WorkflowLimits",
+      "description": "Limits of a workflow, runtime defaults apply for missing values",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "70574a32-34df-4db4-8161-0095198399c6",
+          "name": "maxSteps",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Steps per run"
+        },
+        {
+          "unid": "74bd4992-6add-42d9-8b7b-a16844af8ccf",
+          "name": "maxRunTime",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Milliseconds per run"
+        },
+        {
+          "unid": "cd5f6a66-bcfa-4d6e-a3a7-0168b68f660f",
+          "name": "maxTokens",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Tokens per process"
+        },
+        {
+          "unid": "641275e9-0b03-48ef-8d52-de0705cc779e",
+          "name": "deadline",
+          "type": {
+            "type": "or",
+            "optional": true,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Unix ms per process"
+        }
+      ]
+    },
+    {
+      "unid": "730ab9dd-c2b9-49e6-b1b3-483dccb27dc0",
+      "name": "WorkflowSettings",
+      "description": "Settings of a workflow",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "c3276a2b-0dcb-4f33-b595-0dc28d1d1daa",
+          "name": "autoAdopt",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Processes follow new versions automatically, default false"
+        },
+        {
+          "unid": "1cfc6cfc-8f30-4556-b7a9-cd63ed397a85",
+          "name": "limits",
+          "type": {
+            "type": "90f60b92-7341-4060-8de0-6d91b577db2d",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Limits"
+        },
+        {
+          "unid": "30c6b8b1-4183-4e4b-9111-bf546dd18b7f",
+          "name": "errorWorkflow",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Workflow started when a process fails"
+        }
+      ]
+    },
+    {
+      "unid": "9daae2f3-1111-48a7-b170-0dba1d400fa1",
+      "name": "WorkflowDefinition",
+      "description": "Workflow definition, format 2",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "65dec23e-f7e8-4be7-800a-c736981eec2d",
+          "name": "format",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Always 2"
+        },
+        {
+          "unid": "41aee638-ecb6-4b7f-8e31-d12de2e8aa54",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Stable workflow id"
+        },
+        {
+          "unid": "0efe6da1-1c36-4055-a147-72de58624587",
+          "name": "version",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Increased on every save (integer >= 1)"
+        },
+        {
+          "unid": "a94d1ac2-77de-496f-95f6-acda6e5fdf9f",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Name"
+        },
+        {
+          "unid": "b4b1eb1c-078d-403e-b9ab-772555e0dbaa",
+          "name": "description",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Description"
+        },
+        {
+          "unid": "aacade7e-2901-4f77-b064-558a264e3e9a",
+          "name": "tenant",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Tenant id, enforced by flowtree-node"
+        },
+        {
+          "unid": "8668d2d5-85d4-4394-9724-d24ff9885504",
+          "name": "settings",
+          "type": {
+            "type": "730ab9dd-c2b9-49e6-b1b3-483dccb27dc0",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Settings"
+        },
+        {
+          "unid": "d1705a54-1dd4-486a-91b6-7e78878518bc",
+          "name": "entries",
+          "type": {
+            "type": "d0c16484-9163-4d7e-814e-9271fdcaf9ed",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Entries"
+        },
+        {
+          "unid": "3525597c-2ff8-44f8-9910-6c6677b59747",
+          "name": "edges",
+          "type": {
+            "type": "e3d7c0e7-6846-4425-9e60-6a0821e5fcfa",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Edges"
+        },
+        {
+          "unid": "d6942f6f-0078-49c9-913c-225a8ef359ec",
+          "name": "meta",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Free application data"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "links": []
+}
