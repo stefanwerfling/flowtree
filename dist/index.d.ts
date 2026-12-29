@@ -12,4 +12,5 @@ export * from './Handlers/index.js';
 export * from './Spi/index.js';
 export * from './Protocol/index.js';
 export * from './Engine/index.js';
+export * from './Plugin/index.js';
 export declare const VERSION = "0.1.0";
