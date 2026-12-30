@@ -34,6 +34,19 @@ WebSocket `task` events, integration tests. Deviations from 3.2/3.3/3.5:
 - `task` events carry no candidate keys (nothing about who may see it): every client with `task_work` gets them and
   reloads its counts / lists; process and workflow events need `process_read` (the event socket now accepts every
   role).
+H4 implemented in flowtree-node (2026-12-31, branch `feature/task-inbox`, bambooo pinned to the H2 commit): page
+Inbox (mine / queue / all for `task_admin`, finished switch, overdue first, live), task panel (form via bambooo
+FormRenderer, claim / release, one button per outcome, server errors at the fields), navbar bell (count of mine +
+queue, red when overdue, dropdown of the newest), card "Tasks" in the process detail, the user task in the graph badge
+tooltip, groups card on the users page, and a `UserTask` config form in the editor (task, assignees, due, outcomes,
+field list with preview, "Edit as JSON"; unknown keys are kept). A user with role `user` sees only the Inbox.
+Deviations from section 4:
+- the bell dropdown and the inbox list are built in flowtree-node; bambooo NotificationBell / ActionList follow with
+  the H7 polish and replace them then.
+- graph node: no person badge yet (jsNGraph status info has only `message`); the waiting task is named in the
+  tooltip. A badge icon option belongs to the H7 jsNGraph round.
+- assignee users and groups are typed as comma separated names: editors have no right to list users or groups
+  (`user_admin`); a picker follows when there is a read-only name list.
 
 ## 1. User stories
 
