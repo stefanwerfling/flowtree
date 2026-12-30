@@ -10,11 +10,15 @@ export type StepExecutorOptions = {
     now?: () => number;
     logger?: Logger;
 };
+export type StepExecuteOptions = {
+    signal?: AbortSignal;
+};
 export declare class StepExecutor {
     protected _options: StepExecutorOptions;
     protected _now: () => number;
     protected _logger: Logger;
     constructor(options: StepExecutorOptions);
-    execute(data: unknown): Promise<RemoteStepResult>;
-    protected _run(request: RemoteStepRequest): Promise<StepResult>;
+    execute(data: unknown, options?: StepExecuteOptions): Promise<RemoteStepResult>;
+    protected _run(request: RemoteStepRequest, signal?: AbortSignal): Promise<StepResult>;
+    protected static _cancelled(signal: AbortSignal): Error;
 }

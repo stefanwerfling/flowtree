@@ -66,6 +66,7 @@ export declare class WorkflowRuntime {
     protected _finish(r: RunState): void;
     protected _refresh(state: ProcessState): void;
     protected _due(token: Token, now: number): boolean;
+    protected _dropRemote(token: Token): void;
     protected _autoResume(token: Token): boolean;
     protected _newToken(entry: string, port: string, params: Params, scope: ScopeFrame[]): Token;
     protected _childOptions(r: RunState): RunOptions;

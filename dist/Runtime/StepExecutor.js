@@ -24,7 +24,7 @@ export class StepExecutor {
         this._now = options.now ?? Date.now;
         this._logger = options.logger ?? Logger.getChildLogger('StepExecutor');
     }
-    async execute(data) {
+    async execute(data, options = {}) {
         const t0 = this._now();
         const raw = data;
         const result = {
@@ -37,7 +37,7 @@ export class StepExecutor {
         };
         try {
             const request = Protocol.assert(SchemaRemoteStepRequest, data, 'remote step request');
-            const step = await this._run(request);
+            const step = await this._run(request, options.signal);
             result.result = StepResultCodec.toData(step);
         }
         catch (e) {
@@ -46,7 +46,7 @@ export class StepExecutor {
         result.ms = this._now() - t0;
         return result;
     }
-    async _run(request) {
+    async _run(request, signal) {
         const { entry } = request;
         const handler = this._options.handlers.get(entry.type, entry.typeVersion);
         if (handler === null) {
@@ -77,28 +77,51 @@ export class StepExecutor {
                 throw new Error('subprocess() is not available in remote steps');
             }
         };
-        const run = Promise.resolve(handler.run(ctx, request.params, entry.config));
-        if (entry.timeout === undefined) {
-            return run;
+        if (signal?.aborted === true) {
+            throw StepExecutor._cancelled(signal);
         }
+        const run = Promise.resolve(handler.run(ctx, request.params, entry.config));
         const ms = entry.timeout;
         let timer;
+        let onAbort;
+        if (ms === undefined && signal === undefined) {
+            return run;
+        }
         try {
             return await Promise.race([
                 run,
                 new Promise((_resolve, reject) => {
-                    timer = setTimeout(() => {
-                        const error = new Error(`entry "${entry.id}" timed out after ${ms} ms`);
-                        error.name = 'TimeoutError';
-                        abort.abort(error);
-                        reject(error);
-                    }, ms);
+                    if (ms !== undefined) {
+                        timer = setTimeout(() => {
+                            const error = new Error(`entry "${entry.id}" timed out after ${ms} ms`);
+                            error.name = 'TimeoutError';
+                            abort.abort(error);
+                            reject(error);
+                        }, ms);
+                    }
+                    if (signal !== undefined) {
+                        onAbort = () => {
+                            const error = StepExecutor._cancelled(signal);
+                            abort.abort(error);
+                            reject(error);
+                        };
+                        signal.addEventListener('abort', onAbort, { once: true });
+                    }
                 })
             ]);
         }
         finally {
             clearTimeout(timer);
+            if (onAbort !== undefined) {
+                signal?.removeEventListener('abort', onAbort);
+            }
         }
+    }
+    static _cancelled(signal) {
+        const reason = signal.reason;
+        const error = new Error(`step cancelled${reason instanceof Error ? `: ${reason.message}` : ''}`);
+        error.name = 'AbortError';
+        return error;
     }
 }
 //# sourceMappingURL=StepExecutor.js.map

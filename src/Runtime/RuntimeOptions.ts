@@ -65,6 +65,18 @@ export type RuntimeOptions = {
     remoteGlobal?: 'none' | 'all';
 
     /**
+     * Fire-and-forget remote steps (execute()): without a result after this many ms the step fails with code
+     * REMOTE_TIMEOUT (retry / error port). Entries with settings.timeout use timeout + remoteGraceMs instead.
+     * Default: no deadline (the token waits until complete(), retry() or cancel()).
+     */
+    remoteTimeoutMs?: number;
+
+    /**
+     * Added to settings.timeout for the deadline of a remote step (network, queueing), default 10000.
+     */
+    remoteGraceMs?: number;
+
+    /**
      * Child processes that do not end are kept (onSpawn) and handlers may wait for them (ProcessEngine sets it).
      */
     persistentChildren?: boolean;

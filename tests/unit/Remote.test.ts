@@ -242,3 +242,130 @@ describe('Remote execution', () => {
         expect(lost.tokens[0]).toMatchObject({remote: null, stop: {reason: StopReason.error, message: 'dispatch failed: offline'}});
     });
 });
+describe('Remote deadlines and cancel', () => {
+    type Setup = {rt: WorkflowRuntime; clock: ReturnType<typeof manualClock>; sent: RemoteStepRequest[]; cancelled: string[];};
+
+    const setup = (options: {remoteTimeoutMs?: number; settings?: {onError?: EntryOnError; timeout?: number;};} = {}): Setup => {
+        const clock = manualClock();
+        const sent: RemoteStepRequest[] = [];
+        const cancelled: string[] = [];
+        const r = router();
+        let id = 0;
+        const rt = new WorkflowRuntime({
+            nodeId: 'a',
+            router: r,
+            capabilities: r,
+            remote: {
+                execute: async(_t: string, request: RemoteStepRequest): Promise<void> => {
+                    sent.push(request);
+                },
+                cancel: async(_t: string, request: string): Promise<void> => {
+                    cancelled.push(request);
+                }
+            },
+            now: clock.now,
+            idGenerator: (): string => `id${++id}`,
+            remoteTimeoutMs: options.remoteTimeoutMs,
+            remoteGraceMs: 500
+        });
+
+        rt.loadDefinition(definition(options.settings));
+
+        return {rt: rt, clock: clock, sent: sent, cancelled: cancelled};
+    };
+
+    it('fails a remote step without result after remoteTimeoutMs and ignores the late result', async() => {
+        const {rt, clock, sent, cancelled} = setup({remoteTimeoutMs: 1000});
+        const state = await rt.run(rt.create('wf', {params: {text: 'x'}}));
+
+        expect(state.tokens[0].remote?.deadline).toBe(clock.now() + 1000);
+        expect(state.wakeAt).toBe(clock.now() + 1000);
+
+        clock.advance(999);
+        await rt.run(state);
+        expect(state.tokens[0].stop?.reason).toBe(StopReason.remote);
+
+        clock.advance(1);
+        await rt.run(state);
+
+        expect(state.status).toBe(ProcessStatus.failed);
+        expect(state.tokens[0]).toMatchObject({remote: null, stop: {reason: StopReason.error, error: {code: 'REMOTE_TIMEOUT'}}});
+        expect(cancelled).toEqual([sent[0].request]);
+
+        const late = await remoteNode().execute(sent[0]);
+
+        expect(rt.complete(state, late)).toBe(false);
+    });
+
+    it('uses settings.timeout + grace and takes the error port', async() => {
+        const {rt, clock} = setup({settings: {timeout: 2000, onError: EntryOnError.port}});
+        const state = await rt.run(rt.create('wf', {params: {text: 'x'}}));
+
+        expect(state.tokens[0].remote?.deadline).toBe(clock.now() + 2500);
+
+        clock.advance(2500);
+        await rt.run(state);
+
+        expect(state.status).toBe(ProcessStatus.ended);
+        expect(state.result).toMatchObject({text: 'x'});
+    });
+
+    it('keeps waiting without a deadline; retry() resends with a new request', async() => {
+        const {rt, clock, sent, cancelled} = setup();
+        const state = await rt.run(rt.create('wf', {params: {text: 'x'}}));
+
+        expect(state.tokens[0].remote?.deadline).toBeUndefined();
+        expect(state.wakeAt).toBeNull();
+
+        clock.advance(10_000_000);
+        await rt.run(state);
+        expect(state.tokens[0].stop?.reason).toBe(StopReason.remote);
+
+        expect(rt.retry(state)).toBe(1);
+        await rt.run(state);
+
+        expect(sent.length).toBe(2);
+        expect(cancelled).toEqual([sent[0].request]);
+        expect(state.tokens[0].remote?.request).toBe(sent[1].request);
+    });
+});
+
+describe('StepExecutor cancel', () => {
+    it('aborts a running step with the signal of execute()', async() => {
+        let seen: AbortSignal | null = null;
+        const slow: EntryHandler = {
+            type: 'Slow',
+            version: 1,
+            outputs: () => [{name: Ports.ACTION}],
+            run: async(ctx: RunContext): Promise<StepResult> => {
+                seen = ctx.signal;
+                await new Promise<void>((): void => {
+                    // never settles: only the abort ends the step
+                });
+                return Step.next(Ports.ACTION, {});
+            }
+        };
+        const executor = new StepExecutor({node: 'b', handlers: new EntryHandlerRegistry().register(slow)});
+        const abort = new AbortController();
+        const request: RemoteStepRequest = {
+            protocol: Protocol.VERSION, request: 'r9', owner: 'a', process: 'p', tenant: null, token: 't', port: 'in', attempt: 0,
+            entry: {workflow: 'wf', id: 's', type: 'Slow', typeVersion: 1, name: null, config: {}, credentials: {}},
+            params: {}, global: {}, deadline: null, trace: false
+        };
+        const pending = executor.execute(request, {signal: abort.signal});
+
+        await new Promise<void>((resolve) => {
+            setTimeout(resolve, 5);
+        });
+        abort.abort(new Error('owner cancelled'));
+
+        const result = await pending;
+
+        expect(result.error).toMatchObject({name: 'AbortError', message: 'step cancelled: owner cancelled'});
+        expect((seen as AbortSignal | null)?.aborted).toBe(true);
+
+        const early = await executor.execute(request, {signal: abort.signal});
+
+        expect(early.error?.name).toBe('AbortError');
+    });
+});

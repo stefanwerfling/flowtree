@@ -57,6 +57,7 @@ export declare const SchemaTokenRemote: import("vts").ObjectSchema<{
     node: import("vts").StringSchema<import("vts").StringSchemaOptions>;
     request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
     result: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+    deadline: import("vts").OptionalSchema<import("vts").NumberSchema>;
 }>;
 export type TokenRemote = ExtractSchemaResultType<typeof SchemaTokenRemote>;
 export declare const SchemaToken: import("vts").ObjectSchema<{
@@ -93,6 +94,7 @@ export declare const SchemaToken: import("vts").ObjectSchema<{
         node: import("vts").StringSchema<import("vts").StringSchemaOptions>;
         request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
         result: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+        deadline: import("vts").OptionalSchema<import("vts").NumberSchema>;
     }>>;
 }>;
 export type Token = ExtractSchemaResultType<typeof SchemaToken>;
@@ -211,6 +213,7 @@ export declare const SchemaProcessState: import("vts").ObjectSchema<{
             node: import("vts").StringSchema<import("vts").StringSchemaOptions>;
             request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
             result: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            deadline: import("vts").OptionalSchema<import("vts").NumberSchema>;
         }>>;
     }>>;
     joins: import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").ObjectSchema<{

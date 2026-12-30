@@ -379,6 +379,8 @@ export class WorkflowRuntime {
                 token.breakpointPassed = true;
             }
 
+            this._dropRemote(token);
+
             if (reason === StopReason.wait && token.wait !== null) {
                 token.wait = {...token.wait, until: null, event: null};
             } else {
@@ -421,6 +423,7 @@ export class WorkflowRuntime {
             throw new RuntimeException(`Entry "${entryId}" not in workflow "${state.workflow}" version ${state.version}`, RuntimeException.UNKNOWN_ENTRY);
         }
 
+        this._dropRemote(token);
         token.entry = entryId;
         token.port = entry.c.inputs[0] ?? Ports.IN;
         token.status = TokenStatus.ready;
@@ -693,6 +696,16 @@ export class WorkflowRuntime {
 
             const t0 = this._now();
 
+            // remote step without result until its deadline (woken by _due)
+            if (token.remote !== null && token.remote.result === undefined) {
+                const {node} = token.remote;
+
+                this._dropRemote(token);
+                r.steps++;
+                this._fail(r, token, le, Object.assign(new Error(`remote step on node "${node}" got no result in time`), {code: 'REMOTE_TIMEOUT'}), t0);
+                continue;
+            }
+
             // result of a remote step arrived (complete())
             if (token.remote?.result !== undefined) {
                 const remote = token.remote.result as RemoteStepResult;
@@ -766,6 +779,13 @@ export class WorkflowRuntime {
                     }
 
                     token.remote = {node: decision.node, request: request.request};
+
+                    const timeout = le.c.settings.timeout === undefined ? this._options.remoteTimeoutMs : le.c.settings.timeout + (this._options.remoteGraceMs ?? 10_000);
+
+                    if (timeout !== undefined) {
+                        token.remote.deadline = t0 + timeout;
+                    }
+
                     this._stop(r, token, StopReason.remote, `node "${decision.node}"`);
                     r.dispatch.push({node: decision.node, request: request});
                     continue;
@@ -1637,6 +1657,10 @@ export class WorkflowRuntime {
                 if (token.wait?.until !== null && token.wait?.until !== undefined) {
                     due(token.wait.until);
                 }
+
+                if (token.remote?.deadline !== undefined && token.remote.result === undefined) {
+                    due(token.remote.deadline);
+                }
             } else if (reason === StopReason.error || reason === StopReason['node-missing']) {
                 failed = true;
             }
@@ -1677,7 +1701,26 @@ export class WorkflowRuntime {
             return token.wait?.until !== null && token.wait?.until !== undefined && token.wait.until <= now;
         }
 
+        if (token.stop?.reason === StopReason.remote) {
+            return token.remote?.deadline !== undefined && token.remote.result === undefined && token.remote.deadline <= now;
+        }
+
         return this._autoResume(token);
+    }
+
+    /**
+     * Forget the pending remote request of a token (cancelled on its node, a late result is ignored).
+     * @param {Token} token
+     */
+    protected _dropRemote(token: Token): void {
+        if (token.remote === null) {
+            return;
+        }
+
+        const {node, request} = token.remote;
+
+        token.remote = null;
+        this._options.remote?.cancel?.(node, request).catch((e: unknown): void => this._logger.warning(`remote cancel failed: ${String(e)}`));
     }
 
     /**

@@ -172,8 +172,7 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
   sender, allowed type, handler, concurrency (`max_running`), answers at once, runs the step with its `StepExecutor`
   + vault and posts the `RemoteStepResult` back (retries 0 / 1 / 4 / 15 / 60 s); the owner checks executing node =
   sender and calls `ProcessEngine.complete()`. A rejected send stops the token `error` (retry / error port apply).
-- **Open**: a lost result leaves the token `remote` (needs an owner-side deadline), cancel only drops the result
-  (`StepExecutor` has no abort signal yet), rate limits per peer, concurrency/offload/data-residency rules on top of
+- **Open**: concurrency/offload/data-residency rules on top of
   `PlacementRouter`, remote sub-workflows, mTLS, key rotation; CSRF must stay off or exempt `/json/v1/federation/*`.
 
 ### 5.6 Entry plugins (step 8)

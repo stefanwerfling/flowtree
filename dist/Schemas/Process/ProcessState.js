@@ -60,6 +60,7 @@ export const SchemaTokenRemote = Vts.object({
     node: Vts.string({ description: 'Executing node id' }),
     request: Vts.string({ description: 'Request id' }),
     result: Vts.optional(Vts.unknown()),
+    deadline: Vts.optional(Vts.number({ description: 'Unix ms: no result until then -> the step fails with REMOTE_TIMEOUT (retry / error port)' })),
 }, {
     description: 'Remote execution of a token',
 });

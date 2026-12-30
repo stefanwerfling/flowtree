@@ -18,6 +18,8 @@ export type RuntimeOptions = {
     capabilities?: CapabilityIndex;
     credentials?: CredentialProvider;
     remoteGlobal?: 'none' | 'all';
+    remoteTimeoutMs?: number;
+    remoteGraceMs?: number;
     persistentChildren?: boolean;
     onSpawn?: (child: ProcessState, parent: ProcessState) => void;
 };

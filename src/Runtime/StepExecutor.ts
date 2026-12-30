@@ -26,6 +26,17 @@ export type StepExecutorOptions = {
 };
 
 /**
+ * Options of StepExecutor.execute().
+ */
+export type StepExecuteOptions = {
+
+    /**
+     * Aborts the step: ctx.signal of the handler fires, the result is an AbortError.
+     */
+    signal?: AbortSignal;
+};
+
+/**
  * Serialize an error.
  * @param {unknown} e
  * @returns {StopError}
@@ -71,9 +82,10 @@ export class StepExecutor {
     /**
      * Execute a step.
      * @param {unknown} data RemoteStepRequest (validated here)
+     * @param {StepExecuteOptions} options signal: abort the step (cancel of the owner), ctx.signal of the handler
      * @returns {Promise<RemoteStepResult>}
      */
-    public async execute(data: unknown): Promise<RemoteStepResult> {
+    public async execute(data: unknown, options: StepExecuteOptions = {}): Promise<RemoteStepResult> {
         const t0 = this._now();
         const raw = data as Partial<RemoteStepRequest> | null;
         const result: RemoteStepResult = {
@@ -87,7 +99,7 @@ export class StepExecutor {
 
         try {
             const request = Protocol.assert(SchemaRemoteStepRequest, data, 'remote step request');
-            const step = await this._run(request);
+            const step = await this._run(request, options.signal);
 
             result.result = StepResultCodec.toData(step);
         } catch (e) {
@@ -102,9 +114,10 @@ export class StepExecutor {
     /**
      * Run the handler.
      * @param {RemoteStepRequest} request
+     * @param {AbortSignal} signal
      * @returns {Promise<StepResult>}
      */
-    protected async _run(request: RemoteStepRequest): Promise<StepResult> {
+    protected async _run(request: RemoteStepRequest, signal?: AbortSignal): Promise<StepResult> {
         const {entry} = request;
         const handler = this._options.handlers.get(entry.type, entry.typeVersion);
 
@@ -139,31 +152,65 @@ export class StepExecutor {
             }
         };
 
-        const run = Promise.resolve(handler.run(ctx, request.params, entry.config));
-
-        if (entry.timeout === undefined) {
-            return run;
+        if (signal?.aborted === true) {
+            throw StepExecutor._cancelled(signal);
         }
 
+        const run = Promise.resolve(handler.run(ctx, request.params, entry.config));
         const ms = entry.timeout;
         let timer: ReturnType<typeof setTimeout> | undefined;
+        let onAbort: (() => void) | undefined;
+
+        if (ms === undefined && signal === undefined) {
+            return run;
+        }
 
         try {
             return await Promise.race([
                 run,
                 new Promise<never>((_resolve: unknown, reject: (e: unknown) => void): void => {
-                    timer = setTimeout((): void => {
-                        const error = new Error(`entry "${entry.id}" timed out after ${ms} ms`);
+                    if (ms !== undefined) {
+                        timer = setTimeout((): void => {
+                            const error = new Error(`entry "${entry.id}" timed out after ${ms} ms`);
 
-                        error.name = 'TimeoutError';
-                        abort.abort(error);
-                        reject(error);
-                    }, ms);
+                            error.name = 'TimeoutError';
+                            abort.abort(error);
+                            reject(error);
+                        }, ms);
+                    }
+
+                    if (signal !== undefined) {
+                        onAbort = (): void => {
+                            const error = StepExecutor._cancelled(signal);
+
+                            abort.abort(error);
+                            reject(error);
+                        };
+                        signal.addEventListener('abort', onAbort, {once: true});
+                    }
                 })
             ]);
         } finally {
             clearTimeout(timer);
+
+            if (onAbort !== undefined) {
+                signal?.removeEventListener('abort', onAbort);
+            }
         }
+    }
+
+    /**
+     * Error of a cancelled step.
+     * @param {AbortSignal} signal
+     * @returns {Error}
+     */
+    protected static _cancelled(signal: AbortSignal): Error {
+        const reason: unknown = signal.reason;
+        const error = new Error(`step cancelled${reason instanceof Error ? `: ${reason.message}` : ''}`);
+
+        error.name = 'AbortError';
+
+        return error;
     }
 
 }

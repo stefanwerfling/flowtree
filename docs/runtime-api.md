@@ -62,7 +62,12 @@ All new files live in `src/Schemas/` (generated), `src/Model/`, `src/Runtime/`, 
   edges, config not checked → warning), `credentials`, `remoteGlobal: 'none' (default) | 'all'` (global snapshot sent
   with remote steps, read-only there), `persistentChildren`. `Step.wait({rerun: true})` runs the entry again after the
   wait.
-- **Remote side**: `StepExecutor.execute(request)` validates a `RemoteStepRequest`, runs the local handler with a
+- **Remote deadline**: a fire-and-forget step gets `token.remote.deadline` = now + `settings.timeout` + `remoteGraceMs`
+  (default 10 s), else + `remoteTimeoutMs` (runtime option, default none). `wakeAt` includes it; at the deadline
+  without result the request is cancelled on its node and the step fails with code `REMOTE_TIMEOUT` (retry / error
+  port), a late result is ignored. `retry()` and `moveTo()` cancel a pending request (retry = resend).
+- **Remote side**: `StepExecutor.execute(request, {signal})` (the signal aborts the step: `ctx.signal` fires, result
+  `AbortError`), validates a `RemoteStepRequest`, runs the local handler with a
   reduced context (`remote: true`, read-only global, no `subprocess()`, entry timeout) and never throws (errors are in
   the result). `StepResultCodec` converts `StepResult` ↔ `StepResultData`.
 - **Credentials**: `ctx.credentials.has(name) / get(name): Promise<Secret>`, resolved with the vault of the executing

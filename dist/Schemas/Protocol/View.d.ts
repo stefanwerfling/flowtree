@@ -57,6 +57,7 @@ export declare const SchemaProcessSnapshot: import("vts").ObjectSchema<{
                 node: import("vts").StringSchema<import("vts").StringSchemaOptions>;
                 request: import("vts").StringSchema<import("vts").StringSchemaOptions>;
                 result: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+                deadline: import("vts").OptionalSchema<import("vts").NumberSchema>;
             }>>;
         }>>;
         joins: import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").ObjectSchema<{
