@@ -18,6 +18,9 @@ Status: decided 2026-12-30 (section 7). H1 implemented (2026-12-30): schemas `Wo
 `TokenWait.task` / `WaitSpec.task`, `UserTaskConfig`; `FormValidator` (`src/Model`), `TextTemplate`, `UserTask` handler
 (`ownerOnly`); the rerun sees the previous wait as `ctx.token.resumed`, so a stale result of an earlier task in the
 params is never taken as a submission. Tests: `tests/unit/UserTask.test.ts`.
+H2 implemented in bambooo (2026-12-30): field validation on FormGroup, `onChange` for Input/Textarea, FileInput,
+FormRenderer (`FormFieldSpec` = the field types of 2.3), FormDialog, EmptyState, Toast; described in bambooo
+`doc/forms.md`.
 
 ## 1. User stories
 
