@@ -21,6 +21,19 @@ params is never taken as a submission. Tests: `tests/unit/UserTask.test.ts`.
 H2 implemented in bambooo (2026-12-30): field validation on FormGroup, `onChange` for Input/Textarea, FileInput,
 FormRenderer (`FormFieldSpec` = the field types of 2.3), FormDialog, EmptyState, Toast; described in bambooo
 `doc/forms.md`.
+H3 implemented in flowtree-node (2026-12-30, branch `feature/human-tasks`): role `user`, rights `task_work` /
+`task_admin` / `workflow_start` (start permissions follow in H6), groups (`group/*` API, tables `user_group`,
+`user_group_member`), `task` + `task_candidate` kept by `TaskIndex` (store hook in the save transaction), task API,
+WebSocket `task` events, integration tests. Deviations from 3.2/3.3/3.5:
+- task id: a UUID with the unique key (process, token, `TaskInfo.created`) — one token can wait for several user
+  tasks one after the other (loops, chains), and rows are kept for the audit.
+- a submission is first reserved on the row (`outcome`, `completed_by`) and the process resumed; the index marks the
+  row `done` when the token left the task, clears the reservation when the entry rejected it (waits again with
+  errors), `expired` when the due time passed, otherwise `cancelled`.
+- no candidates = every user with `task_work`; a claimed task is only visible to its claimer (and `task_admin`).
+- `task` events carry no candidate keys (nothing about who may see it): every client with `task_work` gets them and
+  reloads its counts / lists; process and workflow events need `process_read` (the event socket now accepts every
+  role).
 
 ## 1. User stories
 
