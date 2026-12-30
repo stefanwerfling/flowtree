@@ -5,9 +5,27 @@ import {EntryPluginBase} from '../../dist/index.js';
 const action = () => [{name: 'action'}];
 const emit = (params) => ({kind: 'emit', outputs: [{port: 'action', params: params}]});
 
+class EchoHandler {
+
+    type = 'Echo';
+
+    version = 1;
+
+    outputs() {
+        return action();
+    }
+
+    run(ctx, params) {
+        return emit({...params, echo: this.type, remote: ctx.remote});
+    }
+
+}
+
 export default class IsolatedPlugin extends EntryPluginBase {
 
     registerEntries(registry) {
+        registry.register(new EchoHandler());
+
         registry.register({
             type: 'Hog',
             version: 1,

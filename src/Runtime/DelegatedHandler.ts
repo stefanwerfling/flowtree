@@ -51,9 +51,12 @@ export class DelegatedHandler {
             throw new Error(`DelegatedHandler: executor of "${handler.type}" has no call()`);
         }
 
-        return {
-            ...handler,
-            run: async(ctx: RunContext, params: Params, config: Record<string, unknown>): Promise<StepResult> => {
+        // prototype chain instead of a spread: class handlers keep their methods (outputs, compile, ...)
+        const wrapped = Object.create(handler) as AnyEntryHandler;
+
+        Object.defineProperty(wrapped, 'run', {
+            enumerable: true,
+            value: async(ctx: RunContext, params: Params, config: Record<string, unknown>): Promise<StepResult> => {
                 const answer = await call(options.node, DelegatedHandler.request(handler, ctx, params, config, options.owner ?? 'local'), {
                     signal: ctx.signal,
                     credentials: ctx.credentials
@@ -61,7 +64,9 @@ export class DelegatedHandler {
 
                 return StepResultCodec.fromRemote(answer);
             }
-        };
+        });
+
+        return wrapped;
     }
 
     /**

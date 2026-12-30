@@ -7,16 +7,18 @@ export class DelegatedHandler {
         if (call === undefined) {
             throw new Error(`DelegatedHandler: executor of "${handler.type}" has no call()`);
         }
-        return {
-            ...handler,
-            run: async (ctx, params, config) => {
+        const wrapped = Object.create(handler);
+        Object.defineProperty(wrapped, 'run', {
+            enumerable: true,
+            value: async (ctx, params, config) => {
                 const answer = await call(options.node, DelegatedHandler.request(handler, ctx, params, config, options.owner ?? 'local'), {
                     signal: ctx.signal,
                     credentials: ctx.credentials
                 });
                 return StepResultCodec.fromRemote(answer);
             }
-        };
+        });
+        return wrapped;
     }
     static request(handler, ctx, params, config, owner) {
         const credentials = {};

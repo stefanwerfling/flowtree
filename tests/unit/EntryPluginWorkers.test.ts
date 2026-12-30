@@ -43,6 +43,7 @@ describe.skipIf(!existsSync(dist))('EntryPluginWorkers (dist)', () => {
             };
 
             wf('Hog');
+            wf('Echo');
             wf('Crash', {retry: {max: 0, delay: 0}});
             wf('Sleep', {timeout: 50});
 
@@ -63,6 +64,11 @@ describe.skipIf(!existsSync(dist))('EntryPluginWorkers (dist)', () => {
             expect(hog.result).toMatchObject({remote: true});
             expect(hog.result?.thread).toBeGreaterThan(0);
             expect(ticks).toBeGreaterThan(5);
+
+            // class handler: methods on the prototype survive the wrap
+            const echo = await rt.run(rt.create('Echo', {params: {a: 1}}));
+
+            expect(echo.result).toMatchObject({a: 1, echo: 'Echo', remote: true});
 
             // credentials: resolved here with the scope of the step, the plugin gets the value
             const secret = await rt.run(rt.create('UseSecret'));
