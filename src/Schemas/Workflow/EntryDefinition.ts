@@ -5,7 +5,7 @@ import {SchemaEntrySettings} from './EntrySettings.js';
 
 /**
  * Schema of EntryUi
- * Editor data of an entry (eworkflow: position, colors, icon)
+ * Editor data of an entry (format 1: position, colors, icon)
  */
 export const SchemaEntryUi = Vts.object({
     x: Vts.optional(Vts.number({description: 'Position x in px'})),
@@ -15,7 +15,7 @@ export const SchemaEntryUi = Vts.object({
     connector: Vts.optional(Vts.string({description: 'Color of incoming connections'})),
     icon: Vts.optional(Vts.string({description: 'Icon name'})),
 }, {
-    description: 'Editor data of an entry (eworkflow: position, colors, icon)',
+    description: 'Editor data of an entry (format 1: position, colors, icon)',
 });
 
 /**

@@ -1,4 +1,4 @@
-// New: conversion between format 1 (EntryGroup JSON, also eworkflow exports) and format 2 (WorkflowDefinition)
+// New: conversion between format 1 (EntryGroup JSON, also exports of the PHP original) and format 2 (WorkflowDefinition)
 import {SchemaCompiler, type SchemaErrors} from 'vts';
 import {
     EdgeDefinition,
@@ -16,7 +16,7 @@ import {flattenSchemaErrors} from './ModelIssue.js';
 import {WorkflowDefinitionValidator} from './WorkflowDefinitionValidator.js';
 
 /**
- * String keys of EntryUi filled from eworkflow params.
+ * String keys of EntryUi filled from format 1 params.
  */
 export type EntryUiTextKey = 'color' | 'border' | 'connector' | 'icon';
 
@@ -42,8 +42,8 @@ export type FromV1Options = {
  * Format 1 -> 2:
  * - the group id (= start entry id) becomes the workflow id, every entry keeps its id;
  * - `class` becomes `type` as is (aliases are resolved by the handler registry);
- * - params become `config`, except the eworkflow editor params (`color_*`, `icon` -> `ui`) and the eworkflow
- *   process params (`process_*` -> `meta`); eworkflow attributes `position_x/y` -> `ui.x/y`, the others -> `meta`;
+ * - params become `config`, except the format 1 editor params (`color_*`, `icon` -> `ui`) and the format 1
+ *   process params (`process_*` -> `meta`); format 1 attributes `position_x/y` -> `ui.x/y`, the others -> `meta`;
  * - a link becomes an edge from the port named like the link: to an entry of the group (`to`) or, if the target is
  *   not part of the group, to an entry outside of it (`target`, e.g. a Connector to another workflow);
  *   links without a target are dropped;
@@ -54,7 +54,7 @@ export type FromV1Options = {
 export class WorkflowConverter {
 
     /**
-     * eworkflow editor params -> EntryUi keys.
+     * format 1 editor params -> EntryUi keys.
      */
     public static readonly V1_UI_PARAMS: Readonly<Record<string, EntryUiTextKey>> = {
         color_body: 'color',
@@ -64,7 +64,7 @@ export class WorkflowConverter {
     };
 
     /**
-     * eworkflow process params (kept in meta under the same name).
+     * format 1 process params (kept in meta under the same name).
      */
     public static readonly V1_META_PARAMS: readonly string[] = [
         'process_responsible_users',
@@ -75,7 +75,7 @@ export class WorkflowConverter {
     ];
 
     /**
-     * eworkflow entry attributes (kept in meta under the same name).
+     * format 1 entry attributes (kept in meta under the same name).
      */
     public static readonly V1_META_ATTRIBUTES = ['version', 'start_type', 'end_status', 'parent_id', 'use_as_entry'] as const;
 
@@ -96,7 +96,7 @@ export class WorkflowConverter {
 
     /**
      * Format 1 -> format 2.
-     * @param {unknown} data EntryGroup.toJson() / eworkflow export
+     * @param {unknown} data EntryGroup.toJson() / export of the PHP original
      * @param {FromV1Options} options
      * @returns {WorkflowDefinition}
      */

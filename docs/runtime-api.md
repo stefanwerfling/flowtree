@@ -142,8 +142,8 @@ export interface EntryDefinition {
     config: Record<string, unknown>;           // validated against the handler's config schema
     credentials?: Record<string, CredentialRef>;
     settings?: EntrySettings;
-    ui?: {x: number; y: number; color?: string; border?: string; icon?: string};   // eworkflow editor data
-    meta?: Record<string, unknown>;            // e.g. eworkflow process_name / process_percent / ...
+    ui?: {x: number; y: number; color?: string; border?: string; icon?: string};   // format 1 editor data
+    meta?: Record<string, unknown>;            // e.g. format 1 process_name / process_percent / ...
 }
 
 export interface EntrySettings {
@@ -166,10 +166,10 @@ export interface CredentialRef {
 }
 ```
 
-- **Import of format 1** (`EntryGroupData`, also eworkflow JSON): `WorkflowConverter.fromV1(data)` —
+- **Import of format 1** (`EntryGroupData`, also exports of the PHP original): `WorkflowConverter.fromV1(data)` —
   links become edges (`link name` → output port); a link to an entry of the group is `to`, a link outside the group
-  (Connector to another workflow) is `target`; entry params become `config`, eworkflow editor data (`position_x/y`,
-  `color_*`, `icon`) goes to `ui`, `process_*` params and eworkflow attributes (`version`, `start_type`, …) to `meta`,
+  (Connector to another workflow) is `target`; entry params become `config`, format 1 editor data (`position_x/y`,
+  `color_*`, `icon`) goes to `ui`, `process_*` params and format 1 attributes (`version`, `start_type`, …) to `meta`,
   the condition timeout to `settings.deadline`, the description to `name`. `toV1()` is the inverse
   (round-trip tests in `tests/unit/Model.test.ts`). Format 1 itself is validated by `SchemaWorkflowV1`.
 - **Serialization**: JSON only (A3: no XML anywhere).
@@ -374,7 +374,7 @@ export interface ProcessStats {
 
 Status derivation: `running` while a run is active; `ended` when no token is left (or a terminate end);
 `failed` when at least one token stopped with `error`/`node-missing` and none is ready; otherwise `waiting`.
-Mapping to format 1 / eworkflow: `entry_current_id` = the entry of the (single) token, `entry_end_id` = the End reached,
+Mapping to format 1: `entry_current_id` = the entry of the (single) token, `entry_end_id` = the End reached,
 `entry_execute_count` = `stats.steps`, `params.global` = `global`.
 
 ### 5.3 Joins

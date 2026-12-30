@@ -234,7 +234,7 @@
               }
             ]
           },
-          "description": "eworkflow editor position x"
+          "description": "Format 1 editor position x"
         },
         {
           "unid": "6e6ac457-0458-4687-83b1-9fa491c385ea",
@@ -258,7 +258,7 @@
               }
             ]
           },
-          "description": "eworkflow editor position y"
+          "description": "Format 1 editor position y"
         },
         {
           "unid": "63ae7ead-027d-4b1c-8f9c-05dbae66ba94",
@@ -269,7 +269,7 @@
             "array": false,
             "types": []
           },
-          "description": "eworkflow entry version"
+          "description": "Format 1 entry version"
         },
         {
           "unid": "acc6bdf7-5c83-4b10-8ee3-5971b4c3297d",
@@ -280,7 +280,7 @@
             "array": false,
             "types": []
           },
-          "description": "eworkflow start type"
+          "description": "Format 1 start type"
         },
         {
           "unid": "1619754b-eebf-4ebc-ad46-a1a278bdfdec",
@@ -291,7 +291,7 @@
             "array": false,
             "types": []
           },
-          "description": "eworkflow end status"
+          "description": "Format 1 end status"
         },
         {
           "unid": "160f082d-11b0-4319-a600-a8a031888c83",
@@ -302,7 +302,7 @@
             "array": false,
             "types": []
           },
-          "description": "eworkflow parent id"
+          "description": "Format 1 parent id"
         },
         {
           "unid": "d27e0038-6a36-4aa1-b783-40c5858e6190",
@@ -313,7 +313,7 @@
             "array": false,
             "types": []
           },
-          "description": "eworkflow use as entry"
+          "description": "Format 1 use as entry"
         }
       ]
     },
@@ -515,7 +515,7 @@
                   }
                 ]
               },
-              "description": "eworkflow editor position x"
+              "description": "Format 1 editor position x"
             },
             {
               "unid": "6e6ac457-0458-4687-83b1-9fa491c385ea",
@@ -539,7 +539,7 @@
                   }
                 ]
               },
-              "description": "eworkflow editor position y"
+              "description": "Format 1 editor position y"
             },
             {
               "unid": "63ae7ead-027d-4b1c-8f9c-05dbae66ba94",
@@ -550,7 +550,7 @@
                 "array": false,
                 "types": []
               },
-              "description": "eworkflow entry version"
+              "description": "Format 1 entry version"
             },
             {
               "unid": "acc6bdf7-5c83-4b10-8ee3-5971b4c3297d",
@@ -561,7 +561,7 @@
                 "array": false,
                 "types": []
               },
-              "description": "eworkflow start type"
+              "description": "Format 1 start type"
             },
             {
               "unid": "1619754b-eebf-4ebc-ad46-a1a278bdfdec",
@@ -572,7 +572,7 @@
                 "array": false,
                 "types": []
               },
-              "description": "eworkflow end status"
+              "description": "Format 1 end status"
             },
             {
               "unid": "160f082d-11b0-4319-a600-a8a031888c83",
@@ -583,7 +583,7 @@
                 "array": false,
                 "types": []
               },
-              "description": "eworkflow parent id"
+              "description": "Format 1 parent id"
             },
             {
               "unid": "d27e0038-6a36-4aa1-b783-40c5858e6190",
@@ -594,7 +594,7 @@
                 "array": false,
                 "types": []
               },
-              "description": "eworkflow use as entry"
+              "description": "Format 1 use as entry"
             }
           ]
         }

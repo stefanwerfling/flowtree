@@ -30,7 +30,7 @@ is the access point.
   Links are resolved through the entry list of the `WorkflowManager` singleton, so every entry that should be
   reachable must be in `WorkflowManager.getInstance().getEntryList()`.
 - **Group** (`EntryGroup`): one workflow = its `Start` plus all entries whose `groupEntryId` is the start id.
-  It is the unit of export/import (`<eworkflow>` / `EntryGroupData`), offers lookups and `checkStructur()`
+  It is the unit of export/import (XML root element / `EntryGroupData`), offers lookups and `checkStructur()`
   (every path from a start reaches an `End`, a `Connector` or a cycle). `EntryPath` searches predecessors /
   successors by type name (`SEARCH_CLASS`) or entry type (`SEARCH_TYPE`), with a max depth.
 - **Run**: `Process.execute(params)` overlays the stored process params on `params`, resets the global data and

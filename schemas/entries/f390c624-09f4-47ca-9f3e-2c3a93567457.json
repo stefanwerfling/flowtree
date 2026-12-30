@@ -3,7 +3,7 @@
     {
       "unid": "a6229869-7339-4afa-8301-b1b2ed354508",
       "name": "EntryUi",
-      "description": "Editor data of an entry (eworkflow: position, colors, icon)",
+      "description": "Editor data of an entry (format 1: position, colors, icon)",
       "extend": {
         "type": "object"
       },

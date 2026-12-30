@@ -184,7 +184,7 @@ describe('WorkflowConverter', () => {
         expect(WorkflowConverter.fromV1(WorkflowConverter.toV1(def))).toEqual(def);
     });
 
-    it('maps eworkflow editor data and process params to ui / meta and back', () => {
+    it('maps format 1 editor data and process params to ui / meta and back', () => {
         const data = {
             id: 's1',
             count: 1,
@@ -197,7 +197,7 @@ describe('WorkflowConverter', () => {
                 position_y: 40,
                 start_type: 'single',
                 use_as_entry: true,
-                unknownEworkflowKey: 'ignored',
+                unknownLegacyKey: 'ignored',
                 params: [
                     {id: 'p1', name: 'color_body', value: '#eeeeef'},
                     {id: 'p2', name: 'icon', value: 'cog'},

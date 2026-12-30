@@ -10,7 +10,7 @@ export const SchemaEntryUi = Vts.object({
     connector: Vts.optional(Vts.string({ description: 'Color of incoming connections' })),
     icon: Vts.optional(Vts.string({ description: 'Icon name' })),
 }, {
-    description: 'Editor data of an entry (eworkflow: position, colors, icon)',
+    description: 'Editor data of an entry (format 1: position, colors, icon)',
 });
 export const SchemaEntryDefinition = Vts.object({
     id: Vts.string({ description: 'Stable entry id: resume point and edge target' }),
