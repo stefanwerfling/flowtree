@@ -47,6 +47,17 @@ export {
     TraceMode,
 } from './Workflow/WorkflowDefinition.js';
 export {
+    SchemaFormFieldOption,
+    FormFieldOption,
+    SchemaFormFieldCondition,
+    FormFieldCondition,
+    SchemaFormField,
+    FormField,
+    SchemaFormSpec,
+    FormSpec,
+    FormFieldType,
+} from './Workflow/Form.js';
+export {
     SchemaEntryParamV1,
     EntryParamV1,
     SchemaEntryLinkV1,
@@ -86,6 +97,19 @@ export {
     StopReason,
 } from './Process/ProcessState.js';
 export {
+    SchemaTaskOutcome,
+    TaskOutcome,
+    SchemaTaskAssignees,
+    TaskAssignees,
+    SchemaTaskFieldError,
+    TaskFieldError,
+    SchemaTaskInfo,
+    TaskInfo,
+    SchemaTaskSubmission,
+    TaskSubmission,
+    TaskPriority,
+} from './Process/Task.js';
+export {
     SchemaEndConfig,
     EndConfig,
     SchemaConditionConfig,
@@ -106,6 +130,12 @@ export {
     WaitConfig,
     SchemaSubWorkflowConfig,
     SubWorkflowConfig,
+    SchemaUserTaskAssignees,
+    UserTaskAssignees,
+    SchemaUserTaskDue,
+    UserTaskDue,
+    SchemaUserTaskConfig,
+    UserTaskConfig,
     ConditionOperator,
     JoinMode,
     JoinMerge,

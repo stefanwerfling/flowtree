@@ -113,6 +113,17 @@
             "types": []
           },
           "description": "Run the entry again when the wait ends (instead of a port)"
+        },
+        {
+          "unid": "80e2bfcc-30b8-4e26-a3e5-992445beadce",
+          "name": "task",
+          "type": {
+            "type": "76ba5bd8-0f71-4f44-9e18-e6d047cf6b3b",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "User task the token waits for (UserTask)"
         }
       ]
     },

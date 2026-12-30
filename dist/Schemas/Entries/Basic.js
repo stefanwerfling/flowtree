@@ -1,5 +1,7 @@
 import { Vts } from 'vts';
 import { SchemaRecordUnknown, SchemaRecordString } from '../Workflow/Common.js';
+import { SchemaFormSpec } from '../Workflow/Form.js';
+import { SchemaTaskOutcome, TaskPriority } from '../Process/Task.js';
 export var ConditionOperator;
 (function (ConditionOperator) {
     ConditionOperator["eq"] = "eq";
@@ -103,5 +105,33 @@ export const SchemaSubWorkflowConfig = Vts.object({
     as: Vts.optional(Vts.string({ description: 'Param name for the child result, default merged into the params' })),
 }, {
     description: 'Config of SubWorkflow: runs a workflow as child process (ports action, error)',
+});
+export const SchemaUserTaskAssignees = Vts.object({
+    users: Vts.optional(Vts.array(Vts.string({ description: 'User names' }))),
+    groups: Vts.optional(Vts.array(Vts.string({ description: 'Group names' }))),
+    roles: Vts.optional(Vts.array(Vts.string({ description: 'Role names' }))),
+    expression: Vts.optional(Vts.string({ description: 'Text template giving user names (comma separated), e.g. {{params.manager}}' })),
+}, {
+    description: 'Candidates of a user task',
+});
+export const SchemaUserTaskDue = Vts.object({
+    seconds: Vts.optional(Vts.number({ description: 'Seconds after the task was created' })),
+    until: Vts.optional(Vts.number({ description: 'Unix ms' })),
+    param: Vts.optional(Vts.string({ description: 'Param path with Unix ms or an ISO date' })),
+}, {
+    description: 'Due time of a user task (one of)',
+});
+export const SchemaUserTaskConfig = Vts.object({
+    title: Vts.string({ description: 'Title, text template' }),
+    description: Vts.optional(Vts.string({ description: 'Description, text template' })),
+    form: Vts.optional(SchemaFormSpec),
+    outcomes: Vts.optional(Vts.array(SchemaTaskOutcome)),
+    assignees: Vts.optional(SchemaUserTaskAssignees),
+    due: Vts.optional(SchemaUserTaskDue),
+    priority: Vts.optional(Vts.enum(TaskPriority)),
+    resultKey: Vts.optional(Vts.string({ description: 'Param key of the submission, default task' })),
+    claim: Vts.optional(Vts.boolean({ description: 'Claim required with several candidates, default true' })),
+}, {
+    description: 'Config of a user task (approval, form, info, confirm)',
 });
 //# sourceMappingURL=Basic.js.map

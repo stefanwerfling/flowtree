@@ -1,3 +1,4 @@
+import type { TaskInfo } from '../Schemas/index.js';
 import type { Params } from './Params.js';
 export type Emit = {
     port: string;
@@ -10,6 +11,7 @@ export type WaitOptions = {
     port?: string;
     timeoutPort?: string;
     rerun?: boolean;
+    task?: TaskInfo;
 };
 export type StepResult = {
     kind: 'emit';

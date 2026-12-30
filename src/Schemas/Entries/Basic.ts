@@ -1,5 +1,7 @@
 import {ExtractSchemaResultType, Vts} from 'vts';
 import {SchemaRecordUnknown, SchemaRecordString} from '../Workflow/Common.js';
+import {SchemaFormSpec} from '../Workflow/Form.js';
+import {SchemaTaskOutcome, TaskPriority} from '../Process/Task.js';
 
 /**
  * Enum ConditionOperator
@@ -216,3 +218,61 @@ export const SchemaSubWorkflowConfig = Vts.object({
  * Type of schema SubWorkflowConfig
  */
 export type SubWorkflowConfig = ExtractSchemaResultType<typeof SchemaSubWorkflowConfig>;
+
+/**
+ * Schema of UserTaskAssignees
+ * Candidates of a user task
+ */
+export const SchemaUserTaskAssignees = Vts.object({
+    users: Vts.optional(Vts.array(Vts.string({description: 'User names'}))),
+    groups: Vts.optional(Vts.array(Vts.string({description: 'Group names'}))),
+    roles: Vts.optional(Vts.array(Vts.string({description: 'Role names'}))),
+    expression: Vts.optional(Vts.string({description: 'Text template giving user names (comma separated), e.g. {{params.manager}}'})),
+}, {
+    description: 'Candidates of a user task',
+});
+
+/**
+ * Type of schema UserTaskAssignees
+ */
+export type UserTaskAssignees = ExtractSchemaResultType<typeof SchemaUserTaskAssignees>;
+
+/**
+ * Schema of UserTaskDue
+ * Due time of a user task (one of)
+ */
+export const SchemaUserTaskDue = Vts.object({
+    seconds: Vts.optional(Vts.number({description: 'Seconds after the task was created'})),
+    until: Vts.optional(Vts.number({description: 'Unix ms'})),
+    param: Vts.optional(Vts.string({description: 'Param path with Unix ms or an ISO date'})),
+}, {
+    description: 'Due time of a user task (one of)',
+});
+
+/**
+ * Type of schema UserTaskDue
+ */
+export type UserTaskDue = ExtractSchemaResultType<typeof SchemaUserTaskDue>;
+
+/**
+ * Schema of UserTaskConfig
+ * Config of a user task (approval, form, info, confirm)
+ */
+export const SchemaUserTaskConfig = Vts.object({
+    title: Vts.string({description: 'Title, text template'}),
+    description: Vts.optional(Vts.string({description: 'Description, text template'})),
+    form: Vts.optional(SchemaFormSpec),
+    outcomes: Vts.optional(Vts.array(SchemaTaskOutcome)),
+    assignees: Vts.optional(SchemaUserTaskAssignees),
+    due: Vts.optional(SchemaUserTaskDue),
+    priority: Vts.optional(Vts.enum(TaskPriority)),
+    resultKey: Vts.optional(Vts.string({description: 'Param key of the submission, default task'})),
+    claim: Vts.optional(Vts.boolean({description: 'Claim required with several candidates, default true'})),
+}, {
+    description: 'Config of a user task (approval, form, info, confirm)',
+});
+
+/**
+ * Type of schema UserTaskConfig
+ */
+export type UserTaskConfig = ExtractSchemaResultType<typeof SchemaUserTaskConfig>;

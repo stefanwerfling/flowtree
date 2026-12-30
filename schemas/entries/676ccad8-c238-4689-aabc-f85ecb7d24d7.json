@@ -1,0 +1,316 @@
+{
+  "schemas": [
+    {
+      "unid": "180cb993-874f-424e-be18-d3263d3efe1a",
+      "name": "FormFieldOption",
+      "description": "Choice of a select / multiselect field",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "45f572cf-a34f-4615-8af7-76f9c1ee3bbf",
+          "name": "value",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Value"
+        },
+        {
+          "unid": "4a0d68cf-b2d3-4453-bfe2-f41af299ed61",
+          "name": "label",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Label"
+        }
+      ]
+    },
+    {
+      "unid": "8312ec92-93c5-48ee-97a4-83636569d128",
+      "name": "FormFieldCondition",
+      "description": "Field is shown when the value of another field equals",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 260
+      },
+      "fields": [
+        {
+          "unid": "71536a88-168a-4264-b07d-c7b26474bdd5",
+          "name": "key",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Key of the other field"
+        },
+        {
+          "unid": "6258986c-cc39-4be0-8119-24ac676e35f4",
+          "name": "equals",
+          "type": {
+            "type": "unknown",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Value"
+        }
+      ]
+    },
+    {
+      "unid": "19261e84-13ab-49fe-ac65-8939755d698f",
+      "name": "FormField",
+      "description": "Field of a task form",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "f07e4539-f071-4ed6-beb0-d7e7de6512a4",
+          "name": "key",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Key in the values (a.b paths allowed)"
+        },
+        {
+          "unid": "94eb27ab-ba42-48db-8fa1-2c049c6a6d9d",
+          "name": "type",
+          "type": {
+            "type": "2cf79268-d429-4702-ab47-bea1be09041a",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Type"
+        },
+        {
+          "unid": "90859ffd-cc3c-4b43-b5b5-e9ad78b4f03a",
+          "name": "label",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Label"
+        },
+        {
+          "unid": "47b1aaac-909f-4622-9c9f-8eb7f66d161f",
+          "name": "help",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Help text"
+        },
+        {
+          "unid": "9961c3ba-b1ca-4b0c-9e99-1d563be382ff",
+          "name": "required",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Value required"
+        },
+        {
+          "unid": "0fb11fc5-2bc4-4ec5-934d-8b130499f574",
+          "name": "default",
+          "type": {
+            "type": "unknown",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Default value; strings are text templates ({{params.x}})"
+        },
+        {
+          "unid": "921addda-fa21-45b2-b240-fdc31884ee92",
+          "name": "options",
+          "type": {
+            "type": "180cb993-874f-424e-be18-d3263d3efe1a",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Choices of select / multiselect"
+        },
+        {
+          "unid": "58345603-8dd7-43a0-af13-cb7670a0ea0f",
+          "name": "min",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Min. number, text length or date (Unix ms)"
+        },
+        {
+          "unid": "d421f564-4b8e-4abd-a5af-8d7d48ae013a",
+          "name": "max",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Max. number, text length or date (Unix ms)"
+        },
+        {
+          "unid": "cbbc9bca-3cf7-4c55-83c6-5460ea2e3d2c",
+          "name": "pattern",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "RegExp source a text must match"
+        },
+        {
+          "unid": "8d4fb099-cf9c-4da9-a11c-f044731714d9",
+          "name": "readOnly",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Shown, not editable: the value is always the default"
+        },
+        {
+          "unid": "b1e930d5-f10d-4358-b5c9-79b7e858c773",
+          "name": "visibleIf",
+          "type": {
+            "type": "8312ec92-93c5-48ee-97a4-83636569d128",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Condition, hidden fields are not required and not submitted"
+        }
+      ]
+    },
+    {
+      "unid": "8dd97807-7286-4433-a970-b24ebab7a816",
+      "name": "FormSpec",
+      "description": "Form of a user task or start entry",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 1180,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "eda5c9d8-0fc0-4930-ab4a-3cf1b98bb5ce",
+          "name": "fields",
+          "type": {
+            "type": "19261e84-13ab-49fe-ac65-8939755d698f",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Fields in display order"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "2cf79268-d429-4702-ab47-bea1be09041a",
+      "name": "FormFieldType",
+      "description": "Type of a form field (file: reserved, not supported yet)",
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "89c6a66f-18df-4b02-8c60-d94cf9fda440",
+          "name": "text",
+          "value": "text"
+        },
+        {
+          "unid": "d8a19f88-9e83-453a-9210-34b5c3b6b1ec",
+          "name": "textarea",
+          "value": "textarea"
+        },
+        {
+          "unid": "30fcdbf6-94af-4df9-b52a-0b264c60d068",
+          "name": "number",
+          "value": "number"
+        },
+        {
+          "unid": "4860cd41-cebe-4712-8287-5356505c1dac",
+          "name": "boolean",
+          "value": "boolean"
+        },
+        {
+          "unid": "4f46f434-88cc-4f83-9e9d-484dd66b0734",
+          "name": "date",
+          "value": "date"
+        },
+        {
+          "unid": "d15bda1e-3312-435d-a549-1fd972790c26",
+          "name": "datetime",
+          "value": "datetime"
+        },
+        {
+          "unid": "3969a1c6-ba48-45b8-b33b-ed07922b0238",
+          "name": "select",
+          "value": "select"
+        },
+        {
+          "unid": "1f074885-0a90-4cc5-9229-92bb6fd1015e",
+          "name": "multiselect",
+          "value": "multiselect"
+        },
+        {
+          "unid": "2941ce79-29de-4050-b0c5-bc3530cea3b7",
+          "name": "user",
+          "value": "user"
+        },
+        {
+          "unid": "7a0aef68-a4a8-45b0-8b35-25de763b2eb7",
+          "name": "info",
+          "value": "info"
+        },
+        {
+          "unid": "97851ed3-e472-468f-b64b-800dd8552b41",
+          "name": "file",
+          "value": "file"
+        }
+      ]
+    }
+  ],
+  "links": []
+}

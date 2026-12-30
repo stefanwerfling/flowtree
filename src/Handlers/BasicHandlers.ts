@@ -12,6 +12,7 @@ import {SplitHandler} from './SplitHandler.js';
 import {StartHandler} from './StartHandler.js';
 import {SubWorkflowHandler} from './SubWorkflowHandler.js';
 import {SwitchHandler} from './SwitchHandler.js';
+import {UserTaskHandler} from './UserTaskHandler.js';
 import {WaitHandler} from './WaitHandler.js';
 
 /**
@@ -32,5 +33,6 @@ export const registerBasicHandlers = (registry: EntryHandlerRegistry): EntryHand
 .register(new AggregateHandler())
 .register(new WaitHandler())
 .register(new SubWorkflowHandler())
+.register(new UserTaskHandler())
 .register(new EqualHandler())
 .register(new FieldToHandler());

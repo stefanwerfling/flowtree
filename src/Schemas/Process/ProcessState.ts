@@ -1,4 +1,5 @@
 import {ExtractSchemaResultType, SchemaCompiler, Vts} from 'vts';
+import {SchemaTaskInfo} from './Task.js';
 import {SchemaRecordUnknown} from '../Workflow/Common.js';
 
 /**
@@ -97,6 +98,7 @@ export const SchemaTokenWait = Vts.object({
     event: Vts.or([Vts.string(), Vts.null()], {description: 'Event name for resume()'}),
     port: Vts.or([Vts.string(), Vts.null()], {description: 'Output port taken on resume, null = run the entry again (retry)'}),
     timeoutPort: Vts.or([Vts.string(), Vts.null()], {description: 'Output port taken when until passed while waiting for an event, null = port'}),
+    task: Vts.optional(SchemaTaskInfo),
 }, {
     description: 'Wait condition of a stopped token',
 });

@@ -1,4 +1,5 @@
 // New: result of one step of an entry handler
+import type {TaskInfo} from '../Schemas/index.js';
 import type {Params} from './Params.js';
 import {Ports} from './Ports.js';
 
@@ -52,6 +53,11 @@ export type WaitOptions = {
      * Run the entry again when the wait ends instead of continuing on a port (the resume data is in the params).
      */
     rerun?: boolean;
+
+    /**
+     * User task the token waits for (UserTask): stored on the token, indexed by the server for task lists.
+     */
+    task?: TaskInfo;
 };
 
 /**

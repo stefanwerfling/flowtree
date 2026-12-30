@@ -1,5 +1,6 @@
 import { SchemaCompiler, Vts } from 'vts';
 import { SchemaRecordUnknown } from '../Workflow/Common.js';
+import { SchemaTaskInfo } from '../Process/Task.js';
 export var StepKind;
 (function (StepKind) {
     StepKind["emit"] = "emit";
@@ -20,6 +21,7 @@ export const SchemaWaitSpec = Vts.object({
     port: Vts.optional(Vts.string({ description: 'Port when the wait ends, default action' })),
     timeoutPort: Vts.optional(Vts.string({ description: 'Port when until passed while waiting for the event' })),
     rerun: Vts.optional(Vts.boolean({ description: 'Run the entry again when the wait ends (instead of a port)' })),
+    task: Vts.optional(SchemaTaskInfo),
 }, {
     description: 'Wait of a step',
 });

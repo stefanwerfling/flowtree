@@ -12,5 +12,6 @@ export * from './SplitHandler.js';
 export * from './StartHandler.js';
 export * from './SubWorkflowHandler.js';
 export * from './SwitchHandler.js';
+export * from './UserTaskHandler.js';
 export * from './WaitHandler.js';
 //# sourceMappingURL=index.js.map

@@ -17,6 +17,7 @@ import {
     StopReason,
     type Token,
     TokenStatus,
+    type TokenWait,
     type TraceRecord
 } from '../Schemas/index.js';
 import type {ExecutionRouter, StepInfo} from '../Spi/ExecutionRouter.js';
@@ -760,9 +761,12 @@ export class WorkflowRuntime {
             }
 
             // end of a wait: continue on the stored port without running the entry again
+            let resumed: TokenWait | null = null;
+
             if (token.wait !== null) {
                 const {port} = token.wait;
 
+                resumed = token.wait;
                 token.wait = null;
 
                 if (port !== null) {
@@ -786,8 +790,8 @@ export class WorkflowRuntime {
                 continue;
             }
 
-            // routing (local, other node, nowhere)
-            if (this._router !== null) {
+            // routing (local, other node, nowhere); owner-only entries (user tasks) always run here
+            if (this._router !== null && le.handler?.ownerOnly !== true) {
                 const decision = this._router.route(le.step, {process: r.state.id, tenant: r.state.tenant});
 
                 if (decision.target === 'none') {
@@ -846,7 +850,7 @@ export class WorkflowRuntime {
             let result: StepResult | PromiseLike<StepResult> | undefined;
             let failed = false;
             let error: unknown;
-            const ctx = this._context(r, token, le);
+            const ctx = this._context(r, token, le, resumed);
 
             try {
                 result = le.handler.run(ctx.ctx, token.params, le.c.config);
@@ -888,7 +892,7 @@ export class WorkflowRuntime {
      * @param {LoadedEntry} le
      * @returns {object}
      */
-    protected _context(r: RunState, token: Token, le: LoadedEntry): {ctx: RunContext; abort: AbortController | null;} {
+    protected _context(r: RunState, token: Token, le: LoadedEntry, resumed: TokenWait | null = null): {ctx: RunContext; abort: AbortController | null;} {
         let abort: AbortController | null = null;
         let signal = r.opts.signal ?? null;
 
@@ -902,7 +906,8 @@ export class WorkflowRuntime {
 
         const ctx: RunContext = {
             process: r.state,
-            token: token,
+            // the wait the entry runs again after (rerun) is visible to the handler only, not stored
+            token: resumed === null ? token : {id: token.id, port: token.port, attempt: token.attempt, scope: token.scope, resumed: resumed},
             entry: le.info,
             signal: signal ?? WorkflowRuntime._NEVER,
             deadline: r.limits.deadline,
@@ -1114,6 +1119,10 @@ export class WorkflowRuntime {
                     port: wait.rerun === true ? null : (wait.port ?? Ports.ACTION).toLowerCase(),
                     timeoutPort: wait.timeoutPort?.toLowerCase() ?? null
                 };
+
+                if (wait.task !== undefined) {
+                    token.wait.task = wait.task;
+                }
 
                 this._trace(r, token, le, 'wait', t0, wait.event === undefined ? undefined : `event ${wait.event}`, undefined, token.params);
 

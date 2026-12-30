@@ -1,7 +1,7 @@
 // New: handler API of the token runtime (behaviour behind an entry type)
 import type {Schema} from 'vts';
 import type {Logger} from '../Core/Logger/Logger.js';
-import type {JoinArrival, ProcessState, ScopeFrame} from '../Schemas/index.js';
+import type {JoinArrival, ProcessState, ScopeFrame, TokenWait} from '../Schemas/index.js';
 import type {CredentialAccess} from '../Spi/CredentialProvider.js';
 import type {Params} from './Params.js';
 import type {StepResult} from './StepResult.js';
@@ -48,6 +48,11 @@ export type TokenView = {
     readonly port: string;
     readonly attempt: number;
     readonly scope: readonly ScopeFrame[];
+
+    /**
+     * Set when the entry runs again after a wait (WaitOptions.rerun): that wait, e.g. its task. Not stored.
+     */
+    readonly resumed?: Readonly<TokenWait>;
 };
 
 /**
@@ -181,6 +186,12 @@ export type EntryHandler<C = Record<string, unknown>> = {
      * Entry can start a process (trigger).
      */
     readonly start?: boolean;
+
+    /**
+     * Always run on the node that owns the process, never routed to another node (e.g. user tasks: they live where
+     * the users are).
+     */
+    readonly ownerOnly?: boolean;
 
     /**
      * Config schema (vts), validated by the compiler with vts SchemaCompiler: compiling freezes the schema, so it

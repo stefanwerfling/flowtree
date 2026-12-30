@@ -61,7 +61,9 @@ All new files live in `src/Schemas/` (generated), `src/Model/`, `src/Runtime/`, 
 - **Runtime options**: `router`, `remote`, `capabilities` (compile entries without a local handler: ports from the
   edges, config not checked → warning), `credentials`, `remoteGlobal: 'none' (default) | 'all'` (global snapshot sent
   with remote steps, read-only there), `persistentChildren`. `Step.wait({rerun: true})` runs the entry again after the
-  wait.
+  wait; the handler then sees that wait as `ctx.token.resumed` (not stored, e.g. `resumed.task`).
+  `Step.wait({task})` stores a `TaskInfo` on `token.wait.task` (user tasks). Handlers with `ownerOnly: true` are never
+  routed to another node.
 - **Remote deadline**: a fire-and-forget step gets `token.remote.deadline` = now + `settings.timeout` + `remoteGraceMs`
   (default 10 s), else + `remoteTimeoutMs` (runtime option, default none). `wakeAt` includes it; at the deadline
   without result the request is cancelled on its node and the step fails with code `REMOTE_TIMEOUT` (retry / error
@@ -267,7 +269,9 @@ declares, or none), `subprocess()` starts the child on the executing node.
 
 `Start`, `End`, `Condition` (`Equal` port), `Switch` (ports from config cases + `default`), `FieldTo`, `Set`
 (params mapping, A5), `Split` (array/batchSize → tokens), `Join` (`all`/`any`/`count`, timeout), `Aggregate`,
-`Wait` (time/event), `SubWorkflow`, `NoOp`. The ported `Equal`/`FieldTo` keep their format 1 semantics.
+`Wait` (time/event), `SubWorkflow`, `UserTask` (human task, see `docs/human-tasks.md`), `NoOp`. The ported
+`Equal`/`FieldTo` keep their format 1 semantics. Helpers: `TextTemplate` (`{{params.a.b}}`, paths only) and
+`FormValidator` (`check(spec)`, `validate(spec, values)`).
 
 ## 4. Compiled workflow
 

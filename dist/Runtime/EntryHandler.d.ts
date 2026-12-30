@@ -1,6 +1,6 @@
 import type { Schema } from 'vts';
 import type { Logger } from '../Core/Logger/Logger.js';
-import type { JoinArrival, ProcessState, ScopeFrame } from '../Schemas/index.js';
+import type { JoinArrival, ProcessState, ScopeFrame, TokenWait } from '../Schemas/index.js';
 import type { CredentialAccess } from '../Spi/CredentialProvider.js';
 import type { Params } from './Params.js';
 import type { StepResult } from './StepResult.js';
@@ -27,6 +27,7 @@ export type TokenView = {
     readonly port: string;
     readonly attempt: number;
     readonly scope: readonly ScopeFrame[];
+    readonly resumed?: Readonly<TokenWait>;
 };
 export type GlobalAccess = {
     get(key: string): unknown;
@@ -74,6 +75,7 @@ export type EntryHandler<C = Record<string, unknown>> = {
     readonly category?: string;
     readonly description?: string;
     readonly start?: boolean;
+    readonly ownerOnly?: boolean;
     readonly configSchema?: Schema<C>;
     readonly credentials?: readonly HandlerCredential[];
     inputs?(config: C): readonly PortDefinition[];

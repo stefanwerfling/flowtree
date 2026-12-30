@@ -4,9 +4,11 @@ export { SchemaEntryRetry, SchemaPlacementHint, SchemaEntrySettings, EntryOnErro
 export { SchemaEntryUi, SchemaEntryDefinition, } from './Workflow/EntryDefinition.js';
 export { SchemaEdgeFrom, SchemaEdgeTo, SchemaEdgeTarget, SchemaEdgeDefinition, } from './Workflow/EdgeDefinition.js';
 export { SchemaWorkflowLimits, SchemaWorkflowSettings, SchemaWorkflowDefinition, TraceMode, } from './Workflow/WorkflowDefinition.js';
+export { SchemaFormFieldOption, SchemaFormFieldCondition, SchemaFormField, SchemaFormSpec, FormFieldType, } from './Workflow/Form.js';
 export { SchemaEntryParamV1, SchemaEntryLinkV1, SchemaEntryV1, SchemaWorkflowV1, } from './Legacy/WorkflowV1.js';
 export { SchemaScopeFrame, SchemaStopError, SchemaTokenStop, SchemaTokenWait, SchemaTokenRemote, SchemaToken, SchemaJoinArrival, SchemaJoinState, SchemaRecordJoinState, SchemaProcessStats, SchemaTraceRecord, SchemaProcessState, ProcessStatus, TokenStatus, StopReason, } from './Process/ProcessState.js';
-export { SchemaEndConfig, SchemaConditionConfig, SchemaSwitchCase, SchemaSwitchConfig, SchemaSetConfig, SchemaSplitConfig, SchemaJoinConfig, SchemaAggregateConfig, SchemaWaitConfig, SchemaSubWorkflowConfig, ConditionOperator, JoinMode, JoinMerge, JoinRest, } from './Entries/Basic.js';
+export { SchemaTaskOutcome, SchemaTaskAssignees, SchemaTaskFieldError, SchemaTaskInfo, SchemaTaskSubmission, TaskPriority, } from './Process/Task.js';
+export { SchemaEndConfig, SchemaConditionConfig, SchemaSwitchCase, SchemaSwitchConfig, SchemaSetConfig, SchemaSplitConfig, SchemaJoinConfig, SchemaAggregateConfig, SchemaWaitConfig, SchemaSubWorkflowConfig, SchemaUserTaskAssignees, SchemaUserTaskDue, SchemaUserTaskConfig, ConditionOperator, JoinMode, JoinMerge, JoinRest, } from './Entries/Basic.js';
 export { SchemaEqualConfig, SchemaFieldToConfig, } from './Entries/Legacy.js';
 export { SchemaEmitOutput, SchemaWaitSpec, SchemaStepResultData, StepKind, } from './Protocol/Step.js';
 export { SchemaRemoteStepEntry, SchemaRemoteStepRequest, SchemaRemoteStepResult, SchemaRemoteSubprocessRequest, SchemaRemoteSubprocessResult, SchemaRemoteCancel, } from './Protocol/Remote.js';

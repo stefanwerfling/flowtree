@@ -1,4 +1,5 @@
 import { ExtractSchemaResultType } from 'vts';
+import { TaskPriority } from '../Process/Task.js';
 export declare enum ConditionOperator {
     'eq' = "eq",
     'ne' = "ne",
@@ -92,3 +93,63 @@ export declare const SchemaSubWorkflowConfig: import("vts").ObjectSchema<{
     as: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
 }>;
 export type SubWorkflowConfig = ExtractSchemaResultType<typeof SchemaSubWorkflowConfig>;
+export declare const SchemaUserTaskAssignees: import("vts").ObjectSchema<{
+    users: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+    groups: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+    roles: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+    expression: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+}>;
+export type UserTaskAssignees = ExtractSchemaResultType<typeof SchemaUserTaskAssignees>;
+export declare const SchemaUserTaskDue: import("vts").ObjectSchema<{
+    seconds: import("vts").OptionalSchema<import("vts").NumberSchema>;
+    until: import("vts").OptionalSchema<import("vts").NumberSchema>;
+    param: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+}>;
+export type UserTaskDue = ExtractSchemaResultType<typeof SchemaUserTaskDue>;
+export declare const SchemaUserTaskConfig: import("vts").ObjectSchema<{
+    title: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    description: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    form: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        fields: import("vts").ArraySchema<import("vts").ObjectSchema<{
+            key: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            type: import("vts").EnumSchema<import("../Workflow/Form.js").FormFieldType>;
+            label: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            help: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            required: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            default: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            options: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+                value: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+                label: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            }>>>;
+            min: import("vts").OptionalSchema<import("vts").NumberSchema>;
+            max: import("vts").OptionalSchema<import("vts").NumberSchema>;
+            pattern: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            readOnly: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            visibleIf: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+                key: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+                equals: import("vts").UnknownSchema;
+            }>>;
+        }>>;
+    }>>;
+    outcomes: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+        id: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        label: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        style: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        validate: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+    }>>>;
+    assignees: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        users: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+        groups: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+        roles: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+        expression: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    }>>;
+    due: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        seconds: import("vts").OptionalSchema<import("vts").NumberSchema>;
+        until: import("vts").OptionalSchema<import("vts").NumberSchema>;
+        param: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    }>>;
+    priority: import("vts").OptionalSchema<import("vts").EnumSchema<TaskPriority>>;
+    resultKey: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    claim: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+}>;
+export type UserTaskConfig = ExtractSchemaResultType<typeof SchemaUserTaskConfig>;

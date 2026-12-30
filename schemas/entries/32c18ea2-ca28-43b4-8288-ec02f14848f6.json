@@ -502,6 +502,224 @@
           "description": "Param name for the child result, default merged into the params"
         }
       ]
+    },
+    {
+      "unid": "40523788-3d08-432f-ab60-d22830451039",
+      "name": "UserTaskAssignees",
+      "description": "Candidates of a user task",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1400
+      },
+      "fields": [
+        {
+          "unid": "faf1e644-e7ca-40a6-9588-d9f5813ed812",
+          "name": "users",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "User names"
+        },
+        {
+          "unid": "0d834946-43ee-432e-bae9-e5df6bfb7ab6",
+          "name": "groups",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Group names"
+        },
+        {
+          "unid": "cfcec77a-6b61-491f-9ac4-484b72e8462d",
+          "name": "roles",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Role names"
+        },
+        {
+          "unid": "0f8f503c-f39f-42af-bda6-7aeff6685c0d",
+          "name": "expression",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Text template giving user names (comma separated), e.g. {{params.manager}}"
+        }
+      ]
+    },
+    {
+      "unid": "7e6d3111-a143-49b7-bacf-aea24af30459",
+      "name": "UserTaskDue",
+      "description": "Due time of a user task (one of)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 1400
+      },
+      "fields": [
+        {
+          "unid": "9e848b56-2323-4b03-b71a-03439d72a6ee",
+          "name": "seconds",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Seconds after the task was created"
+        },
+        {
+          "unid": "40d850e2-342f-4cdf-b4d6-f2754b40d374",
+          "name": "until",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix ms"
+        },
+        {
+          "unid": "119ab8f1-a5f3-440c-873f-1502e4765fb9",
+          "name": "param",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path with Unix ms or an ISO date"
+        }
+      ]
+    },
+    {
+      "unid": "6483cb43-e4bb-4081-8c3a-6e9f3bc2df07",
+      "name": "UserTaskConfig",
+      "description": "Config of a user task (approval, form, info, confirm)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 1400
+      },
+      "fields": [
+        {
+          "unid": "8a6be008-966e-4f74-af2a-69177c678c02",
+          "name": "title",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Title, text template"
+        },
+        {
+          "unid": "0f003e4a-e6e7-4a61-a45d-d35ae879062a",
+          "name": "description",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Description, text template"
+        },
+        {
+          "unid": "4d69a87c-eca9-4e98-8ced-77db546d007f",
+          "name": "form",
+          "type": {
+            "type": "8dd97807-7286-4433-a970-b24ebab7a816",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Form"
+        },
+        {
+          "unid": "96db4749-7580-4f8e-be9a-e6fb6467e812",
+          "name": "outcomes",
+          "type": {
+            "type": "a446dca5-ba43-491d-9042-0e98023d9a4e",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Outcomes (output ports), default done"
+        },
+        {
+          "unid": "a22355e7-67b2-4118-9f5b-303e0c83dcec",
+          "name": "assignees",
+          "type": {
+            "type": "40523788-3d08-432f-ab60-d22830451039",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Candidates"
+        },
+        {
+          "unid": "1cc90836-edf9-4d8e-befd-3a4b99fba2ff",
+          "name": "due",
+          "type": {
+            "type": "7e6d3111-a143-49b7-bacf-aea24af30459",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Due time, then port timeout"
+        },
+        {
+          "unid": "8a3af866-d5db-46c2-8cd8-cf33517d246d",
+          "name": "priority",
+          "type": {
+            "type": "b977e8ac-bdaf-47d1-b311-f57b2588eba7",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Priority, default normal"
+        },
+        {
+          "unid": "89803cc5-efaa-434c-bd51-35fb9f7bc74d",
+          "name": "resultKey",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param key of the submission, default task"
+        },
+        {
+          "unid": "4150af8d-3c32-4869-b980-634406698d61",
+          "name": "claim",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Claim required with several candidates, default true"
+        }
+      ]
     }
   ],
   "enums": [

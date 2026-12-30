@@ -1,5 +1,5 @@
 import { Logger } from '../Core/Logger/Logger.js';
-import { type JoinState, type ProcessState, type RemoteStepRequest, type RemoteStepResult, type ScopeFrame, type StopError, StopReason, type Token } from '../Schemas/index.js';
+import { type JoinState, type ProcessState, type RemoteStepRequest, type RemoteStepResult, type ScopeFrame, type StopError, StopReason, type Token, type TokenWait } from '../Schemas/index.js';
 import type { ExecutionRouter } from '../Spi/ExecutionRouter.js';
 import type { CompiledTarget, CompiledWorkflow } from './CompiledWorkflow.js';
 import type { JoinDecision, RunContext, SubprocessOptions } from './EntryHandler.js';
@@ -39,7 +39,7 @@ export declare class WorkflowRuntime {
     adopt(state: ProcessState, target: CompiledWorkflow, mapping?: Record<string, string>): AdoptReport;
     protected _begin(state: ProcessState, params: Params | undefined, opts: RunOptions, sync: boolean): RunState;
     protected _loop(r: RunState): Generator<PromiseLike<unknown>, void, unknown>;
-    protected _context(r: RunState, token: Token, le: LoadedEntry): {
+    protected _context(r: RunState, token: Token, le: LoadedEntry, resumed?: TokenWait | null): {
         ctx: RunContext;
         abort: AbortController | null;
     };

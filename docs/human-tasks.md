@@ -14,7 +14,10 @@ This document fixes the model and splits the work over the projects:
 | **bambooo** (admin UI framework) | generic DOM building blocks: form renderer, validation, file input, bell, dashboard grid, … |
 | **jsNGraph** (visual library) | charts and visual widgets: KPI with trend, run timeline; existing donut / time series |
 
-Status: decided 2026-12-30 (section 7); implementation starts with H1.
+Status: decided 2026-12-30 (section 7). H1 implemented (2026-12-30): schemas `Workflow/Form` + `Process/Task`,
+`TokenWait.task` / `WaitSpec.task`, `UserTaskConfig`; `FormValidator` (`src/Model`), `TextTemplate`, `UserTask` handler
+(`ownerOnly`); the rerun sees the previous wait as `ctx.token.resumed`, so a stale result of an earlier task in the
+params is never taken as a submission. Tests: `tests/unit/UserTask.test.ts`.
 
 ## 1. User stories
 

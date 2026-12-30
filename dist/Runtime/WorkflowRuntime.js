@@ -443,8 +443,10 @@ export class WorkflowRuntime {
                 this._applyRemote(r, token, le, remote, t0);
                 continue;
             }
+            let resumed = null;
             if (token.wait !== null) {
                 const { port } = token.wait;
+                resumed = token.wait;
                 token.wait = null;
                 if (port !== null) {
                     r.steps++;
@@ -462,7 +464,7 @@ export class WorkflowRuntime {
                 this._schedule(r, this._after(r, le, this._emit(r, token, le, [{ port: Ports.TIMEOUT }], false, 'timeout', t0)));
                 continue;
             }
-            if (this._router !== null) {
+            if (this._router !== null && le.handler?.ownerOnly !== true) {
                 const decision = this._router.route(le.step, { process: r.state.id, tenant: r.state.tenant });
                 if (decision.target === 'none') {
                     this._stop(r, token, StopReason['node-missing'], decision.reason);
@@ -508,7 +510,7 @@ export class WorkflowRuntime {
             let result;
             let failed = false;
             let error;
-            const ctx = this._context(r, token, le);
+            const ctx = this._context(r, token, le, resumed);
             try {
                 result = le.handler.run(ctx.ctx, token.params, le.c.config);
             }
@@ -538,7 +540,7 @@ export class WorkflowRuntime {
             this._schedule(r, this._after(r, le, this._apply(r, token, le, result, t0)));
         }
     }
-    _context(r, token, le) {
+    _context(r, token, le, resumed = null) {
         let abort = null;
         let signal = r.opts.signal ?? null;
         if (le.c.settings.timeout !== undefined && !r.sync) {
@@ -549,7 +551,7 @@ export class WorkflowRuntime {
         }
         const ctx = {
             process: r.state,
-            token: token,
+            token: resumed === null ? token : { id: token.id, port: token.port, attempt: token.attempt, scope: token.scope, resumed: resumed },
             entry: le.info,
             signal: signal ?? WorkflowRuntime._NEVER,
             deadline: r.limits.deadline,
@@ -691,6 +693,9 @@ export class WorkflowRuntime {
                     port: wait.rerun === true ? null : (wait.port ?? Ports.ACTION).toLowerCase(),
                     timeoutPort: wait.timeoutPort?.toLowerCase() ?? null
                 };
+                if (wait.task !== undefined) {
+                    token.wait.task = wait.task;
+                }
                 this._trace(r, token, le, 'wait', t0, wait.event === undefined ? undefined : `event ${wait.event}`, undefined, token.params);
                 return [];
             }

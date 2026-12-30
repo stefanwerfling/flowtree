@@ -296,6 +296,17 @@
             ]
           },
           "description": "Output port taken when until passed while waiting for an event, null = port"
+        },
+        {
+          "unid": "d3003837-d792-4573-8196-0120fb2c5640",
+          "name": "task",
+          "type": {
+            "type": "76ba5bd8-0f71-4f44-9e18-e6d047cf6b3b",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "User task the token waits for (UserTask)"
         }
       ]
     },

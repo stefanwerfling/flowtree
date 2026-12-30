@@ -1,0 +1,382 @@
+{
+  "schemas": [
+    {
+      "unid": "a446dca5-ba43-491d-9042-0e98023d9a4e",
+      "name": "TaskOutcome",
+      "description": "Outcome of a task (an output port of the entry)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "8e02812c-6941-450f-92d5-279bf97052a4",
+          "name": "id",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Port name (lower case)"
+        },
+        {
+          "unid": "9d997718-bdab-47bb-b46b-235b5938372f",
+          "name": "label",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Button label"
+        },
+        {
+          "unid": "9b310c41-4b64-4083-bb02-ec55150dca6e",
+          "name": "style",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "primary, success, danger, secondary"
+        },
+        {
+          "unid": "a1464bbb-4096-48af-9bc2-913bfdaadb8e",
+          "name": "validate",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Check required fields, default true (false e.g. for reject)"
+        }
+      ]
+    },
+    {
+      "unid": "921bbf7b-7111-405c-8d7f-801d980e3b95",
+      "name": "TaskAssignees",
+      "description": "Candidates of a task (resolved)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 300
+      },
+      "fields": [
+        {
+          "unid": "00efa094-da7b-4b2d-81db-2e6049f05156",
+          "name": "users",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "User names"
+        },
+        {
+          "unid": "ca83642c-5f38-4d41-8497-e298543f3f7c",
+          "name": "groups",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Group names"
+        },
+        {
+          "unid": "fbc089bc-d2d7-4fb2-935b-949ff07b9f3d",
+          "name": "roles",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Role names"
+        }
+      ]
+    },
+    {
+      "unid": "3a8777b7-c20b-424a-9678-d131b43bfbe8",
+      "name": "TaskFieldError",
+      "description": "Validation error of a submitted field",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 520
+      },
+      "fields": [
+        {
+          "unid": "d6c2db0b-b98c-48e3-8c4f-c0d35df5df57",
+          "name": "key",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Field key, empty for the whole submission"
+        },
+        {
+          "unid": "e883c65c-896f-42be-afee-ad04d8c6e2d8",
+          "name": "message",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Message"
+        }
+      ]
+    },
+    {
+      "unid": "76ba5bd8-0f71-4f44-9e18-e6d047cf6b3b",
+      "name": "TaskInfo",
+      "description": "Task of a waiting token: everything a task UI shows (rendered by the entry)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "27c71c46-2781-446e-a76d-65bf174c39ab",
+          "name": "title",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Title"
+        },
+        {
+          "unid": "15ae824b-49c1-4375-8a66-95b408fbeb44",
+          "name": "description",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Description (plain text)"
+        },
+        {
+          "unid": "cb11a167-6da8-4e02-99ca-f4170d0dcbeb",
+          "name": "form",
+          "type": {
+            "type": "8dd97807-7286-4433-a970-b24ebab7a816",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Form, defaults rendered"
+        },
+        {
+          "unid": "1e81d08f-f784-4f9f-97b8-507dfe59426e",
+          "name": "outcomes",
+          "type": {
+            "type": "a446dca5-ba43-491d-9042-0e98023d9a4e",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Outcomes"
+        },
+        {
+          "unid": "ddb82e3b-aced-4aad-8fb6-111a8f93cd79",
+          "name": "assignees",
+          "type": {
+            "type": "921bbf7b-7111-405c-8d7f-801d980e3b95",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Candidates"
+        },
+        {
+          "unid": "b8d21000-3c60-4d8a-87b4-3f54add8de2f",
+          "name": "due",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "number",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "Unix ms, null = no due time"
+        },
+        {
+          "unid": "92cf5bdc-5c93-4b44-869f-1812074fae01",
+          "name": "priority",
+          "type": {
+            "type": "b977e8ac-bdaf-47d1-b311-f57b2588eba7",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Priority"
+        },
+        {
+          "unid": "1fd01635-43ed-47fb-be01-8b2a3b42b830",
+          "name": "claim",
+          "type": {
+            "type": "boolean",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "A candidate must claim the task before submitting when there are several candidates"
+        },
+        {
+          "unid": "a55a1d97-a312-44b5-88f3-d0c2308dcf8f",
+          "name": "errors",
+          "type": {
+            "type": "3a8777b7-c20b-424a-9678-d131b43bfbe8",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Errors of the last rejected submission"
+        },
+        {
+          "unid": "6c1b3498-be0b-4079-aac3-eed6088f5b48",
+          "name": "created",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix ms"
+        }
+      ]
+    },
+    {
+      "unid": "68d971ed-4f3d-4c68-847a-4dbe9a53180d",
+      "name": "TaskSubmission",
+      "description": "Submission of a task, put into the params under resultKey",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 520
+      },
+      "fields": [
+        {
+          "unid": "f3991f5d-91ab-4b98-97fd-c63bb299a43d",
+          "name": "outcome",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Chosen outcome"
+        },
+        {
+          "unid": "0d3e1610-993f-4a5a-a54d-085b649a7f65",
+          "name": "values",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Form values"
+        },
+        {
+          "unid": "371c86ec-d9f1-4052-a279-9e1a1a46abe6",
+          "name": "by",
+          "type": {
+            "type": "or",
+            "optional": false,
+            "array": false,
+            "types": [
+              {
+                "type": "string",
+                "optional": false,
+                "array": false,
+                "types": []
+              },
+              {
+                "type": "null",
+                "optional": false,
+                "array": false,
+                "types": []
+              }
+            ]
+          },
+          "description": "User id (set by the server)"
+        },
+        {
+          "unid": "e2166037-7540-47e7-b28e-cb670453a3c5",
+          "name": "at",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Unix ms"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "b977e8ac-bdaf-47d1-b311-f57b2588eba7",
+      "name": "TaskPriority",
+      "description": "Priority of a task",
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "561a7509-7330-418f-a34e-03b0091d868c",
+          "name": "low",
+          "value": "low"
+        },
+        {
+          "unid": "ae67bf18-08a6-4261-8e45-02cb16a0c938",
+          "name": "normal",
+          "value": "normal"
+        },
+        {
+          "unid": "fdeb5e28-4c6d-42e0-b62b-394ac5923c2d",
+          "name": "high",
+          "value": "high"
+        }
+      ]
+    }
+  ],
+  "links": []
+}
