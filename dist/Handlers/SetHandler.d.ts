@@ -2,6 +2,10 @@ import { type SetConfig } from '../Schemas/index.js';
 import type { EntryHandler, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
+type SetPlan = {
+    copy: [string, readonly string[], string][];
+    values: [string, readonly string[], unknown][];
+};
 export declare class SetHandler implements EntryHandler<SetConfig> {
     readonly type = "Set";
     readonly version = 1;
@@ -14,5 +18,8 @@ export declare class SetHandler implements EntryHandler<SetConfig> {
     }>;
     outputs(): readonly PortDefinition[];
     compile(config: SetConfig): SetConfig;
+    protected static readonly _plans: WeakMap<SetConfig, SetPlan>;
+    protected static _plan(config: SetConfig): SetPlan;
     run(_ctx: RunContext, params: Params, config: SetConfig): StepResult;
 }
+export {};

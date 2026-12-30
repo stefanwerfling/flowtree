@@ -9,7 +9,8 @@ import {
     SchemaProcessState,
     StopReason,
     type Token,
-    WorkflowConverter
+    WorkflowConverter,
+    WorkflowRuntime
 } from '../../src/index.js';
 import {buildSample, resetManager} from './helpers.js';
 import {type Clock, manualClock, testRuntime, Wf} from './runtimeHelpers.js';
@@ -85,6 +86,44 @@ describe('WorkflowRuntime: graph execution', () => {
         const empty = rt.runSync(rt.create('wf', {params: {items: []}}));
 
         expect(empty.result).toEqual({items: []});
+    });
+
+    it('splits 1,000 tokens over several runs (maxSteps slices), joins in order, unique token ids', async() => {
+        const big = new WorkflowRuntime({limits: {maxSteps: 700}});
+
+        big.loadDefinition(new Wf()
+        .entry('s', 'Start')
+        .entry('split', 'Split', {field: 'list'})
+        .entry('t', 'Set', {copy: {'out.v': 'item'}, values: {seen: true}})
+        .entry('j', 'Join', {merge: 'array'})
+        .entry('e', 'End')
+        .edge('s.action>split').edge('split.item>t').edge('t.action>j').chain('j', 'e')
+        .build());
+
+        const state = big.create('wf', {params: {list: Array.from({length: 1000}, (_v: unknown, i: number): number => i)}});
+        const ids = new Set<string>();
+
+        big.runSync(state);
+        expect(state.status).toBe(ProcessStatus.waiting);
+
+        for (const token of state.tokens) {
+            ids.add(token.id);
+        }
+
+        expect(ids.size).toBe(state.tokens.length);
+        expect([...ids][0]).toMatch(/^[0-9a-f-]{36}\.[0-9a-z]+$/u);
+
+        while (state.status === ProcessStatus.waiting) {
+            big.runSync(state);
+        }
+
+        const items = state.result?.items as {item: number; seen: boolean; out: {v: number;};}[];
+
+        expect(state.status).toBe(ProcessStatus.ended);
+        expect(items.length).toBe(1000);
+        expect(items.map((p) => p.out.v)).toEqual(Array.from({length: 1000}, (_v: unknown, i: number): number => i));
+        expect(items.every((p) => p.seen)).toBe(true);
+        expect(state.joins).toEqual({});
     });
 
     it('fans out a port with several edges and aggregates a field', () => {

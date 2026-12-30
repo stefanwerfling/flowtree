@@ -17,6 +17,9 @@
   node API, hello exchange → `PeerDirectory` for the `PlacementRouter`, steps on peers with results posted back.
 - Step 8 done: entry plugin contract (`src/Plugin/`), in flowtree-node plugin host (disabled until enabled by an admin,
   applies on restart), Plugins page, example `flowtree-plugin-http` (`HttpRequest`).
-- Next: open points of federation and plugins (architecture §5.5, §5.6), performance split/join (2.5–4 ms vs. ≤ 1 ms),
-  remote sub-workflows. — `docs/runtime-api.md`, `docs/architecture.md`.
+- Federation limits: remote step deadline (`REMOTE_TIMEOUT`), cancellable `StepExecutor`, rate limit per peer.
+- Plugin isolation: `DelegatedHandler`, `EntryPluginWorkers` (flowtree/node); per plugin in flowtree-node.
+- Performance targets met: split 1,000 + join 0.79 ms (runSync) / 0.74 ms (run), chain 0.29 / 0.34 µs per step
+  (`npm run bench`).
+- Next: open points of federation and plugins (architecture §5.5, §5.6), remote sub-workflows. — `docs/runtime-api.md`, `docs/architecture.md`.
 - Details: `docs/porting.md` (file map, execution model, deviations).

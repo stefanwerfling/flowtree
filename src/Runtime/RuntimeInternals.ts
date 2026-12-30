@@ -1,5 +1,6 @@
 // New: internal data of the token runtime (not exported from the package)
-import type {ProcessState, RemoteStepRequest, Token, TraceRecord} from '../Schemas/index.js';
+import type {JoinState, ProcessState, RemoteStepRequest, Token, TraceRecord} from '../Schemas/index.js';
+import type {CredentialAccess} from '../Spi/CredentialProvider.js';
 import type {StepInfo} from '../Spi/ExecutionRouter.js';
 import type {CompiledEntry, CompiledTarget, CompiledWorkflow} from './CompiledWorkflow.js';
 import type {EntryInfo} from './EntryHandler.js';
@@ -21,6 +22,11 @@ export type LoadedEntry = {
     readonly step: StepInfo;
     readonly info: EntryInfo;
     readonly out: ReadonlyMap<string, readonly CompiledTarget[]>;
+
+    /**
+     * Shared ctx.credentials of an entry without credentials (no accessor per step).
+     */
+    readonly noCredentials: CredentialAccess | null;
 };
 
 /**
@@ -65,4 +71,19 @@ export type RunState = {
      */
     readonly dispatch: {node: string; request: RemoteStepRequest;}[];
     halt: boolean;
+
+    /**
+     * Time of the current step (one clock read per step).
+     */
+    now: number;
+
+    /**
+     * Steps since the last clock read.
+     */
+    clockSteps: number;
+
+    /**
+     * Join states of this run by split id, then entry id (state.joins keys are built and hashed only once).
+     */
+    joins: Map<string, Map<string, {key: string; js: JoinState;}>>;
 };

@@ -38,8 +38,8 @@ All new files live in `src/Schemas/` (generated), `src/Model/`, `src/Runtime/`, 
 - **Sub-processes / cross-workflow edges**: run in the same `run()` call; `RuntimeOptions.onSpawn(child, parent)` gets
   the child states. Without `persistentChildren` (set by the `ProcessEngine`, step 4) `SubWorkflow` throws if the
   child does not end.
-- **Open**: performance (measured 0.35–0.4 µs per step sync and async, split 1,000 + join 2.5–4 ms — targets in §11),
-  benchmarks in `tests/bench/`, `registerHandler` for the format 1 layer (Q2), join-without-split analysis (only a
+- **Performance**: targets of §11 met (2026-12-30), `npm run build && npm run bench`.
+- **Open**: `registerHandler` for the format 1 layer (Q2), join-without-split analysis (only a
   warning for joins with fewer than two incoming edges).
 
 ## Implementation status (4) — differences to §7–§9
@@ -583,9 +583,20 @@ All messages are versioned (`protocol: 1`) and validated with their vts schemas 
 |---|---|---|---|
 | per step, single token chain | ~1 µs | ≤ 0.3 µs | ≤ 0.4 µs |
 | split 1 → 1,000 tokens + join | — | ≤ 1 ms | ≤ 1.5 ms |
+| **measured 2026-12-30** (chain / split + join) | | 0.29 µs / 0.79 ms | 0.34 µs / 0.74 ms |
+
+Before: split + join 6–8 ms with `maxSteps` raised (the default 250 cuts it into slices). What it took:
+- join states are found through a per-run `Map` (split id → entry id) instead of `state.joins["<entry>|<split>"]`
+  with a freshly built key per arrival (V8 hashed and internalized it every time)
+- token ids: one random UUID prefix per runtime + counter (`<uuid>.<base36>`, ≤ 50 chars) instead of `randomUUID()`
+  per token; with `idGenerator` set every id comes from it
+- the clock is read every `WorkflowRuntime.CLOCK_EVERY` (16) steps, after every `await` and on every step while
+  tracing: `maxRunTime` / `deadline` guards may act up to 15 steps late
+- shared never-aborting `ctx.signal` and a shared `ctx.credentials` for entries without credentials; split scopes
+  without `concat` / spread; `Split` and `Set` avoid computed keys and re-parsing their config per step
 
 Router calls are on the hot path: `LocalRouter` must be a constant; rule routers precompute per compiled entry.
-Benchmarks in `tests/bench/` (vitest `bench`), not part of `npm test`.
+Benchmark: `tests/bench/runtime.bench.mjs` against `dist/` (`npm run build && npm run bench`), not part of `npm test`.
 
 Validation uses the vts `SchemaCompiler` (vts 7253349): the top-level documents and messages (`WorkflowDefinition`,
 `WorkflowV1`, `ProcessState`, `StepResultData`, `Remote*`, `NodeHello`, `NodeHeartbeat`, `ProcessSnapshot`,

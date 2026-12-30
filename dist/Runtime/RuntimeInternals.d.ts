@@ -1,4 +1,5 @@
-import type { ProcessState, RemoteStepRequest, Token, TraceRecord } from '../Schemas/index.js';
+import type { JoinState, ProcessState, RemoteStepRequest, Token, TraceRecord } from '../Schemas/index.js';
+import type { CredentialAccess } from '../Spi/CredentialProvider.js';
 import type { StepInfo } from '../Spi/ExecutionRouter.js';
 import type { CompiledEntry, CompiledTarget, CompiledWorkflow } from './CompiledWorkflow.js';
 import type { EntryInfo } from './EntryHandler.js';
@@ -13,6 +14,7 @@ export type LoadedEntry = {
     readonly step: StepInfo;
     readonly info: EntryInfo;
     readonly out: ReadonlyMap<string, readonly CompiledTarget[]>;
+    readonly noCredentials: CredentialAccess | null;
 };
 export type LoadedWorkflow = {
     readonly wf: CompiledWorkflow;
@@ -40,4 +42,10 @@ export type RunState = {
         request: RemoteStepRequest;
     }[];
     halt: boolean;
+    now: number;
+    clockSteps: number;
+    joins: Map<string, Map<string, {
+        key: string;
+        js: JoinState;
+    }>>;
 };

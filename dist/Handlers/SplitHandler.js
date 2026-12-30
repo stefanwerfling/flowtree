@@ -26,12 +26,13 @@ export class SplitHandler {
         }
         const as = config.as ?? 'item';
         const size = config.batchSize ?? 1;
+        const index = `${as}Index`;
         const outputs = [];
         for (let i = 0; i * size < list.length; i++) {
-            outputs.push({
-                port: Ports.ITEM,
-                params: { ...params, [as]: size === 1 ? list[i] : list.slice(i * size, (i + 1) * size), [`${as}Index`]: i }
-            });
+            const item = { ...params };
+            item[as] = size === 1 ? list[i] : list.slice(i * size, (i + 1) * size);
+            item[index] = i;
+            outputs.push({ port: Ports.ITEM, params: item });
         }
         return Step.split(...outputs);
     }

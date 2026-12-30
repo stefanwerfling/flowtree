@@ -7,6 +7,14 @@ import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
 
 /**
+ * Parsed config of Set.
+ */
+type SetPlan = {
+    copy: [string, readonly string[], string][];
+    values: [string, readonly string[], unknown][];
+};
+
+/**
  * Set - changes params by path, in this order: keepOnly, copy (target <- source), values, remove. No code.
  */
 export class SetHandler implements EntryHandler<SetConfig> {
@@ -34,6 +42,30 @@ export class SetHandler implements EntryHandler<SetConfig> {
         return config;
     }
 
+    /**
+     * Parsed copy / values per config object (configs do not change after compile).
+     */
+    protected static readonly _plans: WeakMap<SetConfig, SetPlan> = new WeakMap<SetConfig, SetPlan>();
+
+    /**
+     * Plan of a config.
+     * @param {SetConfig} config
+     * @returns {SetPlan}
+     */
+    protected static _plan(config: SetConfig): SetPlan {
+        let plan = SetHandler._plans.get(config);
+
+        if (plan === undefined) {
+            plan = {
+                copy: Object.entries(config.copy ?? {}).map(([t, src]: [string, string]): [string, readonly string[], string] => [t, ParamPath.parse(t), src]),
+                values: Object.entries(config.values ?? {}).map(([t, v]: [string, unknown]): [string, readonly string[], unknown] => [t, ParamPath.parse(t), v])
+            };
+            SetHandler._plans.set(config, plan);
+        }
+
+        return plan;
+    }
+
     public run(_ctx: RunContext, params: Params, config: SetConfig): StepResult {
         let result: Record<string, unknown> = {...params};
 
@@ -49,12 +81,25 @@ export class SetHandler implements EntryHandler<SetConfig> {
             result = keep;
         }
 
-        for (const [target, source] of Object.entries(config.copy ?? {})) {
-            result = ParamPath.set(result, target, ParamPath.get(params, source));
+        const plan = SetHandler._plan(config);
+
+        // result is already a copy: top-level keys are assigned, nested paths copy their branch
+        for (const [target, keys, source] of plan.copy) {
+            const value = ParamPath.get(params, source);
+
+            if (keys.length === 1) {
+                result[keys[0]] = value;
+            } else {
+                result = ParamPath.set(result, target, value);
+            }
         }
 
-        for (const [target, value] of Object.entries(config.values ?? {})) {
-            result = ParamPath.set(result, target, value);
+        for (const [target, keys, value] of plan.values) {
+            if (keys.length === 1) {
+                result[keys[0]] = value;
+            } else {
+                result = ParamPath.set(result, target, value);
+            }
         }
 
         for (const path of config.remove ?? []) {

@@ -13,6 +13,9 @@ export declare class WorkflowRuntime {
     protected _options: RuntimeOptions;
     protected _now: () => number;
     protected _newId: () => string;
+    protected _tokenId: () => string;
+    protected static readonly _NEVER: AbortSignal;
+    static readonly CLOCK_EVERY: number;
     protected _logger: Logger;
     protected _router: ExecutionRouter | null;
     protected _nodeId: string;
@@ -43,7 +46,7 @@ export declare class WorkflowRuntime {
     protected _remoteRequest(r: RunState, token: Token, le: LoadedEntry): RemoteStepRequest;
     protected _applyRemote(r: RunState, token: Token, le: LoadedEntry, answer: RemoteStepResult, t0: number): void;
     protected _dispatch(r: RunState): Promise<void>;
-    protected _guard(r: RunState): [StopReason, string] | null;
+    protected _guard(r: RunState, now: number): [StopReason, string] | null;
     protected _apply(r: RunState, token: Token, le: LoadedEntry, result: StepResult, t0: number): Token[];
     protected _after(r: RunState, le: LoadedEntry, produced: Token[]): Token[];
     protected _emit(r: RunState, token: Token, le: LoadedEntry, outputs: readonly Emit[], split: boolean, kind: string, t0: number): Token[];
@@ -51,6 +54,8 @@ export declare class WorkflowRuntime {
     protected _joinArrive(r: RunState, token: Token, le: LoadedEntry): Token[];
     protected _joinDecide(r: RunState, key: string, js: JoinState, le: LoadedEntry, decision: JoinDecision): Token[];
     protected _cancelScope(r: RunState, split: string): void;
+    protected _clockStale(r: RunState): void;
+    protected _joinDrop(r: RunState, key: string, js: JoinState): void;
     protected _handoff(r: RunState, token: Token, target: {
         workflow: string | null;
         target: string;

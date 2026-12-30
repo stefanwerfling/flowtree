@@ -47,6 +47,7 @@
     "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
     "test": "vitest run",
     "test:watch": "vitest",
+    "bench": "node tests/bench/runtime.bench.mjs",
     "schemas": "vtseditor"
   },
   "devDependencies": {

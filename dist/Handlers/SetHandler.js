@@ -21,6 +21,18 @@ export class SetHandler {
         }
         return config;
     }
+    static _plans = new WeakMap();
+    static _plan(config) {
+        let plan = SetHandler._plans.get(config);
+        if (plan === undefined) {
+            plan = {
+                copy: Object.entries(config.copy ?? {}).map(([t, src]) => [t, ParamPath.parse(t), src]),
+                values: Object.entries(config.values ?? {}).map(([t, v]) => [t, ParamPath.parse(t), v])
+            };
+            SetHandler._plans.set(config, plan);
+        }
+        return plan;
+    }
     run(_ctx, params, config) {
         let result = { ...params };
         if (config.keepOnly !== undefined) {
@@ -32,11 +44,23 @@ export class SetHandler {
             }
             result = keep;
         }
-        for (const [target, source] of Object.entries(config.copy ?? {})) {
-            result = ParamPath.set(result, target, ParamPath.get(params, source));
+        const plan = SetHandler._plan(config);
+        for (const [target, keys, source] of plan.copy) {
+            const value = ParamPath.get(params, source);
+            if (keys.length === 1) {
+                result[keys[0]] = value;
+            }
+            else {
+                result = ParamPath.set(result, target, value);
+            }
         }
-        for (const [target, value] of Object.entries(config.values ?? {})) {
-            result = ParamPath.set(result, target, value);
+        for (const [target, keys, value] of plan.values) {
+            if (keys.length === 1) {
+                result[keys[0]] = value;
+            }
+            else {
+                result = ParamPath.set(result, target, value);
+            }
         }
         for (const path of config.remove ?? []) {
             result = ParamPath.remove(result, path);

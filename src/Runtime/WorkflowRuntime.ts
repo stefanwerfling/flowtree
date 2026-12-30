@@ -94,6 +94,22 @@ export class WorkflowRuntime {
 
     protected _newId: () => string;
 
+    /**
+     * Token ids: idGenerator when set, else a random prefix per runtime + counter (randomUUID per token is too slow
+     * for splits; unique as long as the prefix is).
+     */
+    protected _tokenId: () => string;
+
+    /**
+     * ctx.signal of steps without timeout and run signal (never aborts).
+     */
+    protected static readonly _NEVER: AbortSignal = new AbortController().signal;
+
+    /**
+     * Steps per clock read in the step loop (guards maxRunTime / deadline may act up to this many steps late).
+     */
+    public static readonly CLOCK_EVERY: number = 16;
+
     protected _logger: Logger;
 
     protected _router: ExecutionRouter | null;
@@ -119,6 +135,15 @@ export class WorkflowRuntime {
         this.handlers = options.handlers ?? registerBasicHandlers(new EntryHandlerRegistry());
         this._now = options.now ?? Date.now;
         this._newId = options.idGenerator ?? ((): string => globalThis.crypto.randomUUID());
+
+        if (options.idGenerator === undefined) {
+            const prefix = globalThis.crypto.randomUUID();
+            let seq = 0;
+
+            this._tokenId = (): string => `${prefix}.${(++seq).toString(36)}`;
+        } else {
+            this._tokenId = this._newId;
+        }
         this._logger = options.logger ?? Logger.getChildLogger('WorkflowRuntime');
         this._router = options.router ?? null;
         this._nodeId = options.nodeId ?? 'local';
@@ -155,6 +180,9 @@ export class WorkflowRuntime {
                 handler: handler,
                 step: step,
                 info: {workflow: wf.id, id: c.id, type: c.type, typeVersion: c.typeVersion, name: c.name},
+                noCredentials: Object.keys(c.credentials).length === 0 ?
+                    new CredentialAccessor({}, null, {node: this._nodeId, tenant: null, process: '', workflow: wf.id, entry: c.id}) :
+                    null,
                 out: new Map<string, readonly CompiledTarget[]>(Object.entries(c.out))
             };
         });
@@ -606,6 +634,8 @@ export class WorkflowRuntime {
             stack: [],
             removed: new Set<Token>(),
             began: now,
+            now: now,
+            clockSteps: 0,
             steps: 0,
             global: new GlobalData(state.global),
             trace: trace,
@@ -614,7 +644,8 @@ export class WorkflowRuntime {
             error: undefined,
             spawned: [],
             dispatch: [],
-            halt: false
+            halt: false,
+            joins: new Map<string, Map<string, {key: string; js: JoinState;}>>()
         };
 
         const ready: Token[] = [];
@@ -673,7 +704,14 @@ export class WorkflowRuntime {
                 continue;
             }
 
-            const guard = this._guard(r);
+            // the clock is read every CLOCK_EVERY steps, after every await and always while tracing
+            if (++r.clockSteps >= WorkflowRuntime.CLOCK_EVERY || r.trace !== null) {
+                r.now = this._now();
+                r.clockSteps = 0;
+            }
+
+            const t0 = r.now;
+            const guard = this._guard(r, t0);
 
             if (guard !== null) {
                 r.stack.push(token);
@@ -693,8 +731,6 @@ export class WorkflowRuntime {
                 this._stop(r, token, StopReason['node-missing'], `entry "${token.entry}" not in workflow "${r.lw.wf.id}" version ${r.lw.wf.version}`);
                 continue;
             }
-
-            const t0 = this._now();
 
             // remote step without result until its deadline (woken by _due)
             if (token.remote !== null && token.remote.result === undefined) {
@@ -763,6 +799,7 @@ export class WorkflowRuntime {
 
                         try {
                             answer = (yield remote.call(decision.node, request)) as RemoteStepResult;
+                            this._clockStale(r);
                         } catch (e) {
                             this._fail(r, token, le, e, t0);
                             continue;
@@ -821,6 +858,7 @@ export class WorkflowRuntime {
 
                 try {
                     result = (yield this._withTimeout(result, le, ctx.abort)) as StepResult;
+                    this._clockStale(r);
                 } catch (e) {
                     failed = true;
                     error = e;
@@ -859,10 +897,10 @@ export class WorkflowRuntime {
             process: r.state,
             token: token,
             entry: le.info,
-            signal: signal ?? new AbortController().signal,
+            signal: signal ?? WorkflowRuntime._NEVER,
             deadline: r.limits.deadline,
             global: r.global,
-            credentials: new CredentialAccessor(le.c.credentials, this._options.credentials ?? null, {
+            credentials: le.noCredentials ?? new CredentialAccessor(le.c.credentials, this._options.credentials ?? null, {
                 node: this._nodeId,
                 tenant: r.state.tenant,
                 process: r.state.id,
@@ -1020,7 +1058,7 @@ export class WorkflowRuntime {
      * @param {RunState} r
      * @returns {[StopReason, string]|null}
      */
-    protected _guard(r: RunState): [StopReason, string] | null {
+    protected _guard(r: RunState, now: number): [StopReason, string] | null {
         if (r.opts.signal?.aborted === true) {
             return [StopReason.aborted, 'signal'];
         }
@@ -1028,8 +1066,6 @@ export class WorkflowRuntime {
         if (r.steps >= r.limits.maxSteps) {
             return [StopReason.guard, 'maxSteps'];
         }
-
-        const now = this._now();
 
         if (now - r.began >= r.limits.maxRunTime) {
             return [StopReason.guard, 'maxRunTime'];
@@ -1176,12 +1212,27 @@ export class WorkflowRuntime {
 
         this._remove(r, token);
 
-        pairs.forEach((pair: {target: CompiledTarget; params: Params;}, index: number): void => {
-            const scope: ScopeFrame[] = [...token.scope, {split: splitId, index: index, count: pairs.length}];
-            const child = this._newToken(token.entry, token.port, pair.params, scope);
+        const count = pairs.length;
 
-            produced.push(...this._place(r, child, pair.target, pair.params, scope, true));
-        });
+        for (let index = 0; index < count; index++) {
+            const pair = pairs[index];
+            const frame: ScopeFrame = {split: splitId, index: index, count: count};
+            let scope: ScopeFrame[];
+
+            // no concat / spread: literal for the common flat split, else slice + push
+            if (token.scope.length === 0) {
+                scope = [frame];
+            } else {
+                scope = token.scope.slice();
+                scope.push(frame);
+            }
+            const child = this._newToken(token.entry, token.port, pair.params, scope);
+            const placed = this._place(r, child, pair.target, pair.params, scope, true);
+
+            for (const t of placed) {
+                produced.push(t);
+            }
+        }
 
         return produced;
     }
@@ -1238,8 +1289,27 @@ export class WorkflowRuntime {
     protected _joinArrive(r: RunState, token: Token, le: LoadedEntry): Token[] {
         const frame = token.scope.at(-1);
         const split = frame?.split ?? `solo:${token.id}`;
-        const key = `${le.c.id}|${split}`;
-        let js = r.state.joins[key] as JoinState | undefined;
+        let bySplit = r.joins.get(split);
+
+        if (bySplit === undefined) {
+            bySplit = new Map<string, {key: string; js: JoinState;}>();
+            r.joins.set(split, bySplit);
+        }
+
+        let slot = bySplit.get(le.c.id);
+
+        if (slot === undefined) {
+            const k = `${le.c.id}|${split}`;
+            const stored = r.state.joins[k] as JoinState | undefined;
+
+            if (stored !== undefined) {
+                slot = {key: k, js: stored};
+                bySplit.set(le.c.id, slot);
+            }
+        }
+
+        const key = slot?.key ?? `${le.c.id}|${split}`;
+        let js = slot?.js;
 
         if (js === undefined) {
             js = {
@@ -1254,6 +1324,7 @@ export class WorkflowRuntime {
             };
 
             r.state.joins[key] = js;
+            bySplit.set(le.c.id, {key: key, js: js});
         }
 
         js.received++;
@@ -1262,7 +1333,7 @@ export class WorkflowRuntime {
             this._trace(r, token, le, 'join', this._now(), 'absorbed');
 
             if (js.count !== null && js.received >= js.count) {
-                delete r.state.joins[key];
+                this._joinDrop(r, key, js);
             }
 
             return [];
@@ -1271,7 +1342,7 @@ export class WorkflowRuntime {
         js.arrived.push({token: token.id, index: frame?.index ?? 0, params: token.params});
 
         const decision = (le.handler?.join as NonNullable<NonNullable<LoadedEntry['handler']>['join']>)(
-            {arrived: js.arrived, received: js.received, count: js.count, timedOut: false, now: this._now()},
+            {arrived: js.arrived, received: js.received, count: js.count, timedOut: false, now: r.now},
             le.c.config
         );
 
@@ -1301,9 +1372,9 @@ export class WorkflowRuntime {
         js.deadline = null;
 
         if (js.count !== null && js.received >= js.count) {
-            delete r.state.joins[key];
+            this._joinDrop(r, key, js);
         } else if (decision.rest === 'cancel') {
-            delete r.state.joins[key];
+            this._joinDrop(r, key, js);
             this._cancelScope(r, js.split);
         }
 
@@ -1329,9 +1400,28 @@ export class WorkflowRuntime {
 
         for (const [key, js] of Object.entries(r.state.joins)) {
             if (js.scope.some((f: ScopeFrame): boolean => f.split === split)) {
-                delete r.state.joins[key];
+                this._joinDrop(r, key, js);
             }
         }
+    }
+
+    /**
+     * Time passed (await): read the clock on the next step.
+     * @param {RunState} r
+     */
+    protected _clockStale(r: RunState): void {
+        r.clockSteps = WorkflowRuntime.CLOCK_EVERY;
+    }
+
+    /**
+     * Delete a join state (process state and run cache).
+     * @param {RunState} r
+     * @param {string} key
+     * @param {JoinState} js
+     */
+    protected _joinDrop(r: RunState, key: string, js: JoinState): void {
+        delete r.state.joins[key];
+        r.joins.get(js.split)?.delete(js.entry);
     }
 
     /**
@@ -1728,7 +1818,7 @@ export class WorkflowRuntime {
      */
     protected _newToken(entry: string, port: string, params: Params, scope: ScopeFrame[]): Token {
         return {
-            id: this._newId(),
+            id: this._tokenId(),
             entry: entry,
             port: port,
             params: params as Record<string, unknown>,
