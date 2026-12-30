@@ -1,6 +1,7 @@
 // New: StepResult <-> StepResultData (protocol)
 import type {Emit, StepResult, WaitOptions} from '../Runtime/StepResult.js';
-import {type EmitOutput, StepKind, type StepResultData, type WaitSpec} from '../Schemas/index.js';
+import {type EmitOutput, type RemoteStepResult, SchemaRemoteStepResult, StepKind, type StepResultData, type WaitSpec} from '../Schemas/index.js';
+import {Protocol} from './Protocol.js';
 
 /**
  * StepResultCodec - converts step results for remote execution.
@@ -52,6 +53,33 @@ export class StepResultCodec {
         }
 
         throw new Error('StepResultCodec: unknown step result');
+    }
+
+    /**
+     * From a remote answer (validated): the result, or throws its error.
+     * @param {RemoteStepResult} answer
+     * @returns {StepResult}
+     */
+    public static fromRemote(answer: RemoteStepResult): StepResult {
+        const valid = Protocol.assert(SchemaRemoteStepResult, answer, 'remote step result');
+
+        if (valid.error !== undefined) {
+            const error = new Error(valid.error.message);
+
+            error.name = valid.error.name;
+
+            if (valid.error.code !== undefined) {
+                (error as Error & {code: string | number;}).code = valid.error.code;
+            }
+
+            throw error;
+        }
+
+        if (valid.result === undefined) {
+            throw new Error(`remote step ${valid.request} returned neither result nor error`);
+        }
+
+        return StepResultCodec.fromData(valid.result);
     }
 
     /**

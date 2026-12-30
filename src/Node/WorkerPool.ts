@@ -1,10 +1,11 @@
 // New: worker thread pool as RemoteExecutor (CPU-heavy steps off the main thread)
 import {availableParallelism} from 'node:os';
-import {Worker} from 'node:worker_threads';
+import {type ResourceLimits, Worker} from 'node:worker_threads';
 import type {RemoteStepRequest, RemoteStepResult} from '../Schemas/index.js';
+import type {CredentialAccess} from '../Spi/CredentialProvider.js';
 import type {NodeInfo} from '../Spi/ExecutionRouter.js';
-import type {RemoteExecutor} from '../Spi/RemoteExecutor.js';
-import type {WorkerPoolMessage} from './WorkerPoolModule.js';
+import type {RemoteCallOptions, RemoteExecutor} from '../Spi/RemoteExecutor.js';
+import type {WorkerPoolMessage, WorkerPoolRequest} from './WorkerPoolModule.js';
 
 /**
  * Options of WorkerPool.
@@ -25,12 +26,22 @@ export type WorkerPoolOptions = {
      * Node id the router uses for this pool, default "workers".
      */
     node?: string;
+
+    /**
+     * Passed to register(registry, data) of the module in every worker (structured clone).
+     */
+    data?: unknown;
+
+    /**
+     * Limits of each worker (heap etc.): a worker over its limit dies, its steps fail, it is replaced.
+     */
+    resourceLimits?: ResourceLimits;
 };
 
 /**
  * Pending call.
  */
-type Pending = {resolve: (r: RemoteStepResult) => void; reject: (e: unknown) => void;};
+type Pending = {resolve: (r: RemoteStepResult) => void; reject: (e: unknown) => void; credentials?: CredentialAccess;};
 
 /**
  * Worker with its pending calls.
@@ -42,6 +53,8 @@ type Slot = {worker: Worker; pending: Map<number, Pending>;};
  * (e.g. PlacementRouter with pool.info() in the node directory, or a router by type) and pass the pool as
  * RuntimeOptions.remote. Steps get the reduced remote context (read-only global, no subprocess()).
  * A crashed worker fails its pending steps (error, retry settings apply) and is replaced.
+ * call() options: signal aborts the step in its worker; credentials answer the credential questions of the
+ * worker (values are revealed only inside this process, on demand).
  */
 export class WorkerPool implements RemoteExecutor {
 
@@ -50,6 +63,10 @@ export class WorkerPool implements RemoteExecutor {
     protected _module: string;
 
     protected _size: number;
+
+    protected _data: unknown;
+
+    protected _limits: ResourceLimits | undefined;
 
     protected _slots: Slot[] = [];
 
@@ -65,6 +82,8 @@ export class WorkerPool implements RemoteExecutor {
         this.node = options.node ?? 'workers';
         this._module = options.module instanceof URL ? options.module.href : options.module;
         this._size = Math.max(1, options.size ?? availableParallelism() - 1);
+        this._data = options.data;
+        this._limits = options.resourceLimits;
     }
 
     /**
@@ -79,7 +98,14 @@ export class WorkerPool implements RemoteExecutor {
         }));
     }
 
-    public async call(_node: string, request: RemoteStepRequest): Promise<RemoteStepResult> {
+    /**
+     * Run a step in the least busy worker.
+     * @param {string} _node
+     * @param {RemoteStepRequest} request
+     * @param {RemoteCallOptions} options signal / credentials of the calling step
+     * @returns {Promise<RemoteStepResult>}
+     */
+    public async call(_node: string, request: RemoteStepRequest, options: RemoteCallOptions = {}): Promise<RemoteStepResult> {
         if (this._closed) {
             throw new Error('WorkerPool is closed');
         }
@@ -97,11 +123,30 @@ export class WorkerPool implements RemoteExecutor {
         }
 
         const id = ++this._seq;
+        const {signal} = options;
+        const post = (message: WorkerPoolRequest): void => slot.worker.postMessage(message);
+        const onAbort = (): void => post({cancel: id});
 
-        return new Promise<RemoteStepResult>((resolve: (r: RemoteStepResult) => void, reject: (e: unknown) => void): void => {
-            slot.pending.set(id, {resolve: resolve, reject: reject});
-            slot.worker.postMessage({id: id, request: request});
-        });
+        try {
+            return await new Promise<RemoteStepResult>((resolve: (r: RemoteStepResult) => void, reject: (e: unknown) => void): void => {
+                const pending: Pending = {resolve: resolve, reject: reject};
+
+                if (options.credentials !== undefined) {
+                    pending.credentials = options.credentials;
+                }
+
+                slot.pending.set(id, pending);
+                post({id: id, request: request});
+
+                if (signal?.aborted === true) {
+                    onAbort();
+                } else {
+                    signal?.addEventListener('abort', onAbort, {once: true});
+                }
+            });
+        } finally {
+            signal?.removeEventListener('abort', onAbort);
+        }
     }
 
     /**
@@ -136,11 +181,35 @@ export class WorkerPool implements RemoteExecutor {
     }
 
     /**
+     * Answer a credential question of a worker with the credentials of the calling step.
+     * @param {Slot} slot
+     * @param {object} question
+     */
+    protected _answer(slot: Slot, question: {credential: number; id: number; name: string;}): void {
+        const post = (message: WorkerPoolRequest): void => slot.worker.postMessage(message);
+        const access = slot.pending.get(question.id)?.credentials;
+
+        if (access === undefined) {
+            post({credential: question.credential, error: `no credentials for step ${question.id}`});
+            return;
+        }
+
+        access.get(question.name).then((secret): void => {
+            post({credential: question.credential, value: secret.reveal()});
+        }, (e: unknown): void => {
+            post({credential: question.credential, error: e instanceof Error ? e.message : String(e)});
+        });
+    }
+
+    /**
      * Start one worker.
      * @returns {Promise<Slot>}
      */
     protected async _spawn(): Promise<Slot> {
-        const worker = new Worker(new URL('./WorkerPoolWorker.js', import.meta.url), {workerData: {module: this._module, node: this.node}});
+        const worker = new Worker(new URL('./WorkerPoolWorker.js', import.meta.url), {
+            workerData: {module: this._module, node: this.node, data: this._data},
+            ...this._limits === undefined ? {} : {resourceLimits: this._limits}
+        });
         const slot: Slot = {worker: worker, pending: new Map<number, Pending>()};
 
         await new Promise<void>((resolve: () => void, reject: (e: unknown) => void): void => {
@@ -163,7 +232,9 @@ export class WorkerPool implements RemoteExecutor {
         });
 
         worker.on('message', (message: WorkerPoolMessage): void => {
-            if ('id' in message) {
+            if ('credential' in message) {
+                this._answer(slot, message);
+            } else if ('id' in message) {
                 const pending = slot.pending.get(message.id);
 
                 slot.pending.delete(message.id);

@@ -1,4 +1,5 @@
-import { StepKind } from '../Schemas/index.js';
+import { SchemaRemoteStepResult, StepKind } from '../Schemas/index.js';
+import { Protocol } from './Protocol.js';
 export class StepResultCodec {
     static toData(result) {
         switch (result.kind) {
@@ -30,6 +31,21 @@ export class StepResultCodec {
             }
         }
         throw new Error('StepResultCodec: unknown step result');
+    }
+    static fromRemote(answer) {
+        const valid = Protocol.assert(SchemaRemoteStepResult, answer, 'remote step result');
+        if (valid.error !== undefined) {
+            const error = new Error(valid.error.message);
+            error.name = valid.error.name;
+            if (valid.error.code !== undefined) {
+                error.code = valid.error.code;
+            }
+            throw error;
+        }
+        if (valid.result === undefined) {
+            throw new Error(`remote step ${valid.request} returned neither result nor error`);
+        }
+        return StepResultCodec.fromData(valid.result);
     }
     static fromData(data) {
         switch (data.kind) {

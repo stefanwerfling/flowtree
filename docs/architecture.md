@@ -195,8 +195,10 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
 - **Example** `flowtree-plugin-http` (workspace `plugins/http` of flowtree-node): `HttpRequest` entry with credential
   slot `auth` (type `http-header`), response size limit, and a private-network guard (off per entry with
   `allowPrivateNetwork`; DNS rebinding is not covered).
-- **Open**: plugins run in the node process with its rights (no sandbox; `WorkerPool` isolation per plugin would be the
-  next step), no runtime enable / disable, no install from the UI, no per-plugin settings page (`AUiPlugin`).
+- **Isolation** (optional per plugin): `EntryPluginWorkers` (flowtree/node) runs `run()` of the plugin's entries in
+  an own worker pool with heap limits; metadata (ports, schema, compile, join) stays in the node thread. Protects the
+  event loop and the process from blocking / crashing steps, not a security sandbox.
+- **Open**: plugins still load in the node thread (top-level code, metadata) with its rights, no runtime enable / disable, no install from the UI, no per-plugin settings page (`AUiPlugin`).
 
 ## 6. Credentials
 

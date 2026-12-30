@@ -597,19 +597,7 @@ export class WorkflowRuntime {
     _applyRemote(r, token, le, answer, t0) {
         let result;
         try {
-            const valid = Protocol.assert(SchemaRemoteStepResult, answer, 'remote step result');
-            if (valid.error !== undefined) {
-                const error = new Error(valid.error.message);
-                error.name = valid.error.name;
-                if (valid.error.code !== undefined) {
-                    error.code = valid.error.code;
-                }
-                throw error;
-            }
-            if (valid.result === undefined) {
-                throw new Error(`remote step ${valid.request} returned neither result nor error`);
-            }
-            result = StepResultCodec.fromData(valid.result);
+            result = StepResultCodec.fromRemote(answer);
         }
         catch (e) {
             this._fail(r, token, le, e, t0);

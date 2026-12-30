@@ -79,8 +79,18 @@ All new files live in `src/Schemas/` (generated), `src/Model/`, `src/Runtime/`, 
   Every change runs under a lease (a leased job is enqueued again). Children are stored; a parent waits for a child
   with event `subprocess:<child id>` and is resumed with the outcome when the child ends, fails or is cancelled.
 - **WorkerPool** (`flowtree/node`, `node:worker_threads`, not in the main entry point): a `RemoteExecutor.call` that
-  runs steps in worker threads with the handlers of a module (`register(registry)`, optional `credentials()`); a crashed
-  worker fails its pending steps and is replaced. `pool.info(handlers)` gives the `NodeInfo` for a `PlacementRouter`.
+  runs steps in worker threads with the handlers of a module (`register(registry, data)`, optional `credentials()`); a
+  crashed worker fails its pending steps and is replaced. `pool.info(handlers)` gives the `NodeInfo` for a
+  `PlacementRouter`. Options `data` (to `register`) and `resourceLimits` (per worker). `call(node, request, {signal,
+  credentials})`: the signal aborts the step in its worker; without a module `credentials()` the worker asks the
+  caller's `CredentialAccess` back by slot name (values are revealed in the process only on demand).
+- **DelegatedHandler** (main entry point): `DelegatedHandler.wrap(handler, executor, {node})` keeps the metadata of a
+  handler (ports, config schema, compile, migrate, join) and sends `run()` through `executor.call()` with ctx.signal
+  and ctx.credentials; delegated steps see `remote: true`, an empty global and no `subprocess()`.
+- **EntryPluginWorkers** (`flowtree/node`): isolation of one entry plugin. Its own `WorkerPool` (default 1 worker,
+  node `plugin:<name>`) loads the plugin again in each worker (`EntryPluginModule`: constructor(info), `onEnable()`,
+  `registerEntries()`); `registerInto(own, registry)` registers the plugin's handlers delegated. A blocking, crashing
+  or heap-exhausting step only hits its worker. Not a security sandbox (same process: fs, network, env).
 
 ## 1. Schemas (`schemas/` → `src/Schemas/`, implemented)
 
