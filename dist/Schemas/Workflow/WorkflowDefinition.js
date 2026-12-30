@@ -2,6 +2,12 @@ import { SchemaCompiler, Vts } from 'vts';
 import { SchemaEntryDefinition } from './EntryDefinition.js';
 import { SchemaEdgeDefinition } from './EdgeDefinition.js';
 import { SchemaRecordUnknown } from './Common.js';
+export var TraceMode;
+(function (TraceMode) {
+    TraceMode["off"] = "off";
+    TraceMode["steps"] = "steps";
+    TraceMode["params"] = "params";
+})(TraceMode || (TraceMode = {}));
 export const SchemaWorkflowLimits = Vts.object({
     maxSteps: Vts.optional(Vts.number({ description: 'Steps per run' })),
     maxRunTime: Vts.optional(Vts.number({ description: 'Milliseconds per run' })),
@@ -14,6 +20,7 @@ export const SchemaWorkflowSettings = Vts.object({
     autoAdopt: Vts.optional(Vts.boolean({ description: 'Processes follow new versions automatically, default false' })),
     limits: Vts.optional(SchemaWorkflowLimits),
     errorWorkflow: Vts.optional(Vts.string({ description: 'Workflow started when a process fails' })),
+    trace: Vts.optional(Vts.enum(TraceMode)),
 }, {
     description: 'Settings of a workflow',
 });

@@ -51,6 +51,11 @@ export type CompiledWorkflow = {
     readonly starts: readonly number[];
     readonly entries: readonly CompiledEntry[];
     readonly limits: Partial<Limits>;
+
+    /**
+     * Trace mode of the settings: false (off), true (steps), 'params' (steps with input and output params).
+     */
+    readonly trace: boolean | 'params';
 };
 
 /**

@@ -28,6 +28,7 @@ export type CompiledWorkflow = {
     readonly starts: readonly number[];
     readonly entries: readonly CompiledEntry[];
     readonly limits: Partial<Limits>;
+    readonly trace: boolean | 'params';
 };
 export type CompileIssue = {
     path: string;

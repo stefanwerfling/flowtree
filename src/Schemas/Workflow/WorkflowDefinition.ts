@@ -4,6 +4,15 @@ import {SchemaEdgeDefinition} from './EdgeDefinition.js';
 import {SchemaRecordUnknown} from './Common.js';
 
 /**
+ * Enum TraceMode
+ */
+export enum TraceMode {
+    'off' = 'off',
+    'steps' = 'steps',
+    'params' = 'params',
+}
+
+/**
  * Schema of WorkflowLimits
  * Limits of a workflow, runtime defaults apply for missing values
  */
@@ -29,6 +38,7 @@ export const SchemaWorkflowSettings = Vts.object({
     autoAdopt: Vts.optional(Vts.boolean({description: 'Processes follow new versions automatically, default false'})),
     limits: Vts.optional(SchemaWorkflowLimits),
     errorWorkflow: Vts.optional(Vts.string({description: 'Workflow started when a process fails'})),
+    trace: Vts.optional(Vts.enum(TraceMode)),
 }, {
     description: 'Settings of a workflow',
 });

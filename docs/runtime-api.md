@@ -131,6 +131,7 @@ export interface WorkflowSettings {
     autoAdopt?: boolean;                       // default false: processes stay on their version until adopted (A2)
     limits?: Partial<Limits>;
     errorWorkflow?: string;                    // started with the failed process as input (optional)
+    trace?: 'off' | 'steps' | 'params';        // run data per step (Q7), default off; RunOptions.trace wins
 }
 
 export interface EntryDefinition {
@@ -402,13 +403,14 @@ export interface RuntimeOptions {
     store?: ProcessStore;                      // older definition versions, sub-processes, resume by id
     now?: () => number;                        // Unix ms, injectable for tests
     nodeId?: string;                           // owner id written into new processes
+    traceLimit?: number;                       // max. trace records per process, oldest dropped (default 1000)
 }
 
 export interface RunOptions {
     signal?: AbortSignal;
     merge?: 'given-wins' | 'stored-wins';      // Q1, for params given to run()
     throwOnError?: boolean;                    // Q4
-    trace?: boolean | 'params';                // Q7: off / steps / steps with params (redacted secrets)
+    trace?: boolean | 'params';                // Q7: off / steps / steps with params; default settings.trace
     limits?: Partial<Limits>;
 }
 
@@ -575,7 +577,11 @@ All messages are versioned (`protocol: 1`) and validated with their vts schemas 
 - **Q5** sub-processes are own `ProcessState`s; `ctx.subprocess()` returns the child state, the parent decides.
 - **Q6** replaced by A2: a process stays on its definition version until `adopt()` (resume by entry id + mapping);
   `autoAdopt` workflows resume by entry id in the latest version (`node-missing` + `moveTo()` for repairs).
-- **Q7** stops are always recorded; a trace (optionally with redacted params) is off by default.
+- **Q7** stops are always recorded; a trace is off by default. It is switched on per workflow (`settings.trace`) or per
+  run (`RunOptions.trace`, wins). Each `TraceRecord` has entry, kind, emitted ports, duration and message; with
+  `params` also the input params of the step (`params`) and the params it passed on (`output`: for a move, a fan-out
+  with the same params, wait, jump and end — not for a split into several tokens). Params are JSON copies, so
+  secrets appear as `"[redacted]"`. The newest `traceLimit` records (default 1000) are kept per process.
 
 ## 11. Performance targets
 

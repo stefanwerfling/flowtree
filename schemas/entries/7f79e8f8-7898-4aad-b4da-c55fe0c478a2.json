@@ -115,6 +115,17 @@
             "types": []
           },
           "description": "Workflow started when a process fails"
+        },
+        {
+          "unid": "aeb03092-2dd7-45a9-9843-4d5be4757477",
+          "name": "trace",
+          "type": {
+            "type": "5cd6e8ee-84d1-433b-aedc-5a91eab39060",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Run data per step: off (default), steps, params (steps with input and output params)"
         }
       ]
     },
@@ -246,6 +257,33 @@
       ]
     }
   ],
-  "enums": [],
+  "enums": [
+    {
+      "unid": "5cd6e8ee-84d1-433b-aedc-5a91eab39060",
+      "name": "TraceMode",
+      "description": "Run data a process records per step",
+      "pos": {
+        "x": 40,
+        "y": 600
+      },
+      "values": [
+        {
+          "unid": "1331a789-ddd2-4234-b7a9-a06d9e2271c7",
+          "name": "off",
+          "value": "off"
+        },
+        {
+          "unid": "679c7cdd-860c-4bec-b160-198aacd52740",
+          "name": "steps",
+          "value": "steps"
+        },
+        {
+          "unid": "392c106f-6444-4a7a-8f71-1d2ae72fffa2",
+          "name": "params",
+          "value": "params"
+        }
+      ]
+    }
+  ],
   "links": []
 }

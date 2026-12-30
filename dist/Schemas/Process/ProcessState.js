@@ -119,6 +119,7 @@ export const SchemaTraceRecord = Vts.object({
     ms: Vts.number({ description: 'Duration' }),
     message: Vts.optional(Vts.string({ description: 'Message' })),
     params: Vts.optional(SchemaRecordUnknown),
+    output: Vts.optional(SchemaRecordUnknown),
 }, {
     description: 'One step in the trace',
 });

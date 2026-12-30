@@ -1,7 +1,7 @@
 import { SchemaCompiler } from 'vts';
 import { flattenSchemaErrors } from '../Model/ModelIssue.js';
 import { WorkflowDefinitionValidator } from '../Model/WorkflowDefinitionValidator.js';
-import { EntryOnError } from '../Schemas/index.js';
+import { EntryOnError, TraceMode } from '../Schemas/index.js';
 import { CompileException } from './CompileException.js';
 import { Ports } from './Ports.js';
 import { WorkflowHash } from './WorkflowHash.js';
@@ -96,7 +96,8 @@ export class WorkflowCompiler {
                 autoAdopt: def.settings?.autoAdopt ?? false,
                 starts: starts,
                 entries: entries,
-                limits: WorkflowCompiler._limits(def)
+                limits: WorkflowCompiler._limits(def),
+                trace: WorkflowCompiler._trace(def)
             }
         };
     }
@@ -177,6 +178,16 @@ export class WorkflowCompiler {
         }
         const inputs = handler.inputs === undefined ? [Ports.IN] : handler.inputs(config).map(lower);
         return { def: entry, handler: handler, config: config, outputs: outputs, inputs: inputs };
+    }
+    static _trace(def) {
+        switch (def.settings?.trace) {
+            case TraceMode.steps:
+                return true;
+            case TraceMode.params:
+                return 'params';
+            default:
+                return false;
+        }
     }
     static _limits(def) {
         const limits = def.settings?.limits;

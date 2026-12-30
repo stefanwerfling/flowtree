@@ -34,6 +34,7 @@ export class WorkflowRuntime {
     _tokenId;
     static _NEVER = new AbortController().signal;
     static CLOCK_EVERY = 16;
+    static TRACE_LIMIT = 1000;
     _logger;
     _router;
     _nodeId;
@@ -338,8 +339,9 @@ export class WorkflowRuntime {
         const lw = this._workflowFor(state);
         const now = this._now();
         const limits = mergeLimits(this._options.limits, lw.wf.limits, opts.limits);
+        const traceMode = opts.trace ?? lw.wf.trace;
         let trace = null;
-        if (opts.trace !== undefined && opts.trace !== false) {
+        if (traceMode !== false) {
             state.trace ??= [];
             trace = state.trace;
         }
@@ -361,7 +363,7 @@ export class WorkflowRuntime {
             steps: 0,
             global: new GlobalData(state.global),
             trace: trace,
-            traceParams: opts.trace === 'params',
+            traceParams: traceMode === 'params',
             hasError: false,
             error: undefined,
             spawned: [],
@@ -689,7 +691,7 @@ export class WorkflowRuntime {
                     port: wait.rerun === true ? null : (wait.port ?? Ports.ACTION).toLowerCase(),
                     timeoutPort: wait.timeoutPort?.toLowerCase() ?? null
                 };
-                this._trace(r, token, le, 'wait', t0, wait.event === undefined ? undefined : `event ${wait.event}`);
+                this._trace(r, token, le, 'wait', t0, wait.event === undefined ? undefined : `event ${wait.event}`, undefined, token.params);
                 return [];
             }
             case 'end':
@@ -701,8 +703,9 @@ export class WorkflowRuntime {
                     this._stop(r, token, StopReason['node-missing'], `jump target "${result.entry}" not in workflow`);
                     return [];
                 }
-                this._trace(r, token, le, 'jump', t0, result.entry);
-                return this._place(r, token, { entry: target.index, port: target.c.inputs[0] ?? Ports.IN }, result.params ?? token.params, token.scope, false);
+                const jumped = result.params ?? token.params;
+                this._trace(r, token, le, 'jump', t0, result.entry, undefined, jumped);
+                return this._place(r, token, { entry: target.index, port: target.c.inputs[0] ?? Ports.IN }, jumped, token.scope, false);
             }
         }
         return [];
@@ -738,7 +741,10 @@ export class WorkflowRuntime {
             this._stop(r, token, StopReason['missing-port'], `no edge for output port ${missing.join(', ')}`);
             return [];
         }
-        this._trace(r, token, le, kind, t0, undefined, ports);
+        if (r.trace !== null) {
+            const first = pairs[0]?.params;
+            this._trace(r, token, le, kind, t0, undefined, ports, pairs.every((p) => p.params === first) ? first : undefined);
+        }
         if (!split && pairs.length === 1) {
             return this._place(r, token, pairs[0].target, pairs[0].params, token.scope, false);
         }
@@ -981,7 +987,7 @@ export class WorkflowRuntime {
     _end(r, token, le, params, terminate, t0) {
         this._remove(r, token);
         r.state.result = { ...params };
-        this._trace(r, token, le, 'end', t0, terminate ? 'terminate' : undefined);
+        this._trace(r, token, le, 'end', t0, terminate ? 'terminate' : undefined, undefined, params);
         if (terminate) {
             for (const t of r.state.tokens) {
                 this._remove(r, t);
@@ -1012,7 +1018,7 @@ export class WorkflowRuntime {
     _activeTokens(r) {
         return r.state.tokens.length - r.removed.size;
     }
-    _trace(r, token, le, kind, t0, message, ports) {
+    _trace(r, token, le, kind, t0, message, ports, output) {
         if (r.trace === null) {
             return;
         }
@@ -1026,14 +1032,27 @@ export class WorkflowRuntime {
         }
         if (r.traceParams) {
             record.params = JSON.parse(JSON.stringify(token.params));
+            if (output !== undefined) {
+                record.output = JSON.parse(JSON.stringify(output));
+            }
         }
         r.trace.push(record);
+        const limit = this._traceLimit();
+        if (r.trace.length > limit * 1.25) {
+            r.trace.splice(0, r.trace.length - limit);
+        }
+    }
+    _traceLimit() {
+        return this._options.traceLimit ?? WorkflowRuntime.TRACE_LIMIT;
     }
     _finish(r) {
         const { state } = r;
         const now = this._now();
         if (r.removed.size > 0) {
             state.tokens = state.tokens.filter((t) => !r.removed.has(t));
+        }
+        if (r.trace !== null && r.trace.length > this._traceLimit()) {
+            r.trace.splice(0, r.trace.length - this._traceLimit());
         }
         state.stats.steps = r.steps;
         state.stats.stepsTotal += r.steps;

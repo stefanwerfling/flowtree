@@ -9,6 +9,8 @@ import {
     SchemaProcessState,
     StopReason,
     type Token,
+    type TraceRecord,
+    TraceMode,
     WorkflowConverter,
     WorkflowRuntime
 } from '../../src/index.js';
@@ -523,6 +525,44 @@ describe('WorkflowRuntime: sub-processes, cross-workflow edges, definition chang
 
         expect(traced.trace?.map((t: {entry: string; kind: string;}): string => `${t.entry}:${t.kind}`)).toEqual(['s:emit', 'a:emit', 'e:end']);
         expect(traced.trace?.[2].params).toEqual({x: 1});
+    });
+
+    it('traces by workflow setting: input and output params, split without output, run option wins', () => {
+        const rt = testRuntime(manualClock());
+
+        rt.loadDefinition(new Wf().settings({trace: TraceMode.params})
+        .entry('s', 'Start').entry('a', 'Set', {values: {x: 1}}).entry('sp', 'Split', {field: 'list'})
+        .entry('j', 'Join').entry('e', 'End')
+        .chain('s', 'a').edge('a.action>sp').edge('sp.item>j').edge('sp.empty>e').chain('j', 'e').build());
+
+        const state = rt.runSync(rt.create('wf', {params: {list: [1, 2]}}));
+        const set = state.trace?.find((t: TraceRecord): boolean => t.entry === 'a');
+        const split = state.trace?.find((t: TraceRecord): boolean => t.entry === 'sp');
+        const end = state.trace?.find((t: TraceRecord): boolean => t.kind === 'end');
+
+        expect(set?.params).toEqual({list: [1, 2]});
+        expect(set?.output).toEqual({list: [1, 2], x: 1});
+        expect(split?.ports).toEqual(['item', 'item']);
+        expect(split?.output).toBeUndefined();
+        expect(end?.output).toEqual(state.result);
+
+        expect(rt.runSync(rt.create('wf', {params: {list: []}}), undefined, {trace: false}).trace).toBeUndefined();
+    });
+
+    it('keeps the newest trace records up to traceLimit', () => {
+        const clock = manualClock();
+        const rt = new WorkflowRuntime({handlers: testRuntime(clock).handlers, now: clock.now, traceLimit: 10});
+
+        rt.loadDefinition(new Wf().settings({trace: TraceMode.steps})
+        .entry('s', 'Start').entry('sp', 'Split', {field: 'list'}).entry('a', 'NoOp').entry('j', 'Join').entry('e', 'End')
+        .chain('s', 'sp').edge('sp.item>a').chain('a', 'j', 'e').edge('sp.empty>e').build());
+
+        const state = rt.runSync(rt.create('wf', {params: {list: Array.from({length: 50}, (_: unknown, i: number): number => i)}}), undefined, {limits: {maxSteps: 1000}});
+
+        expect(state.status).toBe(ProcessStatus.ended);
+        expect(state.trace).toHaveLength(10);
+        expect(state.trace?.at(-1)?.kind).toBe('end');
+        expect(state.trace?.[0].params).toBeUndefined();
     });
 });
 

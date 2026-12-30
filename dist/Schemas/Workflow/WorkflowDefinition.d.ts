@@ -1,4 +1,9 @@
 import { ExtractSchemaResultType } from 'vts';
+export declare enum TraceMode {
+    'off' = "off",
+    'steps' = "steps",
+    'params' = "params"
+}
 export declare const SchemaWorkflowLimits: import("vts").ObjectSchema<{
     maxSteps: import("vts").OptionalSchema<import("vts").NumberSchema>;
     maxRunTime: import("vts").OptionalSchema<import("vts").NumberSchema>;
@@ -15,6 +20,7 @@ export declare const SchemaWorkflowSettings: import("vts").ObjectSchema<{
         deadline: import("vts").OptionalSchema<import("vts").OrSchema<import("vts").NullSchema | import("vts").NumberSchema>>;
     }>>;
     errorWorkflow: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    trace: import("vts").OptionalSchema<import("vts").EnumSchema<TraceMode>>;
 }>;
 export type WorkflowSettings = ExtractSchemaResultType<typeof SchemaWorkflowSettings>;
 export declare const SchemaWorkflowDefinition: import("vts").ObjectSchema<{
@@ -33,6 +39,7 @@ export declare const SchemaWorkflowDefinition: import("vts").ObjectSchema<{
             deadline: import("vts").OptionalSchema<import("vts").OrSchema<import("vts").NullSchema | import("vts").NumberSchema>>;
         }>>;
         errorWorkflow: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        trace: import("vts").OptionalSchema<import("vts").EnumSchema<TraceMode>>;
     }>>;
     entries: import("vts").ArraySchema<import("vts").ObjectSchema<{
         id: import("vts").StringSchema<import("vts").StringSchemaOptions>;

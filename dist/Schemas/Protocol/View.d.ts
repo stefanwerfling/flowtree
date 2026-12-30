@@ -98,6 +98,7 @@ export declare const SchemaProcessSnapshot: import("vts").ObjectSchema<{
             ms: import("vts").NumberSchema;
             message: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
             params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+            output: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
         }>>>;
     }>;
     definition: import("vts").ObjectSchema<{

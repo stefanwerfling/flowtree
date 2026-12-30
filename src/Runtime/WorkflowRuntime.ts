@@ -110,6 +110,11 @@ export class WorkflowRuntime {
      */
     public static readonly CLOCK_EVERY: number = 16;
 
+    /**
+     * Default max. records of a process trace (RuntimeOptions.traceLimit), the oldest are dropped.
+     */
+    public static readonly TRACE_LIMIT: number = 1000;
+
     protected _logger: Logger;
 
     protected _router: ExecutionRouter | null;
@@ -613,9 +618,11 @@ export class WorkflowRuntime {
         const lw = this._workflowFor(state);
         const now = this._now();
         const limits: Limits = mergeLimits(this._options.limits, lw.wf.limits, opts.limits);
+        // run option over the workflow settings
+        const traceMode = opts.trace ?? lw.wf.trace;
         let trace: TraceRecord[] | null = null;
 
-        if (opts.trace !== undefined && opts.trace !== false) {
+        if (traceMode !== false) {
             state.trace ??= [];
             trace = state.trace;
         }
@@ -639,7 +646,7 @@ export class WorkflowRuntime {
             steps: 0,
             global: new GlobalData(state.global),
             trace: trace,
-            traceParams: opts.trace === 'params',
+            traceParams: traceMode === 'params',
             hasError: false,
             error: undefined,
             spawned: [],
@@ -1108,7 +1115,7 @@ export class WorkflowRuntime {
                     timeoutPort: wait.timeoutPort?.toLowerCase() ?? null
                 };
 
-                this._trace(r, token, le, 'wait', t0, wait.event === undefined ? undefined : `event ${wait.event}`);
+                this._trace(r, token, le, 'wait', t0, wait.event === undefined ? undefined : `event ${wait.event}`, undefined, token.params);
 
                 return [];
             }
@@ -1125,9 +1132,11 @@ export class WorkflowRuntime {
                     return [];
                 }
 
-                this._trace(r, token, le, 'jump', t0, result.entry);
+                const jumped = result.params ?? token.params;
 
-                return this._place(r, token, {entry: target.index, port: target.c.inputs[0] ?? Ports.IN}, result.params ?? token.params, token.scope, false);
+                this._trace(r, token, le, 'jump', t0, result.entry, undefined, jumped);
+
+                return this._place(r, token, {entry: target.index, port: target.c.inputs[0] ?? Ports.IN}, jumped, token.scope, false);
             }
         }
 
@@ -1191,7 +1200,11 @@ export class WorkflowRuntime {
             return [];
         }
 
-        this._trace(r, token, le, kind, t0, undefined, ports);
+        if (r.trace !== null) {
+            // output only when every target gets the same params (a move or a fan-out, not a split of items)
+            const first = pairs[0]?.params;
+            this._trace(r, token, le, kind, t0, undefined, ports, pairs.every((p): boolean => p.params === first) ? first : undefined);
+        }
 
         if (!split && pairs.length === 1) {
             return this._place(r, token, pairs[0].target, pairs[0].params, token.scope, false);
@@ -1586,7 +1599,7 @@ export class WorkflowRuntime {
     protected _end(r: RunState, token: Token, le: LoadedEntry, params: Params, terminate: boolean, t0: number): void {
         this._remove(r, token);
         r.state.result = {...params};
-        this._trace(r, token, le, 'end', t0, terminate ? 'terminate' : undefined);
+        this._trace(r, token, le, 'end', t0, terminate ? 'terminate' : undefined, undefined, params);
 
         if (terminate) {
             for (const t of r.state.tokens) {
@@ -1660,7 +1673,7 @@ export class WorkflowRuntime {
      * @param {string} message
      * @param {string[]} ports
      */
-    protected _trace(r: RunState, token: Token, le: LoadedEntry | null, kind: string, t0: number, message?: string, ports?: string[]): void {
+    protected _trace(r: RunState, token: Token, le: LoadedEntry | null, kind: string, t0: number, message?: string, ports?: string[], output?: Params): void {
         if (r.trace === null) {
             return;
         }
@@ -1677,10 +1690,30 @@ export class WorkflowRuntime {
         }
 
         if (r.traceParams) {
+            // copies (secrets turn into "[redacted]" through their toJSON)
             record.params = JSON.parse(JSON.stringify(token.params)) as Record<string, unknown>;
+
+            if (output !== undefined) {
+                record.output = JSON.parse(JSON.stringify(output)) as Record<string, unknown>;
+            }
         }
 
         r.trace.push(record);
+
+        // drop the oldest records in batches, _finish() cuts to the exact limit
+        const limit = this._traceLimit();
+
+        if (r.trace.length > limit * 1.25) {
+            r.trace.splice(0, r.trace.length - limit);
+        }
+    }
+
+    /**
+     * Max. records of a process trace.
+     * @returns {number}
+     */
+    protected _traceLimit(): number {
+        return this._options.traceLimit ?? WorkflowRuntime.TRACE_LIMIT;
     }
 
     /**
@@ -1693,6 +1726,10 @@ export class WorkflowRuntime {
 
         if (r.removed.size > 0) {
             state.tokens = state.tokens.filter((t: Token): boolean => !r.removed.has(t));
+        }
+
+        if (r.trace !== null && r.trace.length > this._traceLimit()) {
+            r.trace.splice(0, r.trace.length - this._traceLimit());
         }
 
         state.stats.steps = r.steps;

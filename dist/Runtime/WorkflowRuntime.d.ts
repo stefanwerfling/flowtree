@@ -16,6 +16,7 @@ export declare class WorkflowRuntime {
     protected _tokenId: () => string;
     protected static readonly _NEVER: AbortSignal;
     static readonly CLOCK_EVERY: number;
+    static readonly TRACE_LIMIT: number;
     protected _logger: Logger;
     protected _router: ExecutionRouter | null;
     protected _nodeId: string;
@@ -67,7 +68,8 @@ export declare class WorkflowRuntime {
     protected _remove(r: RunState, token: Token): void;
     protected _schedule(r: RunState, tokens: readonly Token[]): void;
     protected _activeTokens(r: RunState): number;
-    protected _trace(r: RunState, token: Token, le: LoadedEntry | null, kind: string, t0: number, message?: string, ports?: string[]): void;
+    protected _trace(r: RunState, token: Token, le: LoadedEntry | null, kind: string, t0: number, message?: string, ports?: string[], output?: Params): void;
+    protected _traceLimit(): number;
     protected _finish(r: RunState): void;
     protected _refresh(state: ProcessState): void;
     protected _due(token: Token, now: number): boolean;

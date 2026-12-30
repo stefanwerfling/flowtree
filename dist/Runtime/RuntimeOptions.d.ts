@@ -9,6 +9,7 @@ import type { Params } from './Params.js';
 export type RuntimeOptions = {
     handlers?: EntryHandlerRegistry;
     limits?: Partial<Limits>;
+    traceLimit?: number;
     now?: () => number;
     idGenerator?: () => string;
     nodeId?: string;

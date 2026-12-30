@@ -2,7 +2,7 @@
 import {SchemaCompiler, type SchemaErrors} from 'vts';
 import {flattenSchemaErrors} from '../Model/ModelIssue.js';
 import {WorkflowDefinitionValidator} from '../Model/WorkflowDefinitionValidator.js';
-import {EntryOnError, type EdgeDefinition, type EntryDefinition, type WorkflowDefinition} from '../Schemas/index.js';
+import {EntryOnError, TraceMode, type EdgeDefinition, type EntryDefinition, type WorkflowDefinition} from '../Schemas/index.js';
 import {CompileException} from './CompileException.js';
 import type {CompiledEntry, CompiledTarget, CompiledWorkflow, CompileIssue} from './CompiledWorkflow.js';
 import type {EntryInfo, PortDefinition} from './EntryHandler.js';
@@ -182,7 +182,8 @@ export class WorkflowCompiler {
                 autoAdopt: def.settings?.autoAdopt ?? false,
                 starts: starts,
                 entries: entries,
-                limits: WorkflowCompiler._limits(def)
+                limits: WorkflowCompiler._limits(def),
+                trace: WorkflowCompiler._trace(def)
             }
         };
     }
@@ -322,9 +323,27 @@ export class WorkflowCompiler {
     }
 
     /**
+     * Trace mode of the definition settings.
+     * @param {WorkflowDefinition} def
+     * @returns {boolean|string}
+     */
+    protected static _trace(def: WorkflowDefinition): CompiledWorkflow['trace'] {
+        switch (def.settings?.trace) {
+            case TraceMode.steps:
+                return true;
+
+            case TraceMode.params:
+                return 'params';
+
+            default:
+                return false;
+        }
+    }
+
+    /**
      * Limits of the definition settings.
      * @param {WorkflowDefinition} def
-     * @returns {object}
+     * @returns {Partial<Limits>}
      */
     protected static _limits(def: WorkflowDefinition): CompiledWorkflow['limits'] {
         const limits = def.settings?.limits;

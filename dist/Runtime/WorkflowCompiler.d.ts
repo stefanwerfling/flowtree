@@ -32,6 +32,7 @@ export declare class WorkflowCompiler {
     static assert(data: unknown, handlers: EntryHandlerRegistry, options?: CompileOptions): CompiledWorkflow;
     static hash(def: WorkflowDefinition): string;
     protected static _prepare(def: WorkflowDefinition, entry: EntryDefinition, path: string, handlers: EntryHandlerRegistry, errors: CompileIssue[], migrations: CompileMigration[], warnings: CompileIssue[], options: CompileOptions): Prepared | null;
+    protected static _trace(def: WorkflowDefinition): CompiledWorkflow['trace'];
     protected static _limits(def: WorkflowDefinition): CompiledWorkflow['limits'];
 }
 export {};

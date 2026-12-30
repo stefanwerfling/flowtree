@@ -44,6 +44,7 @@ export {
     WorkflowSettings,
     SchemaWorkflowDefinition,
     WorkflowDefinition,
+    TraceMode,
 } from './Workflow/WorkflowDefinition.js';
 export {
     SchemaEntryParamV1,

@@ -24,6 +24,11 @@ export type RuntimeOptions = {
     limits?: Partial<Limits>;
 
     /**
+     * Max. records of a process trace, the oldest are dropped (default WorkflowRuntime.TRACE_LIMIT = 1000).
+     */
+    traceLimit?: number;
+
+    /**
      * Clock (Unix ms), injectable for tests.
      */
     now?: () => number;
@@ -110,7 +115,7 @@ export type RunOptions = {
     failFast?: boolean;
 
     /**
-     * Q7: off (default), steps, steps with params.
+     * Q7: off, steps, steps with input/output params; default the trace setting of the workflow (off).
      */
     trace?: boolean | 'params';
     limits?: Partial<Limits>;

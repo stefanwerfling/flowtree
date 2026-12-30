@@ -935,7 +935,18 @@
             "array": false,
             "types": []
           },
-          "description": "Params (only with trace params)"
+          "description": "Params the step got (only with trace params)"
+        },
+        {
+          "unid": "1e279804-8644-4b2a-9e96-377d6bb43eeb",
+          "name": "output",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Params the step passed on (only with trace params; not for a split into several tokens)"
         }
       ]
     },

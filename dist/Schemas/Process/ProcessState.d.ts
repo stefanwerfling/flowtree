@@ -161,6 +161,7 @@ export declare const SchemaTraceRecord: import("vts").ObjectSchema<{
     ms: import("vts").NumberSchema;
     message: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+    output: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
 }>;
 export type TraceRecord = ExtractSchemaResultType<typeof SchemaTraceRecord>;
 export declare const SchemaProcessState: import("vts").ObjectSchema<{
@@ -254,6 +255,7 @@ export declare const SchemaProcessState: import("vts").ObjectSchema<{
         ms: import("vts").NumberSchema;
         message: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+        output: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
     }>>>;
 }>;
 export type ProcessState = ExtractSchemaResultType<typeof SchemaProcessState>;
