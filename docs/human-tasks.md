@@ -47,6 +47,11 @@ Deviations from section 4:
   tooltip. A badge icon option belongs to the H7 jsNGraph round.
 - assignee users and groups are typed as comma separated names: editors have no right to list users or groups
   (`user_admin`); a picker follows when there is a read-only name list.
+H5 implemented (2026-12-31): bambooo `FormDesigner` (field list, properties by type, options, `visibleIf`, problems
+check, live preview) and `VtsSchemaForm` (the config-form generator of flowtree-node, moved with its field classes as
+`SchemaField*`), documented in bambooo `doc/forms.md`; flowtree-node uses the designer for the form of the `UserTask`
+dialog and `VtsSchemaForm` for all other entry configs (its own `Workflow/Config/ConfigField*` are gone). The
+designer offers every field type except `file` (needs the file storage of a later phase).
 
 ## 1. User stories
 
