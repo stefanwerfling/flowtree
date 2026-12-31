@@ -52,6 +52,20 @@ check, live preview) and `VtsSchemaForm` (the config-form generator of flowtree-
 `SchemaField*`), documented in bambooo `doc/forms.md`; flowtree-node uses the designer for the form of the `UserTask`
 dialog and `VtsSchemaForm` for all other entry configs (its own `Workflow/Config/ConfigField*` are gone). The
 designer offers every field type except `file` (needs the file storage of a later phase).
+H6 implemented (2026-12-31): flowtree `StartConfig` (`form`, `description`) on the `Start` entry, the form checked at
+compile time; flowtree-node table `workflow_permission` (user / group / role, `start` / `read`), column
+`process.started_by` (from `meta.startedBy`), `start/*` API (`list`, `run` with `FormValidator`, `processes`),
+`workflow/permissions` + `permissionsave`, page Home (my tasks with counts, start a workflow with the start form, my
+processes), `Start` config form with the bambooo FormDesigner; integration tests `Start.test.ts`. Deviations from
+3.4 / 4:
+- permissions have their own dialog (Workflows list menu, editor toolbar) instead of the settings dialog: they are not
+  part of the versioned definition and apply at once.
+- no permission = only users with `process_control` may start (they may start every workflow anyway); `read` shows
+  all root processes of the workflow on Home.
+- the start page is the card "Start a workflow" on Home, not an own page; Home is built from cards, the bambooo
+  DashboardGrid / StatTile / ActionList follow in H7.
+- only the start page checks the start form; API, schedules and sub-workflows pass their params unchecked.
+- participants without `process_read` see status and open tasks of their processes, no detail page.
 
 ## 1. User stories
 
