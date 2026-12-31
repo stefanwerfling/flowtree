@@ -108,6 +108,8 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
 
 ## 6. Status
 
-- U1: core done (2026-12-31): schema `ParamSpec` / `ParamType` (`Workflow/Params`), `EntryHandler.params()`,
-  `ParamSpecs`, `WorkflowParams.analyze`, implemented by the basic handlers (see `runtime-api.md` §3). flowtree-node API +
-  dialog view in progress.
+- U1 done (2026-12-31): flowtree schema `ParamSpec` / `ParamType` (`Workflow/Params`), `EntryHandler.params()`,
+  `ParamSpecs`, `WorkflowParams.analyze`, implemented by the basic handlers (see `runtime-api.md` §3); flowtree-node
+  `POST workflow/params` and the entry dialog tab "Available values" (tree with type, label, source, "not always
+  set", search, click copies `{{params.path}}`). Open: entries of isolated plugins pass params on unchanged (the
+  handler runs in a worker; `params()` would need a worker call or a manifest declaration).
