@@ -66,6 +66,17 @@ processes), `Start` config form with the bambooo FormDesigner; integration tests
   DashboardGrid / StatTile / ActionList follow in H7.
 - only the start page checks the start form; API, schedules and sub-workflows pass their params unchecked.
 - participants without `process_read` see status and open tasks of their processes, no detail page.
+H7 implemented (2026-12-31): jsNGraph `TrendStat` (number, delta vs. the period before, sparkline) and a badge `icon`
+on the node status (`person` while a user task waits; recorded and replayed); bambooo `StatTile`, `DashboardGrid`
+(S / M / L cells, drag + buttons, layout callback), `ActionList`, `NotificationBell` and the i18n of its v2
+components (`Lang.t` by English source text, `LangPack`, `BAMBOOO_TEXTS_DE`); flowtree-node: bell, inbox list and
+Home on these components, Home and the operator dashboard as editable grids (layout per user in the browser),
+`node/stats` (processes started / ended / failed and tasks done per day, the period before, average task time), and
+the whole UI in English and German (language menu in the navbar). Deviations from section 4:
+- days of the statistics are 24 h buckets back from now, not calendar days (no time zone on the server); processes
+  count sub-processes too.
+- the layout is kept in localStorage, not on the server: it follows the browser, not the user account.
+- server messages stay English, except the form field errors of the start / task forms.
 
 ## 1. User stories
 
