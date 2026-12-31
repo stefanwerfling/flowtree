@@ -12,7 +12,13 @@ export declare enum ConfigWidget {
     'path' = "path",
     'paths' = "paths",
     'template' = "template",
-    'templateText' = "templateText"
+    'templateText' = "templateText",
+    'seconds' = "seconds",
+    'milliseconds' = "milliseconds",
+    'timestampMs' = "timestampMs",
+    'valueMap' = "valueMap",
+    'copyMap' = "copyMap",
+    'renameMap' = "renameMap"
 }
 export declare const SchemaParamSpec: import("vts").ObjectSchema<{
     path: import("vts").StringSchema<import("vts").StringSchemaOptions>;

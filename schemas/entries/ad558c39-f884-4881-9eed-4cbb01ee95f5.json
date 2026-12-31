@@ -167,7 +167,7 @@
     {
       "unid": "d3dc46af-672e-474a-8a38-de3599b8e0c5",
       "name": "ConfigWidget",
-      "description": "Input widget of a config field: path = one param path, paths = list of param paths, template = one-line text with {{params.x}} placeholders, templateText = multi-line text with placeholders",
+      "description": "Input widget of a config field: path = one param path, paths = list of param paths, template = one-line text with {{params.x}} placeholders, templateText = multi-line text with placeholders, seconds / milliseconds = duration, timestampMs = date and time (Unix ms), valueMap = target path -> literal value, copyMap = target path -> source param path, renameMap = param path -> new name",
       "pos": {
         "x": 40,
         "y": 320
@@ -192,6 +192,36 @@
           "unid": "6af8c35b-2959-4bdf-a91e-518651445503",
           "name": "templateText",
           "value": "templateText"
+        },
+        {
+          "unid": "dccc6ddf-ef75-47b7-8e3c-0d8e3b95d157",
+          "name": "seconds",
+          "value": "seconds"
+        },
+        {
+          "unid": "1195d232-4238-4f57-9e25-9bd545dde055",
+          "name": "milliseconds",
+          "value": "milliseconds"
+        },
+        {
+          "unid": "001a6ec2-ee5e-41da-9ee8-ebeb39a3ea30",
+          "name": "timestampMs",
+          "value": "timestampMs"
+        },
+        {
+          "unid": "03fbbcc5-6612-4090-b8da-0f3ba6057250",
+          "name": "valueMap",
+          "value": "valueMap"
+        },
+        {
+          "unid": "9038ac19-fc66-4aad-ae6a-31c753e8303c",
+          "name": "copyMap",
+          "value": "copyMap"
+        },
+        {
+          "unid": "ef7174f3-ecab-4a14-a0c1-de66502aaabf",
+          "name": "renameMap",
+          "value": "renameMap"
         }
       ]
     }

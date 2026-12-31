@@ -1,4 +1,4 @@
-import { SchemaWaitConfig } from '../Schemas/index.js';
+import { SchemaWaitConfig, ConfigWidget } from '../Schemas/index.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
 export class WaitHandler {
@@ -6,6 +6,11 @@ export class WaitHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaWaitConfig;
+    configHints = [
+        { path: 'seconds', widget: ConfigWidget.seconds },
+        { path: 'until', widget: ConfigWidget.timestampMs },
+        { path: 'timeout', widget: ConfigWidget.seconds }
+    ];
     outputs(config) {
         return config.event !== undefined && config.timeout !== undefined ?
             [{ name: Ports.ACTION }, { name: Ports.TIMEOUT }] :

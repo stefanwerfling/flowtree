@@ -1,5 +1,5 @@
 // New: basic entry Wait
-import {SchemaWaitConfig, type WaitConfig} from '../Schemas/index.js';
+import {SchemaWaitConfig, type WaitConfig, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
@@ -15,6 +15,11 @@ export class WaitHandler implements EntryHandler<WaitConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaWaitConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'seconds', widget: ConfigWidget.seconds},
+        {path: 'until', widget: ConfigWidget.timestampMs},
+        {path: 'timeout', widget: ConfigWidget.seconds}
+    ];
 
     public outputs(config: WaitConfig): readonly PortDefinition[] {
         return config.event !== undefined && config.timeout !== undefined ?

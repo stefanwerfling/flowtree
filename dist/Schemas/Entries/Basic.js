@@ -33,6 +33,11 @@ export var JoinRest;
     JoinRest["cancel"] = "cancel";
     JoinRest["continue"] = "continue";
 })(JoinRest || (JoinRest = {}));
+export var ConditionMatch;
+(function (ConditionMatch) {
+    ConditionMatch["all"] = "all";
+    ConditionMatch["any"] = "any";
+})(ConditionMatch || (ConditionMatch = {}));
 export const SchemaStartConfig = Vts.object({
     form: Vts.optional(SchemaFormSpec),
     description: Vts.optional(Vts.string({ description: 'Text shown above the start form, plain text' })),
@@ -44,13 +49,36 @@ export const SchemaEndConfig = Vts.object({
 }, {
     description: 'Config of End',
 });
-export const SchemaConditionConfig = Vts.object({
-    field: Vts.string({ description: 'Param path, e.g. order.total' }),
+export const SchemaConditionLeaf = Vts.object({
+    field: Vts.string({ description: 'Param path' }),
     op: Vts.enum(ConditionOperator),
     value: Vts.optional(Vts.unknown()),
+    valueFrom: Vts.optional(Vts.string({ description: 'Param path of the value to compare with (instead of value)' })),
     ignoreCase: Vts.optional(Vts.boolean({ description: 'Compare strings case-insensitive' })),
 }, {
-    description: 'Config of Condition: ports true / false',
+    description: 'Rule inside a rule group: param, operator, value or valueFrom',
+});
+export const SchemaConditionRule = Vts.object({
+    field: Vts.optional(Vts.string({ description: 'Param path' })),
+    op: Vts.optional(Vts.enum(ConditionOperator)),
+    value: Vts.optional(Vts.unknown()),
+    valueFrom: Vts.optional(Vts.string({ description: 'Param path of the value to compare with (instead of value)' })),
+    ignoreCase: Vts.optional(Vts.boolean({ description: 'Compare strings case-insensitive' })),
+    match: Vts.optional(Vts.enum(ConditionMatch)),
+    rules: Vts.optional(Vts.array(SchemaConditionLeaf)),
+}, {
+    description: 'Rule of a Condition: a comparison (field, op) or a group (match, rules)',
+});
+export const SchemaConditionConfig = Vts.object({
+    field: Vts.optional(Vts.string({ description: 'Param path, e.g. order.total' })),
+    op: Vts.optional(Vts.enum(ConditionOperator)),
+    value: Vts.optional(Vts.unknown()),
+    valueFrom: Vts.optional(Vts.string({ description: 'Param path of the value to compare with (instead of value)' })),
+    ignoreCase: Vts.optional(Vts.boolean({ description: 'Compare strings case-insensitive' })),
+    match: Vts.optional(Vts.enum(ConditionMatch)),
+    rules: Vts.optional(Vts.array(SchemaConditionRule)),
+}, {
+    description: 'Config of Condition: ports true / false. Either one comparison (field, op) or rules (match all / any, one level of groups)',
 });
 export const SchemaSwitchCase = Vts.object({
     port: Vts.string({ description: 'Output port' }),

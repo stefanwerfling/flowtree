@@ -1,4 +1,4 @@
-import { JoinMerge, JoinMode, JoinRest, SchemaJoinConfig, ParamType } from '../Schemas/index.js';
+import { JoinMerge, JoinMode, JoinRest, SchemaJoinConfig, ParamType, ConfigWidget } from '../Schemas/index.js';
 import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
@@ -7,6 +7,7 @@ export class JoinHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaJoinConfig;
+    configHints = [{ path: 'timeout', widget: ConfigWidget.milliseconds }];
     static merge(arrived, merge, key) {
         if (arrived.length === 0) {
             return {};

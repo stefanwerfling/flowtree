@@ -279,7 +279,8 @@ declares, or none), `subprocess()` starts the child on the executing node.
 
 ### Basic entries (`src/Handlers/`)
 
-`Start`, `End`, `Condition` (`Equal` port), `Switch` (ports from config cases + `default`), `FieldTo`, `Set`
+`Start`, `End`, `Condition` (one comparison `field`/`op`/`value` or `valueFrom`, or `rules` combined with
+`match` all/any, one level of groups; ports `true`/`false`), `Switch` (ports from config cases + `default`), `FieldTo`, `Set`
 (params mapping, A5), `Split` (array/batchSize → tokens), `Join` (`all`/`any`/`count`, timeout), `Aggregate`,
 `Wait` (time/event), `SubWorkflow`, `UserTask` (human task, see `docs/human-tasks.md`), `NoOp`. The ported
 `Equal`/`FieldTo` keep their format 1 semantics. Helpers: `TextTemplate` (`{{params.a.b}}`, paths only) and

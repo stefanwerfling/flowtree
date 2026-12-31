@@ -1,5 +1,5 @@
 // New: basic entry Join
-import {type JoinArrival, type JoinConfig, JoinMerge, JoinMode, JoinRest, SchemaJoinConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
+import {type JoinArrival, type JoinConfig, JoinMerge, JoinMode, JoinRest, SchemaJoinConfig, type ParamSpec, ParamType, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, JoinDecision, JoinView, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
@@ -18,6 +18,7 @@ export class JoinHandler implements EntryHandler<JoinConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaJoinConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'timeout', widget: ConfigWidget.milliseconds}];
 
     /**
      * Merge arrived params.

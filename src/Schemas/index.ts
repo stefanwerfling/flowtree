@@ -122,6 +122,10 @@ export {
     StartConfig,
     SchemaEndConfig,
     EndConfig,
+    SchemaConditionLeaf,
+    ConditionLeaf,
+    SchemaConditionRule,
+    ConditionRule,
     SchemaConditionConfig,
     ConditionConfig,
     SchemaSwitchCase,
@@ -150,6 +154,7 @@ export {
     JoinMode,
     JoinMerge,
     JoinRest,
+    ConditionMatch,
 } from './Entries/Basic.js';
 export {
     SchemaEqualConfig,

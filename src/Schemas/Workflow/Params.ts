@@ -21,6 +21,12 @@ export enum ConfigWidget {
     'paths' = 'paths',
     'template' = 'template',
     'templateText' = 'templateText',
+    'seconds' = 'seconds',
+    'milliseconds' = 'milliseconds',
+    'timestampMs' = 'timestampMs',
+    'valueMap' = 'valueMap',
+    'copyMap' = 'copyMap',
+    'renameMap' = 'renameMap',
 }
 
 /**

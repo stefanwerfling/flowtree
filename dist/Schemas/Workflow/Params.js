@@ -15,6 +15,12 @@ export var ConfigWidget;
     ConfigWidget["paths"] = "paths";
     ConfigWidget["template"] = "template";
     ConfigWidget["templateText"] = "templateText";
+    ConfigWidget["seconds"] = "seconds";
+    ConfigWidget["milliseconds"] = "milliseconds";
+    ConfigWidget["timestampMs"] = "timestampMs";
+    ConfigWidget["valueMap"] = "valueMap";
+    ConfigWidget["copyMap"] = "copyMap";
+    ConfigWidget["renameMap"] = "renameMap";
 })(ConfigWidget || (ConfigWidget = {}));
 export const SchemaParamSpec = Vts.object({
     path: Vts.string({ description: 'Param path, e.g. order.total' }),

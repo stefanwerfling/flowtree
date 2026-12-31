@@ -1,5 +1,5 @@
 // New: handler of the format 1 entry FieldTo (same semantics as src/Entries/FieldTo.ts)
-import {type FieldToConfig, SchemaFieldToConfig, type ParamSpec} from '../Schemas/index.js';
+import {type FieldToConfig, SchemaFieldToConfig, type ParamSpec, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
@@ -15,6 +15,7 @@ export class FieldToHandler implements EntryHandler<FieldToConfig> {
     public readonly version = 1;
     public readonly category = 'data';
     public readonly configSchema = SchemaFieldToConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'fieldTo', widget: ConfigWidget.renameMap}];
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

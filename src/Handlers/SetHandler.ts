@@ -24,7 +24,12 @@ export class SetHandler implements EntryHandler<SetConfig> {
     public readonly version = 1;
     public readonly category = 'data';
     public readonly configSchema = SchemaSetConfig;
-    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'remove', widget: ConfigWidget.paths}, {path: 'keepOnly', widget: ConfigWidget.paths}];
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'values', widget: ConfigWidget.valueMap},
+        {path: 'copy', widget: ConfigWidget.copyMap},
+        {path: 'remove', widget: ConfigWidget.paths},
+        {path: 'keepOnly', widget: ConfigWidget.paths}
+    ];
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

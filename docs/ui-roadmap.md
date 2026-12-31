@@ -120,3 +120,10 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
   (title, description, users from params, due param), the HttpRequest plugin declares hints and `params()`.
   Deviation: no tabbed "value source" picker yet — fields that take a literal or a param need runtime support for
   references (U3, together with the condition builder).
+- U3 done (2026-12-31): Condition schema `valueFrom` (compare with another param), `match` all/any and `rules` with one
+  level of groups (`ConditionRule`, `ConditionLeaf`, checked in `compile()`); widget hints `seconds`, `milliseconds`,
+  `timestampMs`, `valueMap`, `copyMap`, `renameMap` (Set, FieldTo, Wait, Join). bambooo `DurationInput`,
+  `LiteralInput` (fixed value with type), `KeyValueInput`, `PathPicker.allowNew`; flowtree-node
+  `ConditionConfigForm` (rule builder) and table / duration / date widgets in `ParamWidgets`.
+  Open from U3: Switch cases as a builder, operators by param type, readable summary of the rules, placement and
+  meta as forms, readable field labels in the generated forms (with U4).

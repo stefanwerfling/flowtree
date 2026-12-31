@@ -27,6 +27,10 @@ export declare enum JoinRest {
     'cancel' = "cancel",
     'continue' = "continue"
 }
+export declare enum ConditionMatch {
+    'all' = "all",
+    'any' = "any"
+}
 export declare const SchemaStartConfig: import("vts").ObjectSchema<{
     form: import("vts").OptionalSchema<import("vts").ObjectSchema<{
         fields: import("vts").ArraySchema<import("vts").ObjectSchema<{
@@ -57,11 +61,52 @@ export declare const SchemaEndConfig: import("vts").ObjectSchema<{
     terminate: import("vts").OptionalSchema<import("vts").BooleanSchema>;
 }>;
 export type EndConfig = ExtractSchemaResultType<typeof SchemaEndConfig>;
-export declare const SchemaConditionConfig: import("vts").ObjectSchema<{
+export declare const SchemaConditionLeaf: import("vts").ObjectSchema<{
     field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
     op: import("vts").EnumSchema<ConditionOperator>;
     value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+    valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+}>;
+export type ConditionLeaf = ExtractSchemaResultType<typeof SchemaConditionLeaf>;
+export declare const SchemaConditionRule: import("vts").ObjectSchema<{
+    field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    op: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionOperator>>;
+    value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+    valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+    match: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionMatch>>;
+    rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+        field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+        op: import("vts").EnumSchema<ConditionOperator>;
+        value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+        valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+    }>>>;
+}>;
+export type ConditionRule = ExtractSchemaResultType<typeof SchemaConditionRule>;
+export declare const SchemaConditionConfig: import("vts").ObjectSchema<{
+    field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    op: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionOperator>>;
+    value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+    valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+    match: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionMatch>>;
+    rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+        field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        op: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionOperator>>;
+        value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+        valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        match: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionMatch>>;
+        rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+            field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            op: import("vts").EnumSchema<ConditionOperator>;
+            value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        }>>>;
+    }>>>;
 }>;
 export type ConditionConfig = ExtractSchemaResultType<typeof SchemaConditionConfig>;
 export declare const SchemaSwitchCase: import("vts").ObjectSchema<{

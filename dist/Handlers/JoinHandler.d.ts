@@ -1,4 +1,4 @@
-import { type JoinArrival, type JoinConfig, JoinMerge, JoinMode, JoinRest, type ParamSpec } from '../Schemas/index.js';
+import { type JoinArrival, type JoinConfig, JoinMerge, JoinMode, JoinRest, type ParamSpec, type ConfigFieldHint } from '../Schemas/index.js';
 import type { EntryHandler, JoinDecision, JoinView, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
@@ -14,6 +14,7 @@ export declare class JoinHandler implements EntryHandler<JoinConfig> {
         timeout: import("vts").OptionalSchema<import("vts").NumberSchema>;
         rest: import("vts").OptionalSchema<import("vts").EnumSchema<JoinRest>>;
     }>;
+    readonly configHints: readonly ConfigFieldHint[];
     static merge(arrived: readonly JoinArrival[], merge: JoinMerge, key: string): Params;
     outputs(config: JoinConfig): readonly PortDefinition[];
     params(config: JoinConfig, input: readonly ParamSpec[]): ParamSpec[];

@@ -8,7 +8,12 @@ export class SetHandler {
     version = 1;
     category = 'data';
     configSchema = SchemaSetConfig;
-    configHints = [{ path: 'remove', widget: ConfigWidget.paths }, { path: 'keepOnly', widget: ConfigWidget.paths }];
+    configHints = [
+        { path: 'values', widget: ConfigWidget.valueMap },
+        { path: 'copy', widget: ConfigWidget.copyMap },
+        { path: 'remove', widget: ConfigWidget.paths },
+        { path: 'keepOnly', widget: ConfigWidget.paths }
+    ];
     outputs() {
         return [{ name: Ports.ACTION }];
     }

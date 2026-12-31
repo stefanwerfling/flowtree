@@ -1,4 +1,4 @@
-import { SchemaFieldToConfig } from '../Schemas/index.js';
+import { SchemaFieldToConfig, ConfigWidget } from '../Schemas/index.js';
 import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
@@ -7,6 +7,7 @@ export class FieldToHandler {
     version = 1;
     category = 'data';
     configSchema = SchemaFieldToConfig;
+    configHints = [{ path: 'fieldTo', widget: ConfigWidget.renameMap }];
     outputs() {
         return [{ name: Ports.ACTION }];
     }

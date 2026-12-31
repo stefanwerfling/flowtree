@@ -1,5 +1,14 @@
 // New: basic entry Condition
-import {type ConditionConfig, SchemaConditionConfig, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
+import {
+    type ConditionConfig,
+    type ConditionLeaf,
+    ConditionMatch,
+    type ConditionOperator,
+    type ConditionRule,
+    type ConfigFieldHint,
+    ConfigWidget,
+    SchemaConditionConfig
+} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import type {Params} from '../Runtime/Params.js';
 import {ParamPath} from '../Runtime/ParamPath.js';
@@ -8,7 +17,19 @@ import {Step, type StepResult} from '../Runtime/StepResult.js';
 import {Compare} from './Compare.js';
 
 /**
- * Condition - tests a param (path) with an operator: port true or false.
+ * One comparison: a param, an operator and a value (literal or from another param).
+ */
+type Comparison = {
+    field?: string;
+    op?: ConditionOperator;
+    value?: unknown;
+    valueFrom?: string;
+    ignoreCase?: boolean;
+};
+
+/**
+ * Condition - port true or false. Either one comparison (field, op, value or valueFrom) or rules combined with
+ * match all / any; a rule is a comparison or a group of comparisons (one level, like the query builder of format 1).
  */
 export class ConditionHandler implements EntryHandler<ConditionConfig> {
 
@@ -16,14 +37,97 @@ export class ConditionHandler implements EntryHandler<ConditionConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaConditionConfig;
-    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'field', widget: ConfigWidget.path}];
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'field', widget: ConfigWidget.path},
+        {path: 'valueFrom', widget: ConfigWidget.path}
+    ];
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.TRUE}, {name: Ports.FALSE}];
     }
 
+    /**
+     * Check that every comparison is complete and the paths parse.
+     * @param {ConditionConfig} config
+     * @returns {ConditionConfig}
+     */
+    public compile(config: ConditionConfig): ConditionConfig {
+        const issues: string[] = [];
+        const check = (c: Comparison, at: string): void => {
+            if (c.field === undefined || c.field === '' || c.op === undefined) {
+                issues.push(`${at}field and op are required`);
+                return;
+            }
+
+            for (const path of [c.field, c.valueFrom]) {
+                if (path !== undefined) {
+                    try {
+                        ParamPath.parse(path);
+                    } catch (e) {
+                        issues.push(`${at}${e instanceof Error ? e.message : String(e)}`);
+                    }
+                }
+            }
+        };
+
+        if (config.rules === undefined) {
+            check(config, '');
+        } else if (config.rules.length === 0) {
+            issues.push('rules: at least one rule is required');
+        } else {
+            config.rules.forEach((rule: ConditionRule, i: number): void => {
+                if (rule.rules === undefined) {
+                    check(rule, `rules[${i}]: `);
+                } else if (rule.rules.length === 0) {
+                    issues.push(`rules[${i}]: a group needs at least one rule`);
+                } else {
+                    rule.rules.forEach((leaf: ConditionLeaf, j: number): void => {
+                        check(leaf, `rules[${i}].rules[${j}]: `);
+                    });
+                }
+            });
+        }
+
+        if (issues.length > 0) {
+            throw new Error(issues.join('; '));
+        }
+
+        return config;
+    }
+
+    /**
+     * Test one comparison.
+     * @param {Params} params
+     * @param {Comparison} c
+     * @returns {boolean}
+     */
+    public static test(params: Params, c: Comparison): boolean {
+        if (c.field === undefined || c.op === undefined) {
+            return false;
+        }
+
+        const expected = c.valueFrom === undefined ? c.value : ParamPath.get(params, c.valueFrom);
+
+        return Compare.test(c.op, ParamPath.get(params, c.field), expected, c.ignoreCase === true);
+    }
+
+    /**
+     * Combine rules (all: every rule, any: at least one).
+     * @param {Params} params
+     * @param {ConditionMatch|undefined} match
+     * @param {readonly (ConditionRule|ConditionLeaf)[]} rules
+     * @returns {boolean}
+     */
+    public static group(params: Params, match: ConditionMatch | undefined, rules: readonly (ConditionRule | ConditionLeaf)[]): boolean {
+        const one = (rule: ConditionRule | ConditionLeaf): boolean => 'rules' in rule && rule.rules !== undefined ?
+            ConditionHandler.group(params, rule.match, rule.rules) :
+            ConditionHandler.test(params, rule);
+
+        return match === ConditionMatch.any ? rules.some(one) : rules.every(one);
+    }
+
     public run(_ctx: RunContext, params: Params, config: ConditionConfig): StepResult {
-        const ok = Compare.test(config.op, ParamPath.get(params, config.field), config.value, config.ignoreCase === true);
+        const ok = config.rules === undefined ? ConditionHandler.test(params, config) : ConditionHandler.group(params, config.match, config.rules);
 
         return Step.next(ok ? Ports.TRUE : Ports.FALSE, params);
     }

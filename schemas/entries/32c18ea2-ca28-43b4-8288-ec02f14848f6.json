@@ -64,7 +64,7 @@
     {
       "unid": "548bf9d4-75a7-45c3-86ca-7676eaa73889",
       "name": "ConditionConfig",
-      "description": "Config of Condition: ports true / false",
+      "description": "Config of Condition: ports true / false. Either one comparison (field, op) or rules (match all / any, one level of groups)",
       "extend": {
         "type": "object"
       },
@@ -78,7 +78,7 @@
           "name": "field",
           "type": {
             "type": "string",
-            "optional": false,
+            "optional": true,
             "array": false,
             "types": []
           },
@@ -89,7 +89,7 @@
           "name": "op",
           "type": {
             "type": "e239307f-fc61-43c2-a3d2-282c067e4bf6",
-            "optional": false,
+            "optional": true,
             "array": false,
             "types": []
           },
@@ -107,6 +107,17 @@
           "description": "Value to compare with (array for in)"
         },
         {
+          "unid": "9f43ab73-1cf2-4445-af51-2f22e4620597",
+          "name": "valueFrom",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the value to compare with (instead of value)"
+        },
+        {
           "unid": "b3a64365-46db-4aa0-a949-dce7040c8351",
           "name": "ignoreCase",
           "type": {
@@ -116,6 +127,28 @@
             "types": []
           },
           "description": "Compare strings case-insensitive"
+        },
+        {
+          "unid": "593723c7-794d-4941-b8cf-f1d4613f38b2",
+          "name": "match",
+          "type": {
+            "type": "7448c47c-e042-4b7c-a8bd-a277e4b5e34c",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "How the rules combine, default all"
+        },
+        {
+          "unid": "2ba3a55a-1ced-437e-8bb1-a1962a240444",
+          "name": "rules",
+          "type": {
+            "type": "67385b3f-c1fd-4681-a43c-19d5d09aeb1d",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Rules (instead of field / op)"
         }
       ]
     },
@@ -756,6 +789,166 @@
           "description": "Claim required with several candidates, default true"
         }
       ]
+    },
+    {
+      "unid": "494a9984-63cd-48f2-89a3-18c5c6b1096e",
+      "name": "ConditionLeaf",
+      "description": "Rule inside a rule group: param, operator, value or valueFrom",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 1000
+      },
+      "fields": [
+        {
+          "unid": "8c9ce2af-0dcd-4db9-b404-56fc562bd5ff",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path"
+        },
+        {
+          "unid": "f0ba9b9f-f44e-467d-a056-443b36abb4b0",
+          "name": "op",
+          "type": {
+            "type": "e239307f-fc61-43c2-a3d2-282c067e4bf6",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Operator"
+        },
+        {
+          "unid": "05163090-5f17-47e4-8032-202eea36de4f",
+          "name": "value",
+          "type": {
+            "type": "unknown",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Value to compare with"
+        },
+        {
+          "unid": "4cb7e49f-f4a4-42cd-8586-4973856b97b2",
+          "name": "valueFrom",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the value to compare with (instead of value)"
+        },
+        {
+          "unid": "08509ddf-7c92-4fc7-89e1-cd5af688239e",
+          "name": "ignoreCase",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Compare strings case-insensitive"
+        }
+      ]
+    },
+    {
+      "unid": "67385b3f-c1fd-4681-a43c-19d5d09aeb1d",
+      "name": "ConditionRule",
+      "description": "Rule of a Condition: a comparison (field, op) or a group (match, rules)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 800,
+        "y": 1000
+      },
+      "fields": [
+        {
+          "unid": "23f018c8-6dda-41c3-9683-ddf82a97ef38",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path"
+        },
+        {
+          "unid": "1ad33345-5ccb-4d42-ab07-138a35319178",
+          "name": "op",
+          "type": {
+            "type": "e239307f-fc61-43c2-a3d2-282c067e4bf6",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Operator"
+        },
+        {
+          "unid": "155a2e7a-dba0-4c41-a30b-df7511c407e4",
+          "name": "value",
+          "type": {
+            "type": "unknown",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Value to compare with"
+        },
+        {
+          "unid": "75649af0-8465-40f3-91a9-c3c983c7becf",
+          "name": "valueFrom",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the value to compare with (instead of value)"
+        },
+        {
+          "unid": "9c85d2bd-71fc-4d58-862c-6d7aedd5cb2d",
+          "name": "ignoreCase",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Compare strings case-insensitive"
+        },
+        {
+          "unid": "79467585-0c3e-40e4-8b67-8c34a6813b91",
+          "name": "match",
+          "type": {
+            "type": "7448c47c-e042-4b7c-a8bd-a277e4b5e34c",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Group: how its rules combine, default all"
+        },
+        {
+          "unid": "f327a3fc-184f-4484-807b-d8fd23600fd5",
+          "name": "rules",
+          "type": {
+            "type": "494a9984-63cd-48f2-89a3-18c5c6b1096e",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Group: its rules"
+        }
+      ]
     }
   ],
   "enums": [
@@ -895,6 +1088,27 @@
           "unid": "966cbc42-6cc4-43f5-9817-345e4d198b4f",
           "name": "continue",
           "value": "continue"
+        }
+      ]
+    },
+    {
+      "unid": "7448c47c-e042-4b7c-a8bd-a277e4b5e34c",
+      "name": "ConditionMatch",
+      "description": "How the rules of a group combine: all (and) or any (or)",
+      "pos": {
+        "x": 40,
+        "y": 1000
+      },
+      "values": [
+        {
+          "unid": "dee387ad-1501-45a8-a369-809868f8a8f4",
+          "name": "all",
+          "value": "all"
+        },
+        {
+          "unid": "4e1ca42b-d5bb-43f5-9843-ad1563c27927",
+          "name": "any",
+          "value": "any"
         }
       ]
     }
