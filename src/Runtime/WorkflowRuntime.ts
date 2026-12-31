@@ -1524,6 +1524,23 @@ export class WorkflowRuntime {
             create.start = options.start;
         }
 
+        const loader = this._options.loadWorkflow;
+
+        if (!r.sync && loader !== undefined && this._loaded(workflow, options.version) === null) {
+            return loader(workflow, options.version).then(async(): Promise<ProcessState> => this._spawnChild(r, workflow, create));
+        }
+
+        return this._spawnChild(r, workflow, create);
+    }
+
+    /**
+     * Create and run a child process.
+     * @param {RunState} r
+     * @param {string} workflow
+     * @param {CreateOptions} create
+     * @returns {ProcessState|Promise<ProcessState>}
+     */
+    protected _spawnChild(r: RunState, workflow: string, create: CreateOptions): ProcessState | Promise<ProcessState> {
         const child = this.create(workflow, create);
 
         if (r.sync) {

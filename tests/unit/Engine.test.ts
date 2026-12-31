@@ -105,6 +105,30 @@ describe('ProcessEngine', () => {
         expect(done?.result).toEqual({order: 1, approval: {order: 1, ok: true}});
     });
 
+    it('loads the workflow of a sub-process from the store (after a restart)', async() => {
+        const {engine: e, queue, store} = engine();
+
+        // stored by another engine instance, not loaded in this runtime
+        await store.saveDefinition(approval);
+        await e.deploy(new Wf('parent').entry('s', 'Start').entry('sub', 'SubWorkflow', {workflow: 'approval'}).entry('e', 'End')
+        .chain('s', 'sub', 'e').build());
+        await e.listen();
+
+        const parent = await e.start('parent');
+
+        await queue.idle();
+
+        const children = [];
+
+        for await (const child of store.find({parentId: parent.id})) {
+            children.push(child);
+        }
+
+        expect(children).toHaveLength(1);
+        expect(children[0].status).toBe(ProcessStatus.waiting);
+        expect((await e.get(parent.id))?.status).toBe(ProcessStatus.waiting);
+    });
+
     it('fails the waiting parent step when the child is cancelled', async() => {
         const {engine: e, queue, store} = engine();
 

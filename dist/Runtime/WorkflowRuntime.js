@@ -943,6 +943,13 @@ export class WorkflowRuntime {
         if (options.start !== undefined) {
             create.start = options.start;
         }
+        const loader = this._options.loadWorkflow;
+        if (!r.sync && loader !== undefined && this._loaded(workflow, options.version) === null) {
+            return loader(workflow, options.version).then(async () => this._spawnChild(r, workflow, create));
+        }
+        return this._spawnChild(r, workflow, create);
+    }
+    _spawnChild(r, workflow, create) {
         const child = this.create(workflow, create);
         if (r.sync) {
             this.runSync(child, undefined, this._childOptions(r));

@@ -91,6 +91,12 @@ export type RuntimeOptions = {
      * Without a ProcessStore (step 4) this is the only way to keep the child state.
      */
     onSpawn?: (child: ProcessState, parent: ProcessState) => void;
+
+    /**
+     * Load a workflow that is not loaded yet before a sub-process of it starts (async runs only; the ProcessEngine
+     * loads it from its store).
+     */
+    loadWorkflow?: (id: string, version?: number) => Promise<void>;
 };
 
 /**

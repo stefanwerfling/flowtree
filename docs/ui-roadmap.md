@@ -143,3 +143,10 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
   branches, result, global, meta as bambooo `ValueTable` with the start form labels, JSON on demand) / Log (trace) /
   Technical (ids, hash, revision, counters, joins, tokens). Open from U5: input / output preview in the workflow
   editor (needs a chosen run), progress without run data shows nothing.
+- U6 done (2026-12-31): process list with several lines per cell (workflow, where each branch is, first error, short
+  id; status with progress by entries reached; who is responsible for the open tasks; start and duration, due time),
+  only top-level processes unless filtered, child processes expandable in place, a click on the row opens the process,
+  filters in the header (status buttons, workflow, id; stop reason and entry under "More filters"). Workflow list:
+  description, active and failed processes (links into the filtered process list), last run, start button, row click
+  opens the editor. Summary columns of the process table (began, ended, run time, reached, error) are filled on save,
+  rows saved before show no progress until their next save.

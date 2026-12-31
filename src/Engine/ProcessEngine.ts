@@ -93,6 +93,7 @@ export class ProcessEngine {
         this.runtime = new WorkflowRuntime({
             ...options.runtime,
             persistentChildren: true,
+            loadWorkflow: async(id: string, version?: number): Promise<void> => this._ensureLoaded(id, version),
             onSpawn: (child: ProcessState): void => {
                 const key = child.rootId ?? child.id;
                 const list = this._spawned.get(key) ?? [];

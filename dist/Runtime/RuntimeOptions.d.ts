@@ -23,6 +23,7 @@ export type RuntimeOptions = {
     remoteGraceMs?: number;
     persistentChildren?: boolean;
     onSpawn?: (child: ProcessState, parent: ProcessState) => void;
+    loadWorkflow?: (id: string, version?: number) => Promise<void>;
 };
 export type RunOptions = {
     signal?: AbortSignal;

@@ -37,7 +37,8 @@ All new files live in `src/Schemas/` (generated), `src/Model/`, `src/Runtime/`, 
   (`HASH_MISMATCH`).
 - **Sub-processes / cross-workflow edges**: run in the same `run()` call; `RuntimeOptions.onSpawn(child, parent)` gets
   the child states. Without `persistentChildren` (set by the `ProcessEngine`, step 4) `SubWorkflow` throws if the
-  child does not end.
+  child does not end. `RuntimeOptions.loadWorkflow(id, version)` loads a child workflow that is not loaded yet
+  (async runs; the `ProcessEngine` loads it from its store, so sub-processes work after a restart).
 - **Performance**: targets of §11 met (2026-12-30), `npm run build && npm run bench`.
 - **Open**: `registerHandler` for the format 1 layer (Q2), join-without-split analysis (only a
   warning for joins with fewer than two incoming edges).
