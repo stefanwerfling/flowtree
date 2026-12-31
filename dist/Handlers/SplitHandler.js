@@ -1,4 +1,4 @@
-import { SchemaSplitConfig, ParamType } from '../Schemas/index.js';
+import { SchemaSplitConfig, ParamType, ConfigWidget } from '../Schemas/index.js';
 import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
@@ -8,6 +8,7 @@ export class SplitHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaSplitConfig;
+    configHints = [{ path: 'field', widget: ConfigWidget.path }];
     outputs() {
         return [{ name: Ports.ITEM }, { name: Ports.EMPTY }];
     }

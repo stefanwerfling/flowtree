@@ -1,6 +1,6 @@
 import type { Schema } from 'vts';
 import type { Logger } from '../Core/Logger/Logger.js';
-import type { JoinArrival, ParamSpec, ProcessState, ScopeFrame, TokenWait } from '../Schemas/index.js';
+import type { ConfigFieldHint, JoinArrival, ParamSpec, ProcessState, ScopeFrame, TokenWait } from '../Schemas/index.js';
 import type { CredentialAccess } from '../Spi/CredentialProvider.js';
 import type { Params } from './Params.js';
 import type { StepResult } from './StepResult.js';
@@ -78,6 +78,7 @@ export type EntryHandler<C = Record<string, unknown>> = {
     readonly ownerOnly?: boolean;
     readonly configSchema?: Schema<C>;
     readonly credentials?: readonly HandlerCredential[];
+    readonly configHints?: readonly ConfigFieldHint[];
     inputs?(config: C): readonly PortDefinition[];
     outputs(config: C): readonly PortDefinition[];
     params?(config: C, input: readonly ParamSpec[], port: string): readonly ParamSpec[];

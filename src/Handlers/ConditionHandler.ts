@@ -1,5 +1,5 @@
 // New: basic entry Condition
-import {type ConditionConfig, SchemaConditionConfig} from '../Schemas/index.js';
+import {type ConditionConfig, SchemaConditionConfig, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import type {Params} from '../Runtime/Params.js';
 import {ParamPath} from '../Runtime/ParamPath.js';
@@ -16,6 +16,7 @@ export class ConditionHandler implements EntryHandler<ConditionConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaConditionConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'field', widget: ConfigWidget.path}];
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.TRUE}, {name: Ports.FALSE}];

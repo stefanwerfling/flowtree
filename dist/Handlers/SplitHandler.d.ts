@@ -1,4 +1,4 @@
-import { type SplitConfig, type ParamSpec } from '../Schemas/index.js';
+import { type SplitConfig, type ParamSpec, type ConfigFieldHint } from '../Schemas/index.js';
 import type { EntryHandler, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
@@ -11,6 +11,7 @@ export declare class SplitHandler implements EntryHandler<SplitConfig> {
         as: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         batchSize: import("vts").OptionalSchema<import("vts").NumberSchema>;
     }>;
+    readonly configHints: readonly ConfigFieldHint[];
     outputs(): readonly PortDefinition[];
     params(config: SplitConfig, input: readonly ParamSpec[], port: string): ParamSpec[];
     compile(config: SplitConfig): SplitConfig;

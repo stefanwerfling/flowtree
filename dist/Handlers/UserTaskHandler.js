@@ -1,5 +1,5 @@
 import { FormValidator } from '../Model/FormValidator.js';
-import { SchemaUserTaskConfig, TaskPriority, ParamType } from '../Schemas/index.js';
+import { SchemaUserTaskConfig, TaskPriority, ParamType, ConfigWidget } from '../Schemas/index.js';
 import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
@@ -15,6 +15,11 @@ export class UserTaskHandler {
     category = 'human';
     description = 'A person approves, fills in a form or confirms; continues on the chosen outcome';
     configSchema = SchemaUserTaskConfig;
+    configHints = [
+        { path: 'title', widget: ConfigWidget.template },
+        { path: 'description', widget: ConfigWidget.templateText },
+        { path: 'assignees.expression', widget: ConfigWidget.template }
+    ];
     ownerOnly = true;
     static outcomes(config) {
         return config.outcomes === undefined || config.outcomes.length === 0 ? UserTaskHandler.DEFAULT_OUTCOMES : config.outcomes;

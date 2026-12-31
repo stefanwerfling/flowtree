@@ -79,6 +79,42 @@
           "description": "Not set on every path to the entry"
         }
       ]
+    },
+    {
+      "unid": "dca2b56e-c077-4640-a557-af9688d1cc87",
+      "name": "ConfigFieldHint",
+      "description": "UI hint of a config field of an entry type (value pickers instead of free text)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 420,
+        "y": 320
+      },
+      "fields": [
+        {
+          "unid": "4d3f650d-a07c-4523-b083-c55f04c76b4f",
+          "name": "path",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Config path, e.g. field or due.at"
+        },
+        {
+          "unid": "87c14d07-ea94-47b6-bf6f-b404f04db0ff",
+          "name": "widget",
+          "type": {
+            "type": "d3dc46af-672e-474a-8a38-de3599b8e0c5",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Widget"
+        }
+      ]
     }
   ],
   "enums": [
@@ -125,6 +161,37 @@
           "unid": "f388ac95-c220-4704-95fd-34ac877d292b",
           "name": "unknown",
           "value": "unknown"
+        }
+      ]
+    },
+    {
+      "unid": "d3dc46af-672e-474a-8a38-de3599b8e0c5",
+      "name": "ConfigWidget",
+      "description": "Input widget of a config field: path = one param path, paths = list of param paths, template = one-line text with {{params.x}} placeholders, templateText = multi-line text with placeholders",
+      "pos": {
+        "x": 40,
+        "y": 320
+      },
+      "values": [
+        {
+          "unid": "917969f3-852e-4eca-a28f-7dd30b7292a5",
+          "name": "path",
+          "value": "path"
+        },
+        {
+          "unid": "cded85f7-aa62-4b6f-8e22-ee3303b46eb1",
+          "name": "paths",
+          "value": "paths"
+        },
+        {
+          "unid": "377973d2-45bb-4407-8aab-54a9863c85f3",
+          "name": "template",
+          "value": "template"
+        },
+        {
+          "unid": "6af8c35b-2959-4bdf-a91e-518651445503",
+          "name": "templateText",
+          "value": "templateText"
         }
       ]
     }

@@ -6,7 +6,7 @@ import {type FormSpec,
     type TaskInfo,
     type TaskOutcome,
     TaskPriority,
-    type UserTaskConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
+    type UserTaskConfig, type ParamSpec, ParamType, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
@@ -51,6 +51,11 @@ export class UserTaskHandler implements EntryHandler<UserTaskConfig> {
     public readonly category = 'human';
     public readonly description = 'A person approves, fills in a form or confirms; continues on the chosen outcome';
     public readonly configSchema = SchemaUserTaskConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'title', widget: ConfigWidget.template},
+        {path: 'description', widget: ConfigWidget.templateText},
+        {path: 'assignees.expression', widget: ConfigWidget.template}
+    ];
     public readonly ownerOnly = true;
 
     /**

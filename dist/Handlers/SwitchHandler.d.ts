@@ -1,4 +1,4 @@
-import { type SwitchConfig } from '../Schemas/index.js';
+import { type SwitchConfig, type ConfigFieldHint } from '../Schemas/index.js';
 import type { EntryHandler, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
@@ -14,6 +14,7 @@ export declare class SwitchHandler implements EntryHandler<SwitchConfig> {
         }>>;
         ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
     }>;
+    readonly configHints: readonly ConfigFieldHint[];
     outputs(config: SwitchConfig): readonly PortDefinition[];
     run(_ctx: RunContext, params: Params, config: SwitchConfig): StepResult;
 }

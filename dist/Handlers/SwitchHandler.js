@@ -1,4 +1,4 @@
-import { SchemaSwitchConfig } from '../Schemas/index.js';
+import { SchemaSwitchConfig, ConfigWidget } from '../Schemas/index.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
@@ -8,6 +8,7 @@ export class SwitchHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaSwitchConfig;
+    configHints = [{ path: 'field', widget: ConfigWidget.path }];
     outputs(config) {
         return [...config.cases.map((c) => ({ name: c.port })), { name: Ports.DEFAULT }];
     }

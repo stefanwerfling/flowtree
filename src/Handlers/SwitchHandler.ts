@@ -1,5 +1,5 @@
 // New: basic entry Switch
-import {SchemaSwitchConfig, type SwitchCase, type SwitchConfig} from '../Schemas/index.js';
+import {SchemaSwitchConfig, type SwitchCase, type SwitchConfig, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import type {Params} from '../Runtime/Params.js';
 import {ParamPath} from '../Runtime/ParamPath.js';
@@ -16,6 +16,7 @@ export class SwitchHandler implements EntryHandler<SwitchConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaSwitchConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'field', widget: ConfigWidget.path}];
 
     public outputs(config: SwitchConfig): readonly PortDefinition[] {
         return [...config.cases.map((c: SwitchCase): PortDefinition => ({name: c.port})), {name: Ports.DEFAULT}];

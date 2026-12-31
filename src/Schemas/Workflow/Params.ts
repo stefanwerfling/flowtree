@@ -14,6 +14,16 @@ export enum ParamType {
 }
 
 /**
+ * Enum ConfigWidget
+ */
+export enum ConfigWidget {
+    'path' = 'path',
+    'paths' = 'paths',
+    'template' = 'template',
+    'templateText' = 'templateText',
+}
+
+/**
  * Schema of ParamSpec
  * A param known at design time (output of an entry, start or task form)
  */
@@ -32,3 +42,19 @@ export const SchemaParamSpec = Vts.object({
  * Type of schema ParamSpec
  */
 export type ParamSpec = ExtractSchemaResultType<typeof SchemaParamSpec>;
+
+/**
+ * Schema of ConfigFieldHint
+ * UI hint of a config field of an entry type (value pickers instead of free text)
+ */
+export const SchemaConfigFieldHint = Vts.object({
+    path: Vts.string({description: 'Config path, e.g. field or due.at'}),
+    widget: Vts.enum(ConfigWidget),
+}, {
+    description: 'UI hint of a config field of an entry type (value pickers instead of free text)',
+});
+
+/**
+ * Type of schema ConfigFieldHint
+ */
+export type ConfigFieldHint = ExtractSchemaResultType<typeof SchemaConfigFieldHint>;

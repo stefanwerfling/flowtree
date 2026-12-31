@@ -1,5 +1,5 @@
 // New: basic entry Aggregate
-import {type AggregateConfig, type JoinArrival, SchemaAggregateConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
+import {type AggregateConfig, type JoinArrival, SchemaAggregateConfig, type ParamSpec, ParamType, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, JoinDecision, JoinView, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
@@ -17,6 +17,7 @@ export class AggregateHandler implements EntryHandler<AggregateConfig> {
     public readonly version = 1;
     public readonly category = 'data';
     public readonly configSchema = SchemaAggregateConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'field', widget: ConfigWidget.path}];
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

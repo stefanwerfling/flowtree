@@ -60,7 +60,10 @@ export {
 export {
     SchemaParamSpec,
     ParamSpec,
+    SchemaConfigFieldHint,
+    ConfigFieldHint,
     ParamType,
+    ConfigWidget,
 } from './Workflow/Params.js';
 export {
     SchemaEntryParamV1,

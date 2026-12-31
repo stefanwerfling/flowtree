@@ -1,5 +1,5 @@
 // New: basic entry Split
-import {SchemaSplitConfig, type SplitConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
+import {SchemaSplitConfig, type SplitConfig, type ParamSpec, ParamType, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
@@ -17,6 +17,7 @@ export class SplitHandler implements EntryHandler<SplitConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaSplitConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'field', widget: ConfigWidget.path}];
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ITEM}, {name: Ports.EMPTY}];

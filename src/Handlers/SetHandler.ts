@@ -1,5 +1,5 @@
 // New: basic entry Set (params mapping, A5)
-import {SchemaSetConfig, type SetConfig, type ParamSpec} from '../Schemas/index.js';
+import {SchemaSetConfig, type SetConfig, type ParamSpec, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
@@ -24,6 +24,7 @@ export class SetHandler implements EntryHandler<SetConfig> {
     public readonly version = 1;
     public readonly category = 'data';
     public readonly configSchema = SchemaSetConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'remove', widget: ConfigWidget.paths}, {path: 'keepOnly', widget: ConfigWidget.paths}];
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

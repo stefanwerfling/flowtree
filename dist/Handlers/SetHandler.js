@@ -1,4 +1,4 @@
-import { SchemaSetConfig } from '../Schemas/index.js';
+import { SchemaSetConfig, ConfigWidget } from '../Schemas/index.js';
 import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
@@ -8,6 +8,7 @@ export class SetHandler {
     version = 1;
     category = 'data';
     configSchema = SchemaSetConfig;
+    configHints = [{ path: 'remove', widget: ConfigWidget.paths }, { path: 'keepOnly', widget: ConfigWidget.paths }];
     outputs() {
         return [{ name: Ports.ACTION }];
     }

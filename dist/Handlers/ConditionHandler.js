@@ -1,4 +1,4 @@
-import { SchemaConditionConfig } from '../Schemas/index.js';
+import { SchemaConditionConfig, ConfigWidget } from '../Schemas/index.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
@@ -8,6 +8,7 @@ export class ConditionHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaConditionConfig;
+    configHints = [{ path: 'field', widget: ConfigWidget.path }];
     outputs() {
         return [{ name: Ports.TRUE }, { name: Ports.FALSE }];
     }

@@ -9,6 +9,13 @@ export var ParamType;
     ParamType["array"] = "array";
     ParamType["unknown"] = "unknown";
 })(ParamType || (ParamType = {}));
+export var ConfigWidget;
+(function (ConfigWidget) {
+    ConfigWidget["path"] = "path";
+    ConfigWidget["paths"] = "paths";
+    ConfigWidget["template"] = "template";
+    ConfigWidget["templateText"] = "templateText";
+})(ConfigWidget || (ConfigWidget = {}));
 export const SchemaParamSpec = Vts.object({
     path: Vts.string({ description: 'Param path, e.g. order.total' }),
     type: Vts.enum(ParamType),
@@ -18,5 +25,11 @@ export const SchemaParamSpec = Vts.object({
     partial: Vts.optional(Vts.boolean({ description: 'Not set on every path to the entry' })),
 }, {
     description: 'A param known at design time (output of an entry, start or task form)',
+});
+export const SchemaConfigFieldHint = Vts.object({
+    path: Vts.string({ description: 'Config path, e.g. field or due.at' }),
+    widget: Vts.enum(ConfigWidget),
+}, {
+    description: 'UI hint of a config field of an entry type (value pickers instead of free text)',
 });
 //# sourceMappingURL=Params.js.map

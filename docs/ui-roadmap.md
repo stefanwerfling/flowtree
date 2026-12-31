@@ -113,3 +113,10 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
   `POST workflow/params` and the entry dialog tab "Available values" (tree with type, label, source, "not always
   set", search, click copies `{{params.path}}`). Open: entries of isolated plugins pass params on unchanged (the
   handler runs in a worker; `params()` would need a worker call or a manifest declaration).
+- U2 done (2026-12-31): schema `ConfigFieldHint` / `ConfigWidget` (path, paths, template, templateText) and
+  `EntryHandler.configHints` (Condition, Switch, Split, Aggregate: field; Set: remove, keepOnly; UserTask: title,
+  description, assignees.expression); bambooo `PathPicker`, `PathListInput`, `TemplateInput` (chips) and
+  `VtsSchemaForm.fieldFactory`; flowtree-node `ParamWidgets` maps the hints, the UserTask form uses the widgets
+  (title, description, users from params, due param), the HttpRequest plugin declares hints and `params()`.
+  Deviation: no tabbed "value source" picker yet — fields that take a literal or a param need runtime support for
+  references (U3, together with the condition builder).

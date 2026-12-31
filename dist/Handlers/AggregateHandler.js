@@ -1,4 +1,4 @@
-import { SchemaAggregateConfig, ParamType } from '../Schemas/index.js';
+import { SchemaAggregateConfig, ParamType, ConfigWidget } from '../Schemas/index.js';
 import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
@@ -8,6 +8,7 @@ export class AggregateHandler {
     version = 1;
     category = 'data';
     configSchema = SchemaAggregateConfig;
+    configHints = [{ path: 'field', widget: ConfigWidget.path }];
     outputs() {
         return [{ name: Ports.ACTION }];
     }

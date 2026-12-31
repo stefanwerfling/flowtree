@@ -124,3 +124,20 @@ describe('WorkflowParams', () => {
         expect(Object.keys(flow.get('t')?.outputs ?? {})).toEqual(['done']);
     });
 });
+describe('configHints', () => {
+    it('point to fields of the config schema', () => {
+        type Desc = {type?: string; items?: Record<string, Desc>;};
+
+        for (const handler of testRegistry().list()) {
+            for (const hint of handler.configHints ?? []) {
+                let desc = handler.configSchema?.describe() as Desc | undefined;
+
+                for (const key of hint.path.split('.')) {
+                    desc = desc?.items?.[key];
+                }
+
+                expect(desc, `${handler.type}: ${hint.path}`).toBeDefined();
+            }
+        }
+    });
+});

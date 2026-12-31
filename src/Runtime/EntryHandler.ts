@@ -1,7 +1,7 @@
 // New: handler API of the token runtime (behaviour behind an entry type)
 import type {Schema} from 'vts';
 import type {Logger} from '../Core/Logger/Logger.js';
-import type {JoinArrival, ParamSpec, ProcessState, ScopeFrame, TokenWait} from '../Schemas/index.js';
+import type {ConfigFieldHint, JoinArrival, ParamSpec, ProcessState, ScopeFrame, TokenWait} from '../Schemas/index.js';
 import type {CredentialAccess} from '../Spi/CredentialProvider.js';
 import type {Params} from './Params.js';
 import type {StepResult} from './StepResult.js';
@@ -199,6 +199,12 @@ export type EntryHandler<C = Record<string, unknown>> = {
      */
     readonly configSchema?: Schema<C>;
     readonly credentials?: readonly HandlerCredential[];
+
+    /**
+     * UI hints of config fields (param path pickers, placeholder text): forms are generated from `configSchema`, the
+     * hints choose better widgets than free text for some fields.
+     */
+    readonly configHints?: readonly ConfigFieldHint[];
 
     /**
      * Input ports, default [in].

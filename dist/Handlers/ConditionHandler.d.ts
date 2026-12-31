@@ -1,4 +1,4 @@
-import { type ConditionConfig } from '../Schemas/index.js';
+import { type ConditionConfig, type ConfigFieldHint } from '../Schemas/index.js';
 import type { EntryHandler, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
@@ -12,6 +12,7 @@ export declare class ConditionHandler implements EntryHandler<ConditionConfig> {
         value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
         ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
     }>;
+    readonly configHints: readonly ConfigFieldHint[];
     outputs(): readonly PortDefinition[];
     run(_ctx: RunContext, params: Params, config: ConditionConfig): StepResult;
 }
