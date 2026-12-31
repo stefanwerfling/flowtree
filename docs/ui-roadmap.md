@@ -156,3 +156,7 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
   (`workflow/sample`, needs process_read); "New workflow" starts from a template (blank, approval, process a list,
   wait for an event). `EntryHandler.split` silences the join warning after a split. Still open: Switch rule builder,
   readable enum names, isolated plugin hints / docs, German entry docs.
+- After U7 (2026-12-31): Switch cases with an operator, another value (valueFrom) or rules of their own (`SwitchCase.op`,
+  `valueFrom`, `match`, `rules`; `field` optional), case builder in the node UI; readable names of enum choices in the
+  generated config forms. Still open: isolated plugin hints / docs, German entry docs, input / output preview in the
+  editor.

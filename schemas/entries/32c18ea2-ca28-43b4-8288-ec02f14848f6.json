@@ -155,7 +155,7 @@
     {
       "unid": "defa7257-430a-48b3-841d-e3e193af5eda",
       "name": "SwitchCase",
-      "description": "Case of a Switch",
+      "description": "Case of a Switch: the field compared with op (default equal) and value / valueFrom, or own rules (match, rules)",
       "extend": {
         "type": "object"
       },
@@ -180,18 +180,62 @@
           "name": "value",
           "type": {
             "type": "unknown",
-            "optional": false,
+            "optional": true,
             "array": false,
             "types": []
           },
-          "description": "Value"
+          "description": "Value to compare with"
+        },
+        {
+          "unid": "b5843024-a20b-47bc-b647-6220a4b558c4",
+          "name": "op",
+          "type": {
+            "type": "e239307f-fc61-43c2-a3d2-282c067e4bf6",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Operator, default eq"
+        },
+        {
+          "unid": "2178ebe1-89f1-446b-80a8-022a260e26f0",
+          "name": "valueFrom",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the value to compare with (instead of value)"
+        },
+        {
+          "unid": "b3772a25-9285-4ae4-8c83-6d92b3d95de4",
+          "name": "match",
+          "type": {
+            "type": "7448c47c-e042-4b7c-a8bd-a277e4b5e34c",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Own rules: how they combine, default all"
+        },
+        {
+          "unid": "94f52235-2539-4c9e-9039-b15fa9783d24",
+          "name": "rules",
+          "type": {
+            "type": "67385b3f-c1fd-4681-a43c-19d5d09aeb1d",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Own rules of the case (instead of the field of the Switch)"
         }
       ]
     },
     {
       "unid": "131ec369-39ee-4ece-9a4a-2bea821bfd68",
       "name": "SwitchConfig",
-      "description": "Config of Switch: one port per case + default",
+      "description": "Config of Switch: one port per case + default, the first matching case wins",
       "extend": {
         "type": "object"
       },
@@ -205,11 +249,11 @@
           "name": "field",
           "type": {
             "type": "string",
-            "optional": false,
+            "optional": true,
             "array": false,
             "types": []
           },
-          "description": "Param path"
+          "description": "Param path compared by the cases without own rules"
         },
         {
           "unid": "5941d48c-20b0-448e-a222-3170bb7da0d5",

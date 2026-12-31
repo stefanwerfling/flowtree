@@ -82,16 +82,20 @@ export const SchemaConditionConfig = Vts.object({
 });
 export const SchemaSwitchCase = Vts.object({
     port: Vts.string({ description: 'Output port' }),
-    value: Vts.unknown(),
+    value: Vts.optional(Vts.unknown()),
+    op: Vts.optional(Vts.enum(ConditionOperator)),
+    valueFrom: Vts.optional(Vts.string({ description: 'Param path of the value to compare with (instead of value)' })),
+    match: Vts.optional(Vts.enum(ConditionMatch)),
+    rules: Vts.optional(Vts.array(SchemaConditionRule)),
 }, {
-    description: 'Case of a Switch',
+    description: 'Case of a Switch: the field compared with op (default equal) and value / valueFrom, or own rules (match, rules)',
 });
 export const SchemaSwitchConfig = Vts.object({
-    field: Vts.string({ description: 'Param path' }),
+    field: Vts.optional(Vts.string({ description: 'Param path compared by the cases without own rules' })),
     cases: Vts.array(SchemaSwitchCase),
     ignoreCase: Vts.optional(Vts.boolean({ description: 'Compare strings case-insensitive' })),
 }, {
-    description: 'Config of Switch: one port per case + default',
+    description: 'Config of Switch: one port per case + default, the first matching case wins',
 });
 export const SchemaSetConfig = Vts.object({
     values: Vts.optional(SchemaRecordUnknown),

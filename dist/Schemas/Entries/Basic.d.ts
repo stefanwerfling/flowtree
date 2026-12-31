@@ -111,14 +111,50 @@ export declare const SchemaConditionConfig: import("vts").ObjectSchema<{
 export type ConditionConfig = ExtractSchemaResultType<typeof SchemaConditionConfig>;
 export declare const SchemaSwitchCase: import("vts").ObjectSchema<{
     port: import("vts").StringSchema<import("vts").StringSchemaOptions>;
-    value: import("vts").UnknownSchema;
+    value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+    op: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionOperator>>;
+    valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    match: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionMatch>>;
+    rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+        field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        op: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionOperator>>;
+        value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+        valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        match: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionMatch>>;
+        rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+            field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            op: import("vts").EnumSchema<ConditionOperator>;
+            value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        }>>>;
+    }>>>;
 }>;
 export type SwitchCase = ExtractSchemaResultType<typeof SchemaSwitchCase>;
 export declare const SchemaSwitchConfig: import("vts").ObjectSchema<{
-    field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     cases: import("vts").ArraySchema<import("vts").ObjectSchema<{
         port: import("vts").StringSchema<import("vts").StringSchemaOptions>;
-        value: import("vts").UnknownSchema;
+        value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+        op: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionOperator>>;
+        valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        match: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionMatch>>;
+        rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+            field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            op: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionOperator>>;
+            value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            match: import("vts").OptionalSchema<import("vts").EnumSchema<ConditionMatch>>;
+            rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+                field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+                op: import("vts").EnumSchema<ConditionOperator>;
+                value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+                valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+                ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            }>>>;
+        }>>>;
     }>>;
     ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
 }>;

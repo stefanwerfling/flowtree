@@ -11,11 +11,12 @@ import {
     type Token,
     type TraceRecord,
     TraceMode,
+    WorkflowCompiler,
     WorkflowConverter,
     WorkflowRuntime
 } from '../../src/index.js';
 import {buildSample, resetManager} from './helpers.js';
-import {type Clock, manualClock, testRuntime, Wf} from './runtimeHelpers.js';
+import {type Clock, manualClock, testRegistry, testRuntime, Wf} from './runtimeHelpers.js';
 
 const reasons = (state: ProcessState): (string | undefined)[] => state.tokens.map((t: Token): string | undefined => t.stop?.reason);
 
@@ -66,6 +67,48 @@ describe('WorkflowRuntime: graph execution', () => {
         expect(run({order: {total: 500}, country: 'de'})).toEqual({order: {total: 500}, country: 'de', size: 'big', ship: {zone: 1}});
         expect(run({order: {total: 5}, country: 'AT'})).toEqual({order: {total: 5}, country: 'AT', ship: {zone: 2}});
         expect(run({country: 'FR'})).toEqual({country: 'FR', ship: {zone: 9}});
+    });
+
+    it('switches by operators, other values and own rules', () => {
+        rt.loadDefinition({...new Wf()
+        .entry('s', 'Start')
+        .entry('sw', 'Switch', {field: 'total', cases: [
+            {port: 'huge', op: 'gte', value: 10000},
+            {port: 'over', op: 'gt', valueFrom: 'limit'},
+            {port: 'vip', match: 'any', rules: [{field: 'customer.vip', op: 'eq', value: true}, {field: 'customer.name', op: 'contains', value: 'GmbH'}]},
+            {port: 'zero', value: 0}
+        ]})
+        .entry('e', 'End')
+        .edge('s.action>sw').edge('sw.huge>e').edge('sw.over>e').edge('sw.vip>e').edge('sw.zero>e').edge('sw.default>e')
+        .build(), settings: {trace: TraceMode.steps}});
+
+        const port = (params: Record<string, unknown>): string | undefined => {
+            const state = rt.runSync(rt.create('wf', {params: params}));
+
+            return state.trace?.find((r): boolean => r.entry === 'sw')?.ports?.[0];
+        };
+
+        expect(port({total: 20000, limit: 100})).toBe('huge');
+        expect(port({total: 500, limit: 100})).toBe('over');
+        expect(port({total: 50, limit: 100, customer: {name: 'ACME GmbH'}})).toBe('vip');
+        expect(port({total: 0, limit: 100})).toBe('zero');
+        expect(port({total: 7, limit: 100})).toBe('default');
+    });
+
+    it('checks the cases of a switch', () => {
+        const errors = (config: Record<string, unknown>): string => {
+            const result = WorkflowCompiler.compile(new Wf().entry('s', 'Start').entry('sw', 'Switch', config).entry('e', 'End')
+            .edge('s.action>sw').edge('sw.default>e').build(), testRegistry());
+
+            return result.ok ? '' : result.errors.map((e: {message: string;}): string => e.message).join(' | ');
+        };
+
+        expect(errors({field: 'x', cases: [{port: 'a', value: 1}]})).toBe('');
+        expect(errors({cases: [{port: 'a', rules: [{field: 'y', op: 'exists'}]}]})).toBe('');
+        expect(errors({cases: [{port: 'a', value: 1}]})).toContain('needs the field of the Switch or rules of its own');
+        expect(errors({field: 'x', cases: [{port: 'a', value: 1}, {port: 'A', value: 2}]})).toContain('used twice');
+        expect(errors({field: 'x', cases: [{port: 'default', value: 1}]})).toContain('must not be empty or "default"');
+        expect(errors({cases: [{port: 'a', rules: []}]})).toContain('at least one rule');
     });
 
     it('splits into parallel tokens and joins them in split order', () => {
