@@ -27,6 +27,7 @@ export enum ConfigWidget {
     'valueMap' = 'valueMap',
     'copyMap' = 'copyMap',
     'renameMap' = 'renameMap',
+    'textMap' = 'textMap',
 }
 
 /**
@@ -51,13 +52,14 @@ export type ParamSpec = ExtractSchemaResultType<typeof SchemaParamSpec>;
 
 /**
  * Schema of ConfigFieldHint
- * UI hint of a config field of an entry type (value pickers instead of free text)
+ * UI hint of a config field of an entry type: a readable label and / or an input widget (value pickers, durations, tables instead of free text or JSON)
  */
 export const SchemaConfigFieldHint = Vts.object({
     path: Vts.string({description: 'Config path, e.g. field or due.at'}),
-    widget: Vts.enum(ConfigWidget),
+    widget: Vts.optional(Vts.enum(ConfigWidget)),
+    label: Vts.optional(Vts.string({description: 'Readable label of the field (English, the UI translates known texts)'})),
 }, {
-    description: 'UI hint of a config field of an entry type (value pickers instead of free text)',
+    description: 'UI hint of a config field of an entry type: a readable label and / or an input widget (value pickers, durations, tables instead of free text or JSON)',
 });
 
 /**

@@ -12,6 +12,7 @@ export declare class SplitHandler implements EntryHandler<SplitConfig> {
         batchSize: import("vts").OptionalSchema<import("vts").NumberSchema>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     outputs(): readonly PortDefinition[];
     params(config: SplitConfig, input: readonly ParamSpec[], port: string): ParamSpec[];
     compile(config: SplitConfig): SplitConfig;

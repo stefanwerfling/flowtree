@@ -17,6 +17,7 @@ export declare class SetHandler implements EntryHandler<SetConfig> {
         keepOnly: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     outputs(): readonly PortDefinition[];
     params(config: SetConfig, input: readonly ParamSpec[]): ParamSpec[];
     compile(config: SetConfig): SetConfig;

@@ -25,11 +25,18 @@ export class SetHandler implements EntryHandler<SetConfig> {
     public readonly category = 'data';
     public readonly configSchema = SchemaSetConfig;
     public readonly configHints: readonly ConfigFieldHint[] = [
-        {path: 'values', widget: ConfigWidget.valueMap},
-        {path: 'copy', widget: ConfigWidget.copyMap},
-        {path: 'remove', widget: ConfigWidget.paths},
-        {path: 'keepOnly', widget: ConfigWidget.paths}
+        {path: 'values', label: 'Set values', widget: ConfigWidget.valueMap},
+        {path: 'copy', label: 'Copy values', widget: ConfigWidget.copyMap},
+        {path: 'remove', label: 'Remove', widget: ConfigWidget.paths},
+        {path: 'keepOnly', label: 'Keep only', widget: ConfigWidget.paths}
     ];
+    public readonly docs = [
+        'Changes the params without code, in this order: *Keep only*, *Copy values*, *Set values*, *Remove*.',
+        '',
+        'Paths may be nested (`order.total`); missing parents are created.',
+        '',
+        '**Ports:** `action`.'
+    ].join('\n');
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

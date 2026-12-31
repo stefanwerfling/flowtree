@@ -79,6 +79,7 @@ export type EntryHandler<C = Record<string, unknown>> = {
     readonly configSchema?: Schema<C>;
     readonly credentials?: readonly HandlerCredential[];
     readonly configHints?: readonly ConfigFieldHint[];
+    readonly docs?: string;
     inputs?(config: C): readonly PortDefinition[];
     outputs(config: C): readonly PortDefinition[];
     params?(config: C, input: readonly ParamSpec[], port: string): readonly ParamSpec[];

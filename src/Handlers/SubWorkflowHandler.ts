@@ -1,5 +1,5 @@
 // New: basic entry SubWorkflow
-import {ProcessStatus, type ProcessState, SchemaSubWorkflowConfig, type SubWorkflowConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
+import {ProcessStatus, type ProcessState, SchemaSubWorkflowConfig, type SubWorkflowConfig, type ParamSpec, ParamType, type ConfigFieldHint} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext, SubprocessOptions} from '../Runtime/EntryHandler.js';
 import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
@@ -35,6 +35,19 @@ export class SubWorkflowHandler implements EntryHandler<SubWorkflowConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaSubWorkflowConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'workflow', label: 'Workflow'},
+        {path: 'version', label: 'Version'},
+        {path: 'start', label: 'Start entry'},
+        {path: 'as', label: 'Result name'}
+    ];
+    public readonly docs = [
+        'Runs another workflow as a child process and waits for its end.',
+        '',
+        'The child gets the params; its result is merged into the params or stored as *Result name*.',
+        '',
+        '**Ports:** `action`. A failed child fails this entry (*On error* and *Retry* apply).'
+    ].join('\n');
 
     /**
      * Event a parent waits for.

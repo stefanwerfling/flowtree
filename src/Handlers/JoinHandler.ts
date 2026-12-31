@@ -18,7 +18,21 @@ export class JoinHandler implements EntryHandler<JoinConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaJoinConfig;
-    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'timeout', widget: ConfigWidget.milliseconds}];
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'mode', label: 'Wait for'},
+        {path: 'count', label: 'Number of tokens'},
+        {path: 'merge', label: 'Merge'},
+        {path: 'key', label: 'List name'},
+        {path: 'timeout', label: 'Give up after', widget: ConfigWidget.milliseconds},
+        {path: 'rest', label: 'Late tokens'}
+    ];
+    public readonly docs = [
+        'Waits for parallel tokens and continues with one.',
+        '',
+        '*all*: every incoming connection, *any*: the first, *count*: a number of tokens. The params are merged; with an array merge they are collected in *List name*.',
+        '',
+        '**Ports:** `action`, `timeout` (with *Give up after*).'
+    ].join('\n');
 
     /**
      * Merge arrived params.

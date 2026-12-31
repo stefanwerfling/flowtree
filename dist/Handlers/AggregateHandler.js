@@ -8,7 +8,15 @@ export class AggregateHandler {
     version = 1;
     category = 'data';
     configSchema = SchemaAggregateConfig;
-    configHints = [{ path: 'field', widget: ConfigWidget.path }];
+    configHints = [
+        { path: 'field', label: 'Value to collect', widget: ConfigWidget.path },
+        { path: 'as', label: 'List name' }
+    ];
+    docs = [
+        'Collects a value of the tokens of a *Split* into a list once all elements are done.',
+        '',
+        '**Ports:** `action`.'
+    ].join('\n');
     outputs() {
         return [{ name: Ports.ACTION }];
     }

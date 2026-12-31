@@ -59,6 +59,7 @@ export declare class UserTaskHandler implements EntryHandler<UserTaskConfig> {
         claim: import("vts").OptionalSchema<import("vts").BooleanSchema>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     readonly ownerOnly = true;
     static outcomes(config: UserTaskConfig): readonly TaskOutcome[];
     outputs(config: UserTaskConfig): readonly PortDefinition[];

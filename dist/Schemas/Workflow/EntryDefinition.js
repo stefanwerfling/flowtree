@@ -9,6 +9,7 @@ export const SchemaEntryUi = Vts.object({
     border: Vts.optional(Vts.string({ description: 'Border color' })),
     connector: Vts.optional(Vts.string({ description: 'Color of incoming connections' })),
     icon: Vts.optional(Vts.string({ description: 'Icon name' })),
+    note: Vts.optional(Vts.string({ description: 'Note of the author, shown on the entry' })),
 }, {
     description: 'Editor data of an entry (format 1: position, colors, icon)',
 });

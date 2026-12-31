@@ -12,6 +12,11 @@ export class NoOpHandler implements EntryHandler<Record<string, unknown>> {
     public readonly type = 'NoOp';
     public readonly version = 1;
     public readonly category = 'flow';
+    public readonly docs = [
+        'Does nothing and passes the params on. Useful as a join point or placeholder.',
+        '',
+        '**Ports:** `action`.'
+    ].join('\n');
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

@@ -4,6 +4,11 @@ export class NoOpHandler {
     type = 'NoOp';
     version = 1;
     category = 'flow';
+    docs = [
+        'Does nothing and passes the params on. Useful as a join point or placeholder.',
+        '',
+        '**Ports:** `action`.'
+    ].join('\n');
     outputs() {
         return [{ name: Ports.ACTION }];
     }

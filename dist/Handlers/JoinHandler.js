@@ -7,7 +7,21 @@ export class JoinHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaJoinConfig;
-    configHints = [{ path: 'timeout', widget: ConfigWidget.milliseconds }];
+    configHints = [
+        { path: 'mode', label: 'Wait for' },
+        { path: 'count', label: 'Number of tokens' },
+        { path: 'merge', label: 'Merge' },
+        { path: 'key', label: 'List name' },
+        { path: 'timeout', label: 'Give up after', widget: ConfigWidget.milliseconds },
+        { path: 'rest', label: 'Late tokens' }
+    ];
+    docs = [
+        'Waits for parallel tokens and continues with one.',
+        '',
+        '*all*: every incoming connection, *any*: the first, *count*: a number of tokens. The params are merged; with an array merge they are collected in *List name*.',
+        '',
+        '**Ports:** `action`, `timeout` (with *Give up after*).'
+    ].join('\n');
     static merge(arrived, merge, key) {
         if (arrived.length === 0) {
             return {};

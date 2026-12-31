@@ -7,10 +7,18 @@ export class WaitHandler {
     category = 'flow';
     configSchema = SchemaWaitConfig;
     configHints = [
-        { path: 'seconds', widget: ConfigWidget.seconds },
-        { path: 'until', widget: ConfigWidget.timestampMs },
-        { path: 'timeout', widget: ConfigWidget.seconds }
+        { path: 'seconds', label: 'Wait for', widget: ConfigWidget.seconds },
+        { path: 'until', label: 'Wait until', widget: ConfigWidget.timestampMs },
+        { path: 'event', label: 'Event' },
+        { path: 'timeout', label: 'Event timeout', widget: ConfigWidget.seconds }
     ];
+    docs = [
+        'Pauses the token: for a time, until a point in time or until an event resumes the process.',
+        '',
+        'With an event and *Event timeout* the token leaves on `timeout` when nothing arrives.',
+        '',
+        '**Ports:** `action`, `timeout`.'
+    ].join('\n');
     outputs(config) {
         return config.event !== undefined && config.timeout !== undefined ?
             [{ name: Ports.ACTION }, { name: Ports.TIMEOUT }] :

@@ -21,6 +21,7 @@ export var ConfigWidget;
     ConfigWidget["valueMap"] = "valueMap";
     ConfigWidget["copyMap"] = "copyMap";
     ConfigWidget["renameMap"] = "renameMap";
+    ConfigWidget["textMap"] = "textMap";
 })(ConfigWidget || (ConfigWidget = {}));
 export const SchemaParamSpec = Vts.object({
     path: Vts.string({ description: 'Param path, e.g. order.total' }),
@@ -34,8 +35,9 @@ export const SchemaParamSpec = Vts.object({
 });
 export const SchemaConfigFieldHint = Vts.object({
     path: Vts.string({ description: 'Config path, e.g. field or due.at' }),
-    widget: Vts.enum(ConfigWidget),
+    widget: Vts.optional(Vts.enum(ConfigWidget)),
+    label: Vts.optional(Vts.string({ description: 'Readable label of the field (English, the UI translates known texts)' })),
 }, {
-    description: 'UI hint of a config field of an entry type (value pickers instead of free text)',
+    description: 'UI hint of a config field of an entry type: a readable label and / or an input widget (value pickers, durations, tables instead of free text or JSON)',
 });
 //# sourceMappingURL=Params.js.map

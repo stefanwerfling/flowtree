@@ -15,6 +15,7 @@ export declare class JoinHandler implements EntryHandler<JoinConfig> {
         rest: import("vts").OptionalSchema<import("vts").EnumSchema<JoinRest>>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     static merge(arrived: readonly JoinArrival[], merge: JoinMerge, key: string): Params;
     outputs(config: JoinConfig): readonly PortDefinition[];
     params(config: JoinConfig, input: readonly ParamSpec[]): ParamSpec[];

@@ -17,7 +17,15 @@ export class AggregateHandler implements EntryHandler<AggregateConfig> {
     public readonly version = 1;
     public readonly category = 'data';
     public readonly configSchema = SchemaAggregateConfig;
-    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'field', widget: ConfigWidget.path}];
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'field', label: 'Value to collect', widget: ConfigWidget.path},
+        {path: 'as', label: 'List name'}
+    ];
+    public readonly docs = [
+        'Collects a value of the tokens of a *Split* into a list once all elements are done.',
+        '',
+        '**Ports:** `action`.'
+    ].join('\n');
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

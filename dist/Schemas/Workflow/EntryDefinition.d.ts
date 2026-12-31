@@ -6,6 +6,7 @@ export declare const SchemaEntryUi: import("vts").ObjectSchema<{
     border: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     connector: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     icon: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    note: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
 }>;
 export type EntryUi = ExtractSchemaResultType<typeof SchemaEntryUi>;
 export declare const SchemaEntryDefinition: import("vts").ObjectSchema<{
@@ -41,6 +42,7 @@ export declare const SchemaEntryDefinition: import("vts").ObjectSchema<{
         border: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         connector: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         icon: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        note: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     }>>;
     meta: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
 }>;

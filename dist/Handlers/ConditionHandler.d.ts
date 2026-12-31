@@ -37,6 +37,7 @@ export declare class ConditionHandler implements EntryHandler<ConditionConfig> {
         }>>>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     outputs(): readonly PortDefinition[];
     compile(config: ConditionConfig): ConditionConfig;
     static test(params: Params, c: Comparison): boolean;

@@ -8,7 +8,16 @@ export class SwitchHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaSwitchConfig;
-    configHints = [{ path: 'field', widget: ConfigWidget.path }];
+    configHints = [
+        { path: 'field', label: 'Value', widget: ConfigWidget.path },
+        { path: 'cases', label: 'Cases' },
+        { path: 'ignoreCase', label: 'Ignore case' }
+    ];
+    docs = [
+        'Chooses one of several ports by a value: the first case with an equal value wins, otherwise `default`.',
+        '',
+        '**Ports:** one per case + `default`.'
+    ].join('\n');
     outputs(config) {
         return [...config.cases.map((c) => ({ name: c.port })), { name: Ports.DEFAULT }];
     }

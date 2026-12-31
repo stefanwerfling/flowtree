@@ -7,7 +7,14 @@ export class FieldToHandler {
     version = 1;
     category = 'data';
     configSchema = SchemaFieldToConfig;
-    configHints = [{ path: 'fieldTo', widget: ConfigWidget.renameMap }];
+    configHints = [
+        { path: 'fieldTo', label: 'Rename', widget: ConfigWidget.renameMap }
+    ];
+    docs = [
+        'Format 1 entry: renames params (old name to new name).',
+        '',
+        '**Ports:** `action`.'
+    ].join('\n');
     outputs() {
         return [{ name: Ports.ACTION }];
     }

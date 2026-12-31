@@ -15,6 +15,7 @@ export declare class SwitchHandler implements EntryHandler<SwitchConfig> {
         ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     outputs(config: SwitchConfig): readonly PortDefinition[];
     run(_ctx: RunContext, params: Params, config: SwitchConfig): StepResult;
 }

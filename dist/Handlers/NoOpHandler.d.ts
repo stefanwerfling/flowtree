@@ -5,6 +5,7 @@ export declare class NoOpHandler implements EntryHandler<Record<string, unknown>
     readonly type = "NoOp";
     readonly version = 1;
     readonly category = "flow";
+    readonly docs: string;
     outputs(): readonly PortDefinition[];
     run(_ctx: RunContext, params: Params): StepResult;
 }

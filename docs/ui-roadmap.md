@@ -127,3 +127,13 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
   `ConditionConfigForm` (rule builder) and table / duration / date widgets in `ParamWidgets`.
   Open from U3: Switch cases as a builder, operators by param type, readable summary of the rules, placement and
   meta as forms, readable field labels in the generated forms (with U4).
+- U4 done (2026-12-31): the entry editor is a panel beside the graph (flowtree-node `EntryInspector` with bambooo
+  `SidePanel`; Apply / Reset, unapplied changes are asked for before switching, closing or saving the workflow; the
+  modal stays for the read-only process view). Tabs Parameters / Available values / General (label, note, on error,
+  time limit and retry with durations) / Advanced (version, breakpoint, deadline as date, placement as form, meta) /
+  Credentials / Docs. `ConfigFieldHint.label` (all basic entries and the HTTP plugin; German texts for the known
+  labels), widget `textMap`, `EntryHandler.docs` (rendered by bambooo `MarkdownText`), `EntryUi.note` shown as a marker
+  and tooltip on the node (jsNGraph `WorkflowNodeData.note`).
+  Open from U4: input / output preview of the last run next to the form (moves to U5 with the process view, it needs
+  the trace of a run), enum values with readable names in the generated forms, isolated plugin entries do not pass
+  hints and docs yet.

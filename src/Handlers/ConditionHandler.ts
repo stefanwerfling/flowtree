@@ -38,9 +38,23 @@ export class ConditionHandler implements EntryHandler<ConditionConfig> {
     public readonly category = 'flow';
     public readonly configSchema = SchemaConditionConfig;
     public readonly configHints: readonly ConfigFieldHint[] = [
-        {path: 'field', widget: ConfigWidget.path},
-        {path: 'valueFrom', widget: ConfigWidget.path}
+        {path: 'field', label: 'Value', widget: ConfigWidget.path},
+        {path: 'op', label: 'Operator'},
+        {path: 'value', label: 'Compare with'},
+        {path: 'valueFrom', label: 'Compare with the value of', widget: ConfigWidget.path},
+        {path: 'ignoreCase', label: 'Ignore case'},
+        {path: 'match', label: 'Apply when'},
+        {path: 'rules', label: 'Rules'}
     ];
+    public readonly docs = [
+        'Tests the params and continues on `true` or `false`.',
+        '',
+        'A rule compares a value with a fixed value or with another value. Several rules are combined with *all* (and) or *at least one* (or); a group combines its own rules.',
+        '',
+        '**Example:** `total` *is greater than* `1000` and (`country` *is not equal to* `DE` or `vip` *is equal to* yes).',
+        '',
+        'Numbers and numeric texts compare as numbers. A missing value is never equal to anything; use *is set* / *is empty* for that.'
+    ].join('\n');
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.TRUE}, {name: Ports.FALSE}];

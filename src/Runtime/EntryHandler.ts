@@ -201,10 +201,16 @@ export type EntryHandler<C = Record<string, unknown>> = {
     readonly credentials?: readonly HandlerCredential[];
 
     /**
-     * UI hints of config fields (param path pickers, placeholder text): forms are generated from `configSchema`, the
-     * hints choose better widgets than free text for some fields.
+     * UI hints of config fields (readable labels, param path pickers, placeholder text, durations, tables): forms are
+     * generated from `configSchema`, the hints give labels and choose better widgets than free text for some fields.
      */
     readonly configHints?: readonly ConfigFieldHint[];
+
+    /**
+     * Documentation of the entry type for the editor (markdown subset: paragraphs, `**bold**`, `*italic*`, `code`,
+     * lists with `- `), English.
+     */
+    readonly docs?: string;
 
     /**
      * Input ports, default [in].

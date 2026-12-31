@@ -5,7 +5,7 @@ import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
-import {SchemaStartConfig, type StartConfig, type ParamSpec} from '../Schemas/index.js';
+import {SchemaStartConfig, type StartConfig, type ParamSpec, type ConfigFieldHint} from '../Schemas/index.js';
 
 /**
  * Start - first entry of a process, passes the params on port action.
@@ -21,6 +21,17 @@ export class StartHandler implements EntryHandler<StartConfig> {
     public readonly category = 'flow';
     public readonly start = true;
     public readonly configSchema = SchemaStartConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'form', label: 'Start form'},
+        {path: 'description', label: 'Text above the form'}
+    ];
+    public readonly docs = [
+        'Starts a process. The values of the start form become the params of the process.',
+        '',
+        '**Ports:** `action` - continues with the params.',
+        '',
+        'A workflow may have several starts; the caller chooses one by id.'
+    ].join('\n');
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

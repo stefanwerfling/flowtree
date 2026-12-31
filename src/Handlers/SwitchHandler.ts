@@ -16,7 +16,16 @@ export class SwitchHandler implements EntryHandler<SwitchConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaSwitchConfig;
-    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'field', widget: ConfigWidget.path}];
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'field', label: 'Value', widget: ConfigWidget.path},
+        {path: 'cases', label: 'Cases'},
+        {path: 'ignoreCase', label: 'Ignore case'}
+    ];
+    public readonly docs = [
+        'Chooses one of several ports by a value: the first case with an equal value wins, otherwise `default`.',
+        '',
+        '**Ports:** one per case + `default`.'
+    ].join('\n');
 
     public outputs(config: SwitchConfig): readonly PortDefinition[] {
         return [...config.cases.map((c: SwitchCase): PortDefinition => ({name: c.port})), {name: Ports.DEFAULT}];

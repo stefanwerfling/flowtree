@@ -5,6 +5,14 @@ export class EndHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaEndConfig;
+    configHints = [
+        { path: 'terminate', label: 'End the whole process' }
+    ];
+    docs = [
+        'Ends the token. The process ends when no token is left; with *End the whole process* the other tokens are cancelled.',
+        '',
+        'The params of the token are the result of the process.'
+    ].join('\n');
     outputs() {
         return [];
     }

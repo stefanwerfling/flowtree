@@ -77,6 +77,17 @@
             "types": []
           },
           "description": "Icon name"
+        },
+        {
+          "unid": "b1b68a12-d196-4ad5-a568-afabe9816a61",
+          "name": "note",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Note of the author, shown on the entry"
         }
       ]
     },

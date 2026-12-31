@@ -1,5 +1,5 @@
 // New: basic entry End
-import {type EndConfig, SchemaEndConfig} from '../Schemas/index.js';
+import {type EndConfig, SchemaEndConfig, type ConfigFieldHint} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import type {Params} from '../Runtime/Params.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
@@ -13,6 +13,14 @@ export class EndHandler implements EntryHandler<EndConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaEndConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'terminate', label: 'End the whole process'}
+    ];
+    public readonly docs = [
+        'Ends the token. The process ends when no token is left; with *End the whole process* the other tokens are cancelled.',
+        '',
+        'The params of the token are the result of the process.'
+    ].join('\n');
 
     public outputs(): readonly PortDefinition[] {
         return [];

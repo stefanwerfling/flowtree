@@ -15,7 +15,14 @@ export class FieldToHandler implements EntryHandler<FieldToConfig> {
     public readonly version = 1;
     public readonly category = 'data';
     public readonly configSchema = SchemaFieldToConfig;
-    public readonly configHints: readonly ConfigFieldHint[] = [{path: 'fieldTo', widget: ConfigWidget.renameMap}];
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'fieldTo', label: 'Rename', widget: ConfigWidget.renameMap}
+    ];
+    public readonly docs = [
+        'Format 1 entry: renames params (old name to new name).',
+        '',
+        '**Ports:** `action`.'
+    ].join('\n');
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];

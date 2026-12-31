@@ -202,6 +202,12 @@ export interface EntryHandler<C = Record<string, unknown>> {
     /** Output ports — may depend on the config (a Switch gets one port per configured case). */
     outputs(config: C): readonly PortDefinition[];
 
+    /** UI hints of config fields: readable label and / or widget (path pickers, durations, tables; U2-U4). */
+    readonly configHints?: readonly ConfigFieldHint[];
+
+    /** Documentation for the editor (markdown subset, English; U4). */
+    readonly docs?: string;
+
     /** Design-time params leaving on `port`, given the params arriving (U1, default unchanged). */
     params?(config: C, input: readonly ParamSpec[], port: string): readonly ParamSpec[];
 

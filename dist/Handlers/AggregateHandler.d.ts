@@ -11,6 +11,7 @@ export declare class AggregateHandler implements EntryHandler<AggregateConfig> {
         as: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     outputs(): readonly PortDefinition[];
     params(config: AggregateConfig, input: readonly ParamSpec[]): ParamSpec[];
     run(_ctx: RunContext, params: Params, config: AggregateConfig): StepResult;

@@ -8,7 +8,18 @@ export class SplitHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaSplitConfig;
-    configHints = [{ path: 'field', widget: ConfigWidget.path }];
+    configHints = [
+        { path: 'field', label: 'List', widget: ConfigWidget.path },
+        { path: 'as', label: 'Name of the element' },
+        { path: 'batchSize', label: 'Elements per token' }
+    ];
+    docs = [
+        'Runs the following entries once per element of a list: one token per element (or per batch).',
+        '',
+        'Each token gets the element as *Name of the element* (default `item`) and its index as `<name>Index`.',
+        '',
+        'Collect the results with *Aggregate* or *Join*. **Ports:** `item`, `empty` (an empty list continues once there).'
+    ].join('\n');
     outputs() {
         return [{ name: Ports.ITEM }, { name: Ports.EMPTY }];
     }

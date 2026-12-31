@@ -1,4 +1,4 @@
-import { ProcessStatus, type SubWorkflowConfig, type ParamSpec } from '../Schemas/index.js';
+import { ProcessStatus, type SubWorkflowConfig, type ParamSpec, type ConfigFieldHint } from '../Schemas/index.js';
 import type { EntryHandler, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
@@ -19,6 +19,8 @@ export declare class SubWorkflowHandler implements EntryHandler<SubWorkflowConfi
         start: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         as: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     }>;
+    readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     static event(childId: string): string;
     outputs(): readonly PortDefinition[];
     params(config: SubWorkflowConfig, input: readonly ParamSpec[], port: string): ParamSpec[];

@@ -74,6 +74,7 @@ export declare const SchemaWorkflowDefinition: import("vts").ObjectSchema<{
             border: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
             connector: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
             icon: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            note: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         }>>;
         meta: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
     }>>;

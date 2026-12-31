@@ -83,7 +83,7 @@
     {
       "unid": "dca2b56e-c077-4640-a557-af9688d1cc87",
       "name": "ConfigFieldHint",
-      "description": "UI hint of a config field of an entry type (value pickers instead of free text)",
+      "description": "UI hint of a config field of an entry type: a readable label and / or an input widget (value pickers, durations, tables instead of free text or JSON)",
       "extend": {
         "type": "object"
       },
@@ -108,11 +108,22 @@
           "name": "widget",
           "type": {
             "type": "d3dc46af-672e-474a-8a38-de3599b8e0c5",
-            "optional": false,
+            "optional": true,
             "array": false,
             "types": []
           },
           "description": "Widget"
+        },
+        {
+          "unid": "685b3a09-0745-4419-8134-bb13f570ea1b",
+          "name": "label",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Readable label of the field (English, the UI translates known texts)"
         }
       ]
     }
@@ -167,7 +178,7 @@
     {
       "unid": "d3dc46af-672e-474a-8a38-de3599b8e0c5",
       "name": "ConfigWidget",
-      "description": "Input widget of a config field: path = one param path, paths = list of param paths, template = one-line text with {{params.x}} placeholders, templateText = multi-line text with placeholders, seconds / milliseconds = duration, timestampMs = date and time (Unix ms), valueMap = target path -> literal value, copyMap = target path -> source param path, renameMap = param path -> new name",
+      "description": "Input widget of a config field: path = one param path, paths = list of param paths, template = one-line text with {{params.x}} placeholders, templateText = multi-line text with placeholders, seconds / milliseconds = duration, timestampMs = date and time (Unix ms), valueMap = target path -> literal value, copyMap = target path -> source param path, renameMap = param path -> new name, textMap = name -> text (headers, query)",
       "pos": {
         "x": 40,
         "y": 320
@@ -222,6 +233,11 @@
           "unid": "ef7174f3-ecab-4a14-a0c1-de66502aaabf",
           "name": "renameMap",
           "value": "renameMap"
+        },
+        {
+          "unid": "a56fc877-28d3-4a19-b6e6-1e8a7b804f5f",
+          "name": "textMap",
+          "value": "textMap"
         }
       ]
     }

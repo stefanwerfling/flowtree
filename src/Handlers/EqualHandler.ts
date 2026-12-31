@@ -1,5 +1,5 @@
 // New: handler of the format 1 entry Equal (same semantics as src/Entries/Equal.ts)
-import {type EqualConfig, SchemaEqualConfig} from '../Schemas/index.js';
+import {type EqualConfig, SchemaEqualConfig, type ConfigFieldHint, ConfigWidget} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
@@ -14,6 +14,15 @@ export class EqualHandler implements EntryHandler<EqualConfig> {
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly configSchema = SchemaEqualConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'checkField', label: 'Value', widget: ConfigWidget.path},
+        {path: 'checkValue', label: 'Equals'}
+    ];
+    public readonly docs = [
+        'Format 1 condition: compares a param with a text, case-insensitive.',
+        '',
+        '**Ports:** `true`, `false`. For new workflows use *Condition*.'
+    ].join('\n');
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.TRUE}, {name: Ports.FALSE}];

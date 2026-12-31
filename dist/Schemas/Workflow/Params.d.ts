@@ -18,7 +18,8 @@ export declare enum ConfigWidget {
     'timestampMs' = "timestampMs",
     'valueMap' = "valueMap",
     'copyMap' = "copyMap",
-    'renameMap' = "renameMap"
+    'renameMap' = "renameMap",
+    'textMap' = "textMap"
 }
 export declare const SchemaParamSpec: import("vts").ObjectSchema<{
     path: import("vts").StringSchema<import("vts").StringSchemaOptions>;
@@ -31,6 +32,7 @@ export declare const SchemaParamSpec: import("vts").ObjectSchema<{
 export type ParamSpec = ExtractSchemaResultType<typeof SchemaParamSpec>;
 export declare const SchemaConfigFieldHint: import("vts").ObjectSchema<{
     path: import("vts").StringSchema<import("vts").StringSchemaOptions>;
-    widget: import("vts").EnumSchema<ConfigWidget>;
+    widget: import("vts").OptionalSchema<import("vts").EnumSchema<ConfigWidget>>;
+    label: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
 }>;
 export type ConfigFieldHint = ExtractSchemaResultType<typeof SchemaConfigFieldHint>;

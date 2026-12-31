@@ -16,10 +16,18 @@ export class WaitHandler implements EntryHandler<WaitConfig> {
     public readonly category = 'flow';
     public readonly configSchema = SchemaWaitConfig;
     public readonly configHints: readonly ConfigFieldHint[] = [
-        {path: 'seconds', widget: ConfigWidget.seconds},
-        {path: 'until', widget: ConfigWidget.timestampMs},
-        {path: 'timeout', widget: ConfigWidget.seconds}
+        {path: 'seconds', label: 'Wait for', widget: ConfigWidget.seconds},
+        {path: 'until', label: 'Wait until', widget: ConfigWidget.timestampMs},
+        {path: 'event', label: 'Event'},
+        {path: 'timeout', label: 'Event timeout', widget: ConfigWidget.seconds}
     ];
+    public readonly docs = [
+        'Pauses the token: for a time, until a point in time or until an event resumes the process.',
+        '',
+        'With an event and *Event timeout* the token leaves on `timeout` when nothing arrives.',
+        '',
+        '**Ports:** `action`, `timeout`.'
+    ].join('\n');
 
     public outputs(config: WaitConfig): readonly PortDefinition[] {
         return config.event !== undefined && config.timeout !== undefined ?

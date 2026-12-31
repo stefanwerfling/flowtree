@@ -1,4 +1,4 @@
-import { SchemaEqualConfig } from '../Schemas/index.js';
+import { SchemaEqualConfig, ConfigWidget } from '../Schemas/index.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
 export class EqualHandler {
@@ -6,6 +6,15 @@ export class EqualHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaEqualConfig;
+    configHints = [
+        { path: 'checkField', label: 'Value', widget: ConfigWidget.path },
+        { path: 'checkValue', label: 'Equals' }
+    ];
+    docs = [
+        'Format 1 condition: compares a param with a text, case-insensitive.',
+        '',
+        '**Ports:** `true`, `false`. For new workflows use *Condition*.'
+    ].join('\n');
     outputs() {
         return [{ name: Ports.TRUE }, { name: Ports.FALSE }];
     }

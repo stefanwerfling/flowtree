@@ -9,6 +9,17 @@ export class StartHandler {
     category = 'flow';
     start = true;
     configSchema = SchemaStartConfig;
+    configHints = [
+        { path: 'form', label: 'Start form' },
+        { path: 'description', label: 'Text above the form' }
+    ];
+    docs = [
+        'Starts a process. The values of the start form become the params of the process.',
+        '',
+        '**Ports:** `action` - continues with the params.',
+        '',
+        'A workflow may have several starts; the caller chooses one by id.'
+    ].join('\n');
     outputs() {
         return [{ name: Ports.ACTION }];
     }

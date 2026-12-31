@@ -16,10 +16,32 @@ export class UserTaskHandler {
     description = 'A person approves, fills in a form or confirms; continues on the chosen outcome';
     configSchema = SchemaUserTaskConfig;
     configHints = [
-        { path: 'title', widget: ConfigWidget.template },
-        { path: 'description', widget: ConfigWidget.templateText },
-        { path: 'assignees.expression', widget: ConfigWidget.template }
+        { path: 'title', label: 'Title', widget: ConfigWidget.template },
+        { path: 'description', label: 'Description', widget: ConfigWidget.templateText },
+        { path: 'form', label: 'Form' },
+        { path: 'outcomes', label: 'Outcomes' },
+        { path: 'assignees', label: 'Assignees' },
+        { path: 'assignees.users', label: 'Users' },
+        { path: 'assignees.groups', label: 'Groups' },
+        { path: 'assignees.roles', label: 'Roles' },
+        { path: 'assignees.expression', label: 'Users from params', widget: ConfigWidget.template },
+        { path: 'due', label: 'Due' },
+        { path: 'due.seconds', label: 'Due after', widget: ConfigWidget.seconds },
+        { path: 'due.until', label: 'Due at', widget: ConfigWidget.timestampMs },
+        { path: 'due.param', label: 'Due date from', widget: ConfigWidget.path },
+        { path: 'priority', label: 'Priority' },
+        { path: 'resultKey', label: 'Result name' },
+        { path: 'claim', label: 'Claim required' }
     ];
+    docs = [
+        'Gives a task to people: approve, fill in a form or confirm. The process waits until someone completes it.',
+        '',
+        'The task appears in the inbox of the assignees; nobody named means every user with task rights.',
+        '',
+        'The answer is stored as *Result name* (default `task`) with `outcome`, `values`, `by` and `at`.',
+        '',
+        '**Ports:** one per outcome (default `done`), `timeout` with a due time.'
+    ].join('\n');
     ownerOnly = true;
     static outcomes(config) {
         return config.outcomes === undefined || config.outcomes.length === 0 ? UserTaskHandler.DEFAULT_OUTCOMES : config.outcomes;

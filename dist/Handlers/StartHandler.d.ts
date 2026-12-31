@@ -1,7 +1,7 @@
 import type { EntryHandler, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
-import { type StartConfig, type ParamSpec } from '../Schemas/index.js';
+import { type StartConfig, type ParamSpec, type ConfigFieldHint } from '../Schemas/index.js';
 export declare class StartHandler implements EntryHandler<StartConfig> {
     readonly type = "Start";
     readonly version = 1;
@@ -32,6 +32,8 @@ export declare class StartHandler implements EntryHandler<StartConfig> {
         }>>;
         description: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     }>;
+    readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     outputs(): readonly PortDefinition[];
     params(config: StartConfig, input: readonly ParamSpec[]): ParamSpec[];
     compile(config: StartConfig): StartConfig;

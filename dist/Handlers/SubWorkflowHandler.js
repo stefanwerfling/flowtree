@@ -8,6 +8,19 @@ export class SubWorkflowHandler {
     version = 1;
     category = 'flow';
     configSchema = SchemaSubWorkflowConfig;
+    configHints = [
+        { path: 'workflow', label: 'Workflow' },
+        { path: 'version', label: 'Version' },
+        { path: 'start', label: 'Start entry' },
+        { path: 'as', label: 'Result name' }
+    ];
+    docs = [
+        'Runs another workflow as a child process and waits for its end.',
+        '',
+        'The child gets the params; its result is merged into the params or stored as *Result name*.',
+        '',
+        '**Ports:** `action`. A failed child fails this entry (*On error* and *Retry* apply).'
+    ].join('\n');
     static event(childId) {
         return `subprocess:${childId}`;
     }

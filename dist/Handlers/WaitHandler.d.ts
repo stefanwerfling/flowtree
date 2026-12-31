@@ -13,6 +13,7 @@ export declare class WaitHandler implements EntryHandler<WaitConfig> {
         timeout: import("vts").OptionalSchema<import("vts").NumberSchema>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
+    readonly docs: string;
     outputs(config: WaitConfig): readonly PortDefinition[];
     run(ctx: RunContext, _params: Params, config: WaitConfig): StepResult;
 }
