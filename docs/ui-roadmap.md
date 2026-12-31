@@ -137,3 +137,9 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
   Open from U4: input / output preview of the last run next to the form (moves to U5 with the process view, it needs
   the trace of a run), enum values with readable names in the generated forms, isolated plugin entries do not pass
   hints and docs yet.
+- U5 done (2026-12-31): process view in tabs Overview (one sentence per branch: where it waits and for whom, what
+  failed, link into the flow; progress by entries reached when run data is on; duration since the start while it runs;
+  tasks, child processes) / Flow (graph beside the run data of the clicked entry, run timeline) / Data (values of the
+  branches, result, global, meta as bambooo `ValueTable` with the start form labels, JSON on demand) / Log (trace) /
+  Technical (ids, hash, revision, counters, joins, tokens). Open from U5: input / output preview in the workflow
+  editor (needs a chosen run), progress without run data shows nothing.
