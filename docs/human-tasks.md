@@ -77,6 +77,14 @@ the whole UI in English and German (language menu in the navbar). Deviations fro
   count sub-processes too.
 - the layout is kept in localStorage, not on the server: it follows the browser, not the user account.
 - server messages stay English, except the form field errors of the start / task forms.
+H8 implemented (2026-12-31): jsNGraph `RunTimeline` (chart: a lane per token, bars per step, waiting hatched, failed
+red, idle gaps squeezed with their real length marked, replay cursor, hover / click / seek) with the pure
+`RunTimelineLayout`, and `WorkflowRun.fromSteps` (step records → replay events); flowtree-node card "Run timeline" in
+the process detail: trace records → steps (`Process/RunSteps`), replay in the graph synced with the timeline.
+Deviations from section 5.2:
+- the timeline and the replay share one squeezed time axis (gaps without a running step over 1.5 s are cut; a
+  waiting step spans its gap), so the axis labels show real time and are not evenly spaced.
+- it needs run data (`settings.trace` `steps` or `params`); without trace the card says so.
 
 ## 1. User stories
 
