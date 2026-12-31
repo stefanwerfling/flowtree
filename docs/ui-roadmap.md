@@ -150,3 +150,9 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
   description, active and failed processes (links into the filtered process list), last run, start button, row click
   opens the editor. Summary columns of the process table (began, ended, run time, reached, error) are filled on save,
   rows saved before show no progress until their next save.
+- U7 done (2026-12-31): "+" on a free port opens a picker with suggested types first (what follows this port in the
+  stored workflows, then defaults by the port name; `workflow/followups`), all fitting types by category with search;
+  the value pickers and the "Available values" tab show the values of the latest run with run data
+  (`workflow/sample`, needs process_read); "New workflow" starts from a template (blank, approval, process a list,
+  wait for an event). `EntryHandler.split` silences the join warning after a split. Still open: Switch rule builder,
+  readable enum names, isolated plugin hints / docs, German entry docs.

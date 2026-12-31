@@ -137,7 +137,7 @@ export class WorkflowCompiler {
             if (p !== null && p.handler?.join !== undefined) {
                 const incoming = def.edges.filter((e: EdgeDefinition): boolean => e.to?.entry === p.def.id).length;
 
-                if (incoming < 2) {
+                if (incoming < 2 && !WorkflowCompiler._splitBefore(def, prepared, index, p.def.id)) {
                     warnings.push({path: `entries[${i}]`, message: `join "${p.def.id}" has ${incoming} incoming edge(s), it only joins tokens of a split`});
                 }
             }
@@ -320,6 +320,40 @@ export class WorkflowCompiler {
         const inputs = handler.inputs === undefined ? [Ports.IN] : handler.inputs(config).map(lower);
 
         return {def: entry, handler: handler, config: config, outputs: outputs, inputs: inputs};
+    }
+
+    /**
+     * An entry that may split (EntryHandler.split) comes before an entry: then a join there with one incoming edge is
+     * the split / join pattern, not a mistake.
+     * @param {WorkflowDefinition} def
+     * @param {(Prepared|null)[]} prepared
+     * @param {Map<string, number>} index
+     * @param {string} entryId
+     * @returns {boolean}
+     * @protected
+     */
+    protected static _splitBefore(def: WorkflowDefinition, prepared: (Prepared | null)[], index: Map<string, number>, entryId: string): boolean {
+        const seen = new Set<string>([entryId]);
+        const queue = [entryId];
+
+        while (queue.length > 0) {
+            const current = queue.shift() as string;
+
+            for (const edge of def.edges) {
+                if (edge.to?.entry !== current || seen.has(edge.from.entry)) {
+                    continue;
+                }
+
+                if (prepared[index.get(edge.from.entry) ?? -1]?.handler?.split === true) {
+                    return true;
+                }
+
+                seen.add(edge.from.entry);
+                queue.push(edge.from.entry);
+            }
+        }
+
+        return false;
     }
 
     /**

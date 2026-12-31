@@ -188,6 +188,11 @@ export type EntryHandler<C = Record<string, unknown>> = {
     readonly start?: boolean;
 
     /**
+     * Entry may emit several tokens (Step.split): a join after it needs only one incoming edge.
+     */
+    readonly split?: boolean;
+
+    /**
      * Always run on the node that owns the process, never routed to another node (e.g. user tasks: they live where
      * the users are).
      */

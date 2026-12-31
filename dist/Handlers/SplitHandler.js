@@ -7,6 +7,7 @@ export class SplitHandler {
     type = 'Split';
     version = 1;
     category = 'flow';
+    split = true;
     configSchema = SchemaSplitConfig;
     configHints = [
         { path: 'field', label: 'List', widget: ConfigWidget.path },

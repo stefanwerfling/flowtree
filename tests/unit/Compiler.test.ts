@@ -35,6 +35,20 @@ describe('WorkflowCompiler', () => {
         expect(wf?.hash).toMatch(/^[0-9a-f]{28}$/u);
     });
 
+    it('warns about a join with one incoming edge only without a split before it', () => {
+        const warnings = (wf: Wf): string[] => {
+            const result = WorkflowCompiler.compile(wf.build(), testRegistry());
+
+            return result.ok ? result.warnings.map((w: {message: string;}): string => w.message) : ['not ok'];
+        };
+
+        expect(warnings(new Wf().entry('s', 'Start').entry('sp', 'Split', {field: 'items'}).entry('w', 'Set', {values: {x: 1}})
+        .entry('j', 'Join').entry('e', 'End')
+        .edge('s.action>sp').edge('sp.item>w').edge('sp.empty>e').edge('w.action>j').edge('j.action>e'))).toEqual([]);
+
+        expect(warnings(new Wf().entry('s', 'Start').entry('j', 'Join').entry('e', 'End').chain('s', 'j', 'e')).join(' ')).toContain('only joins tokens of a split');
+    });
+
     it('reports all findings at once', () => {
         expect(messages(new Wf()
         .entry('a', 'Nope')

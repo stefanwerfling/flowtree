@@ -6,6 +6,7 @@ export declare class SplitHandler implements EntryHandler<SplitConfig> {
     readonly type = "Split";
     readonly version = 1;
     readonly category = "flow";
+    readonly split = true;
     readonly configSchema: import("vts").ObjectSchema<{
         field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
         as: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;

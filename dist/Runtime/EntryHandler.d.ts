@@ -75,6 +75,7 @@ export type EntryHandler<C = Record<string, unknown>> = {
     readonly category?: string;
     readonly description?: string;
     readonly start?: boolean;
+    readonly split?: boolean;
     readonly ownerOnly?: boolean;
     readonly configSchema?: Schema<C>;
     readonly credentials?: readonly HandlerCredential[];

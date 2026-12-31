@@ -16,6 +16,7 @@ export class SplitHandler implements EntryHandler<SplitConfig> {
     public readonly type = 'Split';
     public readonly version = 1;
     public readonly category = 'flow';
+    public readonly split = true;
     public readonly configSchema = SchemaSplitConfig;
     public readonly configHints: readonly ConfigFieldHint[] = [
         {path: 'field', label: 'List', widget: ConfigWidget.path},

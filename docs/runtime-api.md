@@ -209,6 +209,9 @@ export interface EntryHandler<C = Record<string, unknown>> {
     /** Documentation for the editor (markdown subset, English; U4). */
     readonly docs?: string;
 
+    /** May emit several tokens (Step.split): a join after it needs only one incoming edge (no compiler warning; U7). */
+    readonly split?: boolean;
+
     /** Design-time params leaving on `port`, given the params arriving (U1, default unchanged). */
     params?(config: C, input: readonly ParamSpec[], port: string): readonly ParamSpec[];
 
