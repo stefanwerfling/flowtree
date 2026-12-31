@@ -5,6 +5,7 @@ export { SchemaEntryUi, EntryUi, SchemaEntryDefinition, EntryDefinition, } from 
 export { SchemaEdgeFrom, EdgeFrom, SchemaEdgeTo, EdgeTo, SchemaEdgeTarget, EdgeTarget, SchemaEdgeDefinition, EdgeDefinition, } from './Workflow/EdgeDefinition.js';
 export { SchemaWorkflowLimits, WorkflowLimits, SchemaWorkflowSettings, WorkflowSettings, SchemaWorkflowDefinition, WorkflowDefinition, TraceMode, } from './Workflow/WorkflowDefinition.js';
 export { SchemaFormFieldOption, FormFieldOption, SchemaFormFieldCondition, FormFieldCondition, SchemaFormField, FormField, SchemaFormSpec, FormSpec, FormFieldType, } from './Workflow/Form.js';
+export { SchemaParamSpec, ParamSpec, ParamType, } from './Workflow/Params.js';
 export { SchemaEntryParamV1, EntryParamV1, SchemaEntryLinkV1, EntryLinkV1, SchemaEntryV1, EntryV1, SchemaWorkflowV1, WorkflowV1, } from './Legacy/WorkflowV1.js';
 export { SchemaScopeFrame, ScopeFrame, SchemaStopError, StopError, SchemaTokenStop, TokenStop, SchemaTokenWait, TokenWait, SchemaTokenRemote, TokenRemote, SchemaToken, Token, SchemaJoinArrival, JoinArrival, SchemaJoinState, JoinState, SchemaRecordJoinState, RecordJoinState, SchemaProcessStats, ProcessStats, SchemaTraceRecord, TraceRecord, SchemaProcessState, ProcessState, ProcessStatus, TokenStatus, StopReason, } from './Process/ProcessState.js';
 export { SchemaTaskOutcome, TaskOutcome, SchemaTaskAssignees, TaskAssignees, SchemaTaskFieldError, TaskFieldError, SchemaTaskInfo, TaskInfo, SchemaTaskSubmission, TaskSubmission, TaskPriority, } from './Process/Task.js';

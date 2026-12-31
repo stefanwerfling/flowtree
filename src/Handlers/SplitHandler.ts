@@ -1,6 +1,7 @@
 // New: basic entry Split
-import {SchemaSplitConfig, type SplitConfig} from '../Schemas/index.js';
+import {SchemaSplitConfig, type SplitConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
+import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
 import {ParamPath} from '../Runtime/ParamPath.js';
 import {Ports} from '../Runtime/Ports.js';
@@ -19,6 +20,26 @@ export class SplitHandler implements EntryHandler<SplitConfig> {
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ITEM}, {name: Ports.EMPTY}];
+    }
+
+    /**
+     * Port item: the element under `as` and its index under `<as>Index`; port empty: unchanged.
+     * @param {SplitConfig} config
+     * @param {readonly ParamSpec[]} input
+     * @param {string} port
+     * @returns {ParamSpec[]}
+     */
+    public params(config: SplitConfig, input: readonly ParamSpec[], port: string): ParamSpec[] {
+        if (port !== Ports.ITEM) {
+            return [...input];
+        }
+
+        const as = config.as ?? 'item';
+        const batch = (config.batchSize ?? 1) > 1;
+
+        return ParamSpecs.set(input,
+            {path: as, type: batch ? ParamType.array : ParamType.unknown, description: batch ? `Batch of ${config.field}` : `Element of ${config.field}`},
+            {path: `${as}Index`, type: ParamType.number, description: 'Index of the element (batch)'});
     }
 
     public compile(config: SplitConfig): SplitConfig {

@@ -1,5 +1,6 @@
 import { FormValidator } from '../Model/FormValidator.js';
-import { SchemaUserTaskConfig, TaskPriority } from '../Schemas/index.js';
+import { SchemaUserTaskConfig, TaskPriority, ParamType } from '../Schemas/index.js';
+import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
@@ -24,6 +25,13 @@ export class UserTaskHandler {
             ports.push({ name: Ports.TIMEOUT });
         }
         return ports;
+    }
+    params(config, input, port) {
+        if (port === Ports.TIMEOUT || port === Ports.ERROR) {
+            return [...input];
+        }
+        const key = config.resultKey ?? UserTaskHandler.RESULT_KEY;
+        return ParamSpecs.set(input, { path: key, type: ParamType.object, description: 'Submission of the task' }, { path: `${key}.outcome`, type: ParamType.string, description: 'Chosen outcome' }, { path: `${key}.values`, type: ParamType.object, description: 'Form values' }, ...ParamSpecs.fromForm(config.form, `${key}.values`), { path: `${key}.by`, type: ParamType.string, description: 'User id of the person who submitted' }, { path: `${key}.at`, type: ParamType.date, description: 'Time of the submission' });
     }
     compile(config) {
         const issues = [];

@@ -1,15 +1,15 @@
 // New: tests of the start form of Start (human tasks, phase H6)
 import {describe, expect, it} from 'vitest';
-import {CompileException, FormValidator, ProcessStatus, type StartConfig} from '../../src/index.js';
+import {CompileException, FormFieldType, FormValidator, ProcessStatus, type StartConfig} from '../../src/index.js';
 import {manualClock, testRuntime, Wf} from './runtimeHelpers.js';
 
 const START: StartConfig = {
     description: 'Ask for leave',
     form: {
         fields: [
-            {key: 'from', type: 'date', label: 'From', required: true},
-            {key: 'days', type: 'number', label: 'Days', required: true, min: 1, max: 30},
-            {key: 'note', type: 'textarea', label: 'Note'}
+            {key: 'from', type: FormFieldType.date, label: 'From', required: true},
+            {key: 'days', type: FormFieldType.number, label: 'Days', required: true, min: 1, max: 30},
+            {key: 'note', type: FormFieldType.textarea, label: 'Note'}
         ]
     }
 };

@@ -1,4 +1,5 @@
 import { FormValidator } from '../Model/FormValidator.js';
+import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
 import { SchemaStartConfig } from '../Schemas/index.js';
@@ -10,6 +11,9 @@ export class StartHandler {
     configSchema = SchemaStartConfig;
     outputs() {
         return [{ name: Ports.ACTION }];
+    }
+    params(config, input) {
+        return ParamSpecs.set(input, ...ParamSpecs.fromForm(config.form));
     }
     compile(config) {
         if (config.form !== undefined) {

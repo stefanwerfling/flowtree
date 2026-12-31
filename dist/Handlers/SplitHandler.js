@@ -1,4 +1,5 @@
-import { SchemaSplitConfig } from '../Schemas/index.js';
+import { SchemaSplitConfig, ParamType } from '../Schemas/index.js';
+import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
@@ -9,6 +10,14 @@ export class SplitHandler {
     configSchema = SchemaSplitConfig;
     outputs() {
         return [{ name: Ports.ITEM }, { name: Ports.EMPTY }];
+    }
+    params(config, input, port) {
+        if (port !== Ports.ITEM) {
+            return [...input];
+        }
+        const as = config.as ?? 'item';
+        const batch = (config.batchSize ?? 1) > 1;
+        return ParamSpecs.set(input, { path: as, type: batch ? ParamType.array : ParamType.unknown, description: batch ? `Batch of ${config.field}` : `Element of ${config.field}` }, { path: `${as}Index`, type: ParamType.number, description: 'Index of the element (batch)' });
     }
     compile(config) {
         if (config.batchSize !== undefined && (!Number.isInteger(config.batchSize) || config.batchSize < 1)) {

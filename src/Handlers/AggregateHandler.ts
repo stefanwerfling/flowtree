@@ -1,6 +1,7 @@
 // New: basic entry Aggregate
-import {type AggregateConfig, type JoinArrival, SchemaAggregateConfig} from '../Schemas/index.js';
+import {type AggregateConfig, type JoinArrival, SchemaAggregateConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
 import type {EntryHandler, JoinDecision, JoinView, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
+import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
 import {ParamPath} from '../Runtime/ParamPath.js';
 import {Ports} from '../Runtime/Ports.js';
@@ -19,6 +20,18 @@ export class AggregateHandler implements EntryHandler<AggregateConfig> {
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];
+    }
+
+    /**
+     * The collected values under `as` (default the field).
+     * @param {AggregateConfig} config
+     * @param {readonly ParamSpec[]} input
+     * @returns {ParamSpec[]}
+     */
+    public params(config: AggregateConfig, input: readonly ParamSpec[]): ParamSpec[] {
+        const path = config.as ?? config.field;
+
+        return path === undefined || path === '' ? [...input] : ParamSpecs.set(input, {path: path, type: ParamType.array, description: `Values of ${config.field}`});
     }
 
     public run(_ctx: RunContext, params: Params, config: AggregateConfig): StepResult {

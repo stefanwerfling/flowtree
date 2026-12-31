@@ -1,6 +1,7 @@
 // New: basic entry Set (params mapping, A5)
-import {SchemaSetConfig, type SetConfig} from '../Schemas/index.js';
+import {SchemaSetConfig, type SetConfig, type ParamSpec} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
+import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
 import {ParamPath} from '../Runtime/ParamPath.js';
 import {Ports} from '../Runtime/Ports.js';
@@ -26,6 +27,28 @@ export class SetHandler implements EntryHandler<SetConfig> {
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];
+    }
+
+    /**
+     * keepOnly, copy, values, remove - in the order of run().
+     * @param {SetConfig} config
+     * @param {readonly ParamSpec[]} input
+     * @returns {ParamSpec[]}
+     */
+    public params(config: SetConfig, input: readonly ParamSpec[]): ParamSpec[] {
+        let result = config.keepOnly === undefined ? [...input] : ParamSpecs.keepOnly(input, config.keepOnly);
+
+        for (const [target, source] of Object.entries(config.copy ?? {})) {
+            const copied = ParamSpecs.copy(input, source, target).filter((s: ParamSpec): boolean => ParamSpecs.isWithin(s.path, target));
+
+            result = ParamSpecs.set(result, ...copied);
+        }
+
+        for (const [target, value] of Object.entries(config.values ?? {})) {
+            result = ParamSpecs.set(result, ...ParamSpecs.fromValue(target, value));
+        }
+
+        return ParamSpecs.remove(result, ...config.remove ?? []);
     }
 
     public compile(config: SetConfig): SetConfig {

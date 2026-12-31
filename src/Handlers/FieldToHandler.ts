@@ -1,6 +1,7 @@
 // New: handler of the format 1 entry FieldTo (same semantics as src/Entries/FieldTo.ts)
-import {type FieldToConfig, SchemaFieldToConfig} from '../Schemas/index.js';
+import {type FieldToConfig, SchemaFieldToConfig, type ParamSpec} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
+import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
@@ -17,6 +18,22 @@ export class FieldToHandler implements EntryHandler<FieldToConfig> {
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];
+    }
+
+    /**
+     * Renamed top-level params.
+     * @param {FieldToConfig} config
+     * @param {readonly ParamSpec[]} input
+     * @returns {ParamSpec[]}
+     */
+    public params(config: FieldToConfig, input: readonly ParamSpec[]): ParamSpec[] {
+        let result = [...input];
+
+        for (const [from, to] of Object.entries(config.fieldTo ?? {})) {
+            result = ParamSpecs.rename(result, from, to);
+        }
+
+        return result;
     }
 
     public run(_ctx: RunContext, params: Params, config: FieldToConfig): StepResult {

@@ -1,4 +1,5 @@
-import { ProcessStatus, SchemaSubWorkflowConfig } from '../Schemas/index.js';
+import { ProcessStatus, SchemaSubWorkflowConfig, ParamType } from '../Schemas/index.js';
+import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
 export class SubWorkflowHandler {
@@ -12,6 +13,12 @@ export class SubWorkflowHandler {
     }
     outputs() {
         return [{ name: Ports.ACTION }];
+    }
+    params(config, input, port) {
+        if (port !== Ports.ACTION || config.as === undefined || config.as === '') {
+            return [...input];
+        }
+        return ParamSpecs.set(input, { path: config.as, type: ParamType.object, description: 'Result of the child process' });
     }
     run(ctx, params, config) {
         const pending = params[SubWorkflowHandler.PARAM];

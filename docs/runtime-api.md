@@ -202,6 +202,9 @@ export interface EntryHandler<C = Record<string, unknown>> {
     /** Output ports — may depend on the config (a Switch gets one port per configured case). */
     outputs(config: C): readonly PortDefinition[];
 
+    /** Design-time params leaving on `port`, given the params arriving (U1, default unchanged). */
+    params?(config: C, input: readonly ParamSpec[], port: string): readonly ParamSpec[];
+
     /** Migrate a config written for an older handler version (optional). */
     migrate?(config: unknown, fromVersion: number): C;
 
@@ -218,6 +221,15 @@ export interface EntryHandler<C = Record<string, unknown>> {
 
 `EntryTypeRegistry.registerHandler(handler)` registers a handler (and creates a `HandlerEntry` class for the ported
 layer, Q2). Versioning: several versions of a type can be registered; the compiler picks `typeVersion` or migrates.
+
+Design-time params (U1, `docs/ui-roadmap.md`): `WorkflowParams.analyze(definition, registry, {start?})` runs a data
+flow over the graph without executing anything: every entry maps the `ParamSpec[]` arriving to the list leaving per
+port (`params()`, default unchanged; new or changed params get the entry as `source`), incoming edges are merged with
+`ParamSpecs.union` (missing on one edge → `partial`, type conflict → `unknown`), loops iterate to a fix point. Unknown
+types, broken configs and throwing handlers pass the params on, so drafts work. Implemented by Start (form values),
+Set, FieldTo, Split (`as`, `<as>Index`), Join (merge array key), Aggregate, SubWorkflow (`as`), UserTask
+(`resultKey`: outcome, values per form field, by, at). `ParamSpecs` holds the list helpers (set / remove / rename /
+copy with children, `fromValue`, `fromForm`).
 
 ### Step results
 

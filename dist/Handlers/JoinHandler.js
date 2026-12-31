@@ -1,4 +1,5 @@
-import { JoinMerge, JoinMode, JoinRest, SchemaJoinConfig } from '../Schemas/index.js';
+import { JoinMerge, JoinMode, JoinRest, SchemaJoinConfig, ParamType } from '../Schemas/index.js';
+import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
 export class JoinHandler {
@@ -21,6 +22,12 @@ export class JoinHandler {
     }
     outputs(config) {
         return config.timeout === undefined ? [{ name: Ports.ACTION }] : [{ name: Ports.ACTION }, { name: Ports.TIMEOUT }];
+    }
+    params(config, input) {
+        if ((config.merge ?? JoinMerge.array) !== JoinMerge.array) {
+            return [...input];
+        }
+        return ParamSpecs.set(input, { path: config.key ?? 'items', type: ParamType.array, description: 'Params of the joined tokens' });
     }
     compile(config) {
         if (config.mode === JoinMode.count && (config.count === undefined || !Number.isInteger(config.count) || config.count < 1)) {

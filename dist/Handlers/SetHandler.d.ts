@@ -1,4 +1,4 @@
-import { type SetConfig } from '../Schemas/index.js';
+import { type SetConfig, type ParamSpec } from '../Schemas/index.js';
 import type { EntryHandler, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
@@ -17,6 +17,7 @@ export declare class SetHandler implements EntryHandler<SetConfig> {
         keepOnly: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
     }>;
     outputs(): readonly PortDefinition[];
+    params(config: SetConfig, input: readonly ParamSpec[]): ParamSpec[];
     compile(config: SetConfig): SetConfig;
     protected static readonly _plans: WeakMap<SetConfig, SetPlan>;
     protected static _plan(config: SetConfig): SetPlan;

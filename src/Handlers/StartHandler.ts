@@ -1,10 +1,11 @@
 // New: basic entry Start (process trigger)
 import {FormValidator} from '../Model/FormValidator.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
+import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
-import {SchemaStartConfig, type StartConfig} from '../Schemas/index.js';
+import {SchemaStartConfig, type StartConfig, type ParamSpec} from '../Schemas/index.js';
 
 /**
  * Start - first entry of a process, passes the params on port action.
@@ -23,6 +24,16 @@ export class StartHandler implements EntryHandler<StartConfig> {
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];
+    }
+
+    /**
+     * The start form values are passed as params.
+     * @param {StartConfig} config
+     * @param {readonly ParamSpec[]} input
+     * @returns {ParamSpec[]}
+     */
+    public params(config: StartConfig, input: readonly ParamSpec[]): ParamSpec[] {
+        return ParamSpecs.set(input, ...ParamSpecs.fromForm(config.form));
     }
 
     /**

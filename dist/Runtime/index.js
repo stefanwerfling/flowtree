@@ -9,6 +9,7 @@ export * from './Limits.js';
 export * from './ParamPath.js';
 export * from './TextTemplate.js';
 export * from './Params.js';
+export * from './ParamSpecs.js';
 export * from './Ports.js';
 export * from './ReadonlyGlobalData.js';
 export * from './RuntimeException.js';
@@ -17,5 +18,6 @@ export * from './StepExecutor.js';
 export * from './StepResult.js';
 export * from './WorkflowCompiler.js';
 export * from './WorkflowHash.js';
+export * from './WorkflowParams.js';
 export * from './WorkflowRuntime.js';
 //# sourceMappingURL=index.js.map

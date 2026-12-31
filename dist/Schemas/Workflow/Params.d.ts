@@ -1,0 +1,19 @@
+import { ExtractSchemaResultType } from 'vts';
+export declare enum ParamType {
+    'string' = "string",
+    'number' = "number",
+    'boolean' = "boolean",
+    'date' = "date",
+    'object' = "object",
+    'array' = "array",
+    'unknown' = "unknown"
+}
+export declare const SchemaParamSpec: import("vts").ObjectSchema<{
+    path: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    type: import("vts").EnumSchema<ParamType>;
+    label: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    description: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    source: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    partial: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+}>;
+export type ParamSpec = ExtractSchemaResultType<typeof SchemaParamSpec>;

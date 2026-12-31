@@ -86,6 +86,17 @@
             "icon": "file",
             "istoggle": true,
             "links": []
+          },
+          {
+            "unid": "ad558c39-f884-4881-9eed-4cbb01ee95f5",
+            "name": "Params",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
           }
         ],
         "schemas": [],

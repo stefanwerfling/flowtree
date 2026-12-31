@@ -1,4 +1,5 @@
 import { SchemaSetConfig } from '../Schemas/index.js';
+import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
@@ -9,6 +10,17 @@ export class SetHandler {
     configSchema = SchemaSetConfig;
     outputs() {
         return [{ name: Ports.ACTION }];
+    }
+    params(config, input) {
+        let result = config.keepOnly === undefined ? [...input] : ParamSpecs.keepOnly(input, config.keepOnly);
+        for (const [target, source] of Object.entries(config.copy ?? {})) {
+            const copied = ParamSpecs.copy(input, source, target).filter((s) => ParamSpecs.isWithin(s.path, target));
+            result = ParamSpecs.set(result, ...copied);
+        }
+        for (const [target, value] of Object.entries(config.values ?? {})) {
+            result = ParamSpecs.set(result, ...ParamSpecs.fromValue(target, value));
+        }
+        return ParamSpecs.remove(result, ...config.remove ?? []);
     }
     compile(config) {
         for (const path of [

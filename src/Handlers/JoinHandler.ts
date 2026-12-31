@@ -1,6 +1,7 @@
 // New: basic entry Join
-import {type JoinArrival, type JoinConfig, JoinMerge, JoinMode, JoinRest, SchemaJoinConfig} from '../Schemas/index.js';
+import {type JoinArrival, type JoinConfig, JoinMerge, JoinMode, JoinRest, SchemaJoinConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
 import type {EntryHandler, JoinDecision, JoinView, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
+import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
@@ -45,6 +46,20 @@ export class JoinHandler implements EntryHandler<JoinConfig> {
 
     public outputs(config: JoinConfig): readonly PortDefinition[] {
         return config.timeout === undefined ? [{name: Ports.ACTION}] : [{name: Ports.ACTION}, {name: Ports.TIMEOUT}];
+    }
+
+    /**
+     * Merge array: the params of all tokens under `key`; object / first: the params of the tokens.
+     * @param {JoinConfig} config
+     * @param {readonly ParamSpec[]} input
+     * @returns {ParamSpec[]}
+     */
+    public params(config: JoinConfig, input: readonly ParamSpec[]): ParamSpec[] {
+        if ((config.merge ?? JoinMerge.array) !== JoinMerge.array) {
+            return [...input];
+        }
+
+        return ParamSpecs.set(input, {path: config.key ?? 'items', type: ParamType.array, description: 'Params of the joined tokens'});
     }
 
     public compile(config: JoinConfig): JoinConfig {

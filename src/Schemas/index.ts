@@ -58,6 +58,11 @@ export {
     FormFieldType,
 } from './Workflow/Form.js';
 export {
+    SchemaParamSpec,
+    ParamSpec,
+    ParamType,
+} from './Workflow/Params.js';
+export {
     SchemaEntryParamV1,
     EntryParamV1,
     SchemaEntryLinkV1,

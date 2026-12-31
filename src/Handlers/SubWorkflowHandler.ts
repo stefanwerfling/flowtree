@@ -1,6 +1,7 @@
 // New: basic entry SubWorkflow
-import {ProcessStatus, type ProcessState, SchemaSubWorkflowConfig, type SubWorkflowConfig} from '../Schemas/index.js';
+import {ProcessStatus, type ProcessState, SchemaSubWorkflowConfig, type SubWorkflowConfig, type ParamSpec, ParamType} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext, SubprocessOptions} from '../Runtime/EntryHandler.js';
+import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
@@ -46,6 +47,21 @@ export class SubWorkflowHandler implements EntryHandler<SubWorkflowConfig> {
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];
+    }
+
+    /**
+     * The child result under `as`; merged into the params without (its keys are not known here).
+     * @param {SubWorkflowConfig} config
+     * @param {readonly ParamSpec[]} input
+     * @param {string} port
+     * @returns {ParamSpec[]}
+     */
+    public params(config: SubWorkflowConfig, input: readonly ParamSpec[], port: string): ParamSpec[] {
+        if (port !== Ports.ACTION || config.as === undefined || config.as === '') {
+            return [...input];
+        }
+
+        return ParamSpecs.set(input, {path: config.as, type: ParamType.object, description: 'Result of the child process'});
     }
 
     public run(ctx: RunContext, params: Params, config: SubWorkflowConfig): StepResult | Promise<StepResult> {

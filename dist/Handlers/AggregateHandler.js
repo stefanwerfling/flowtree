@@ -1,4 +1,5 @@
-import { SchemaAggregateConfig } from '../Schemas/index.js';
+import { SchemaAggregateConfig, ParamType } from '../Schemas/index.js';
+import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { ParamPath } from '../Runtime/ParamPath.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
@@ -9,6 +10,10 @@ export class AggregateHandler {
     configSchema = SchemaAggregateConfig;
     outputs() {
         return [{ name: Ports.ACTION }];
+    }
+    params(config, input) {
+        const path = config.as ?? config.field;
+        return path === undefined || path === '' ? [...input] : ParamSpecs.set(input, { path: path, type: ParamType.array, description: `Values of ${config.field}` });
     }
     run(_ctx, params, config) {
         return Step.next(Ports.ACTION, { ...params, [config.as ?? config.field]: [ParamPath.get(params, config.field)] });

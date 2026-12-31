@@ -1,4 +1,4 @@
-import { type FormSpec, type TaskInfo, type TaskOutcome, TaskPriority, type UserTaskConfig } from '../Schemas/index.js';
+import { type FormSpec, type TaskInfo, type TaskOutcome, TaskPriority, type UserTaskConfig, type ParamSpec } from '../Schemas/index.js';
 import type { EntryHandler, PortDefinition, RunContext } from '../Runtime/EntryHandler.js';
 import type { Params } from '../Runtime/Params.js';
 import { type StepResult } from '../Runtime/StepResult.js';
@@ -61,6 +61,7 @@ export declare class UserTaskHandler implements EntryHandler<UserTaskConfig> {
     readonly ownerOnly = true;
     static outcomes(config: UserTaskConfig): readonly TaskOutcome[];
     outputs(config: UserTaskConfig): readonly PortDefinition[];
+    params(config: UserTaskConfig, input: readonly ParamSpec[], port: string): ParamSpec[];
     compile(config: UserTaskConfig): UserTaskConfig;
     run(ctx: RunContext, params: Params, config: UserTaskConfig): StepResult;
     protected _create(ctx: RunContext, params: Params, config: UserTaskConfig): StepResult;

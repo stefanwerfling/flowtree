@@ -1,7 +1,7 @@
 // New: handler API of the token runtime (behaviour behind an entry type)
 import type {Schema} from 'vts';
 import type {Logger} from '../Core/Logger/Logger.js';
-import type {JoinArrival, ProcessState, ScopeFrame, TokenWait} from '../Schemas/index.js';
+import type {JoinArrival, ParamSpec, ProcessState, ScopeFrame, TokenWait} from '../Schemas/index.js';
 import type {CredentialAccess} from '../Spi/CredentialProvider.js';
 import type {Params} from './Params.js';
 import type {StepResult} from './StepResult.js';
@@ -209,6 +209,13 @@ export type EntryHandler<C = Record<string, unknown>> = {
      * Output ports, may depend on the config.
      */
     outputs(config: C): readonly PortDefinition[];
+
+    /**
+     * Design-time params leaving on output `port`, given the params arriving (`WorkflowParams`, value pickers of a
+     * UI). Default: unchanged. Params that are new or changed get this entry as `source` from the analysis. Must not
+     * throw for an incomplete config.
+     */
+    params?(config: C, input: readonly ParamSpec[], port: string): readonly ParamSpec[];
 
     /**
      * Migrate a config written for an older handler version.

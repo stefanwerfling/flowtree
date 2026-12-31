@@ -1,4 +1,5 @@
 import { SchemaFieldToConfig } from '../Schemas/index.js';
+import { ParamSpecs } from '../Runtime/ParamSpecs.js';
 import { Ports } from '../Runtime/Ports.js';
 import { Step } from '../Runtime/StepResult.js';
 export class FieldToHandler {
@@ -8,6 +9,13 @@ export class FieldToHandler {
     configSchema = SchemaFieldToConfig;
     outputs() {
         return [{ name: Ports.ACTION }];
+    }
+    params(config, input) {
+        let result = [...input];
+        for (const [from, to] of Object.entries(config.fieldTo ?? {})) {
+            result = ParamSpecs.rename(result, from, to);
+        }
+        return result;
     }
     run(_ctx, params, config) {
         const result = { ...params };
