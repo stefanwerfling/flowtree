@@ -1,21 +1,45 @@
 // New: basic entry Start (process trigger)
+import {FormValidator} from '../Model/FormValidator.js';
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
+import {SchemaStartConfig, type StartConfig} from '../Schemas/index.js';
 
 /**
  * Start - first entry of a process, passes the params on port action.
+ *
+ * The optional `form` describes the start form a node shows to people starting the workflow; the node validates the
+ * values (FormValidator) and passes them as the start params. The handler does not check params: other triggers
+ * (API, schedules, sub-workflows) pass theirs unchanged.
  */
-export class StartHandler implements EntryHandler<Record<string, unknown>> {
+export class StartHandler implements EntryHandler<StartConfig> {
 
     public readonly type = 'Start';
     public readonly version = 1;
     public readonly category = 'flow';
     public readonly start = true;
+    public readonly configSchema = SchemaStartConfig;
 
     public outputs(): readonly PortDefinition[] {
         return [{name: Ports.ACTION}];
+    }
+
+    /**
+     * Check the start form.
+     * @param {StartConfig} config
+     * @returns {StartConfig}
+     */
+    public compile(config: StartConfig): StartConfig {
+        if (config.form !== undefined) {
+            const issues = FormValidator.check(config.form).map((issue: string): string => `form.${issue}`);
+
+            if (issues.length > 0) {
+                throw new Error(issues.join('; '));
+            }
+        }
+
+        return config;
     }
 
     public run(_ctx: RunContext, params: Params): StepResult {

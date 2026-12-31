@@ -8,7 +8,7 @@ export { SchemaFormFieldOption, SchemaFormFieldCondition, SchemaFormField, Schem
 export { SchemaEntryParamV1, SchemaEntryLinkV1, SchemaEntryV1, SchemaWorkflowV1, } from './Legacy/WorkflowV1.js';
 export { SchemaScopeFrame, SchemaStopError, SchemaTokenStop, SchemaTokenWait, SchemaTokenRemote, SchemaToken, SchemaJoinArrival, SchemaJoinState, SchemaRecordJoinState, SchemaProcessStats, SchemaTraceRecord, SchemaProcessState, ProcessStatus, TokenStatus, StopReason, } from './Process/ProcessState.js';
 export { SchemaTaskOutcome, SchemaTaskAssignees, SchemaTaskFieldError, SchemaTaskInfo, SchemaTaskSubmission, TaskPriority, } from './Process/Task.js';
-export { SchemaEndConfig, SchemaConditionConfig, SchemaSwitchCase, SchemaSwitchConfig, SchemaSetConfig, SchemaSplitConfig, SchemaJoinConfig, SchemaAggregateConfig, SchemaWaitConfig, SchemaSubWorkflowConfig, SchemaUserTaskAssignees, SchemaUserTaskDue, SchemaUserTaskConfig, ConditionOperator, JoinMode, JoinMerge, JoinRest, } from './Entries/Basic.js';
+export { SchemaStartConfig, SchemaEndConfig, SchemaConditionConfig, SchemaSwitchCase, SchemaSwitchConfig, SchemaSetConfig, SchemaSplitConfig, SchemaJoinConfig, SchemaAggregateConfig, SchemaWaitConfig, SchemaSubWorkflowConfig, SchemaUserTaskAssignees, SchemaUserTaskDue, SchemaUserTaskConfig, ConditionOperator, JoinMode, JoinMerge, JoinRest, } from './Entries/Basic.js';
 export { SchemaEqualConfig, SchemaFieldToConfig, } from './Entries/Legacy.js';
 export { SchemaEmitOutput, SchemaWaitSpec, SchemaStepResultData, StepKind, } from './Protocol/Step.js';
 export { SchemaRemoteStepEntry, SchemaRemoteStepRequest, SchemaRemoteStepResult, SchemaRemoteSubprocessRequest, SchemaRemoteSubprocessResult, SchemaRemoteCancel, } from './Protocol/Remote.js';

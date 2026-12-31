@@ -27,6 +27,32 @@ export declare enum JoinRest {
     'cancel' = "cancel",
     'continue' = "continue"
 }
+export declare const SchemaStartConfig: import("vts").ObjectSchema<{
+    form: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        fields: import("vts").ArraySchema<import("vts").ObjectSchema<{
+            key: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            type: import("vts").EnumSchema<import("../Workflow/Form.js").FormFieldType>;
+            label: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            help: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            required: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            default: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            options: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+                value: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+                label: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+            }>>>;
+            min: import("vts").OptionalSchema<import("vts").NumberSchema>;
+            max: import("vts").OptionalSchema<import("vts").NumberSchema>;
+            pattern: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            readOnly: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            visibleIf: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+                key: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+                equals: import("vts").UnknownSchema;
+            }>>;
+        }>>;
+    }>>;
+    description: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+}>;
+export type StartConfig = ExtractSchemaResultType<typeof SchemaStartConfig>;
 export declare const SchemaEndConfig: import("vts").ObjectSchema<{
     terminate: import("vts").OptionalSchema<import("vts").BooleanSchema>;
 }>;

@@ -1,6 +1,42 @@
 {
   "schemas": [
     {
+      "unid": "97de5874-4639-49ba-9b75-e2928f22db51",
+      "name": "StartConfig",
+      "description": "Config of Start (optional start form for people starting the workflow)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 360
+      },
+      "fields": [
+        {
+          "unid": "1a4c48f6-9a87-4c5a-aa8f-b3aca3b32ba7",
+          "name": "form",
+          "type": {
+            "type": "8dd97807-7286-4433-a970-b24ebab7a816",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Start form: its values become the start params (start page of the node; other triggers pass their params unchecked)"
+        },
+        {
+          "unid": "6cb05f4d-3be3-4a20-905d-38b30a3cb0e3",
+          "name": "description",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Text shown above the start form, plain text"
+        }
+      ]
+    },
+    {
       "unid": "98b952ba-f777-477a-bd12-361dcc19adde",
       "name": "EndConfig",
       "description": "Config of End",

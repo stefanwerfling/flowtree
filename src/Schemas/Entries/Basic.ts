@@ -1,6 +1,6 @@
 import {ExtractSchemaResultType, Vts} from 'vts';
-import {SchemaRecordUnknown, SchemaRecordString} from '../Workflow/Common.js';
 import {SchemaFormSpec} from '../Workflow/Form.js';
+import {SchemaRecordUnknown, SchemaRecordString} from '../Workflow/Common.js';
 import {SchemaTaskOutcome, TaskPriority} from '../Process/Task.js';
 
 /**
@@ -45,6 +45,22 @@ export enum JoinRest {
     'cancel' = 'cancel',
     'continue' = 'continue',
 }
+
+/**
+ * Schema of StartConfig
+ * Config of Start (optional start form for people starting the workflow)
+ */
+export const SchemaStartConfig = Vts.object({
+    form: Vts.optional(SchemaFormSpec),
+    description: Vts.optional(Vts.string({description: 'Text shown above the start form, plain text'})),
+}, {
+    description: 'Config of Start (optional start form for people starting the workflow)',
+});
+
+/**
+ * Type of schema StartConfig
+ */
+export type StartConfig = ExtractSchemaResultType<typeof SchemaStartConfig>;
 
 /**
  * Schema of EndConfig

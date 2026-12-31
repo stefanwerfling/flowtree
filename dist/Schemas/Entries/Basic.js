@@ -1,6 +1,6 @@
 import { Vts } from 'vts';
-import { SchemaRecordUnknown, SchemaRecordString } from '../Workflow/Common.js';
 import { SchemaFormSpec } from '../Workflow/Form.js';
+import { SchemaRecordUnknown, SchemaRecordString } from '../Workflow/Common.js';
 import { SchemaTaskOutcome, TaskPriority } from '../Process/Task.js';
 export var ConditionOperator;
 (function (ConditionOperator) {
@@ -33,6 +33,12 @@ export var JoinRest;
     JoinRest["cancel"] = "cancel";
     JoinRest["continue"] = "continue";
 })(JoinRest || (JoinRest = {}));
+export const SchemaStartConfig = Vts.object({
+    form: Vts.optional(SchemaFormSpec),
+    description: Vts.optional(Vts.string({ description: 'Text shown above the start form, plain text' })),
+}, {
+    description: 'Config of Start (optional start form for people starting the workflow)',
+});
 export const SchemaEndConfig = Vts.object({
     terminate: Vts.optional(Vts.boolean({ description: 'End the whole process (cancel the other tokens)' })),
 }, {

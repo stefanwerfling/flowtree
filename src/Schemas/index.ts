@@ -110,6 +110,8 @@ export {
     TaskPriority,
 } from './Process/Task.js';
 export {
+    SchemaStartConfig,
+    StartConfig,
     SchemaEndConfig,
     EndConfig,
     SchemaConditionConfig,
