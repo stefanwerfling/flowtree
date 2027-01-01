@@ -1,4 +1,15 @@
 import { AggregateHandler } from './AggregateHandler.js';
+import { CalculateHandler } from './CalculateHandler.js';
+import { CounterHandler } from './CounterHandler.js';
+import { DateTimeHandler } from './DateTimeHandler.js';
+import { FieldsHandler } from './FieldsHandler.js';
+import { FilterHandler } from './FilterHandler.js';
+import { JsonHandler } from './JsonHandler.js';
+import { LimitHandler } from './LimitHandler.js';
+import { SortHandler } from './SortHandler.js';
+import { StopErrorHandler } from './StopErrorHandler.js';
+import { TextHandler } from './TextHandler.js';
+import { UniqueHandler } from './UniqueHandler.js';
 import { ConditionHandler } from './ConditionHandler.js';
 import { EndHandler } from './EndHandler.js';
 import { EqualHandler } from './EqualHandler.js';
@@ -30,5 +41,16 @@ export const registerBasicHandlers = (registry) => registry
     .register(new EqualHandler())
     .register(new FieldToHandler())
     .register(new ScheduleHandler())
-    .register(new ErrorTriggerHandler());
+    .register(new ErrorTriggerHandler())
+    .register(new FilterHandler())
+    .register(new SortHandler())
+    .register(new LimitHandler())
+    .register(new UniqueHandler())
+    .register(new FieldsHandler())
+    .register(new JsonHandler())
+    .register(new TextHandler())
+    .register(new DateTimeHandler())
+    .register(new CalculateHandler())
+    .register(new StopErrorHandler())
+    .register(new CounterHandler());
 //# sourceMappingURL=BasicHandlers.js.map

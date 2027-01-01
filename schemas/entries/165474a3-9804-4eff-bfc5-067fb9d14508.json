@@ -1,0 +1,370 @@
+{
+  "schemas": [
+    {
+      "unid": "31196c28-b867-4f19-a4f5-3a51f93d0d1e",
+      "name": "SortKey",
+      "description": "A sort key",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "f2259323-4802-4a9a-b970-0171e6448422",
+          "name": "path",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Path in the element (empty: the element itself)"
+        },
+        {
+          "unid": "21c2084f-fb74-461f-b75e-41d5e93346e5",
+          "name": "direction",
+          "type": {
+            "type": "025bb574-f887-417d-aa2b-a38acfe5e80d",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "asc (default) or desc"
+        },
+        {
+          "unid": "9da4f0b0-1ecc-409d-a10a-4fa27c0b95e1",
+          "name": "kind",
+          "type": {
+            "type": "60088d46-4493-4ec0-b59c-d555ece3d77f",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Compare as (default auto: numbers as numbers, else texts)"
+        }
+      ]
+    },
+    {
+      "unid": "b03df865-fb02-4b08-8de4-ce4cd5dfc323",
+      "name": "FilterConfig",
+      "description": "Config of Filter (keeps the elements of a list that match the rules)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 420
+      },
+      "fields": [
+        {
+          "unid": "63b02873-4b23-444c-8443-9f7be4f9ec90",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the list"
+        },
+        {
+          "unid": "348bba22-813c-4b30-84ed-667bb58ba974",
+          "name": "as",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Name of the element in the rules (default item)"
+        },
+        {
+          "unid": "5b6a68aa-6874-4555-913e-54e927693aa9",
+          "name": "match",
+          "type": {
+            "type": "7448c47c-e042-4b7c-a8bd-a277e4b5e34c",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "all (default) or any rule"
+        },
+        {
+          "unid": "0fa86718-9a37-443d-94c0-428cde50d52f",
+          "name": "rules",
+          "type": {
+            "type": "67385b3f-c1fd-4681-a43c-19d5d09aeb1d",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Rules, e.g. item.total greater than 100"
+        },
+        {
+          "unid": "9c942034-ae73-4ce4-891d-5c4b3f5e1591",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the kept elements (default: the list)"
+        },
+        {
+          "unid": "7f735480-5273-49ef-a43b-210b397c2112",
+          "name": "removed",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the removed elements (default: not kept)"
+        }
+      ]
+    },
+    {
+      "unid": "2f03e2ba-2f2e-4c0e-a084-902e97ae09ac",
+      "name": "SortConfig",
+      "description": "Config of Sort (sorts a list)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 800
+      },
+      "fields": [
+        {
+          "unid": "d06af7a2-b735-4a44-a51e-f8d136492562",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the list"
+        },
+        {
+          "unid": "3a0280bc-68a1-42e9-8031-190863cd26b3",
+          "name": "keys",
+          "type": {
+            "type": "31196c28-b867-4f19-a4f5-3a51f93d0d1e",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Sort keys in order (default: the elements themselves)"
+        },
+        {
+          "unid": "747a6bf1-6c61-4b52-83c8-320045a2506d",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the sorted list (default: the list)"
+        }
+      ]
+    },
+    {
+      "unid": "846e825d-0bd5-4bfd-a27a-5ccb670f1ca8",
+      "name": "LimitConfig",
+      "description": "Config of Limit (keeps the first or last elements of a list)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1180
+      },
+      "fields": [
+        {
+          "unid": "c99a2261-5a08-4c1e-b3ba-716d281d3b63",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the list"
+        },
+        {
+          "unid": "f33bcca3-0305-48be-9b3b-2649bb7cb2cc",
+          "name": "count",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Elements kept"
+        },
+        {
+          "unid": "b31c2c85-2a36-4682-8964-68fad9ce29ed",
+          "name": "from",
+          "type": {
+            "type": "d76e28dc-063a-43ad-acbf-8566b330d4b0",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "first (default) or last"
+        },
+        {
+          "unid": "5eb264ae-7b04-41e8-bebf-c74fd6aff824",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the result (default: the list)"
+        }
+      ]
+    },
+    {
+      "unid": "c141c888-fe43-4456-85f4-8d3ff8e1ef13",
+      "name": "UniqueConfig",
+      "description": "Config of Unique (removes duplicates from a list)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1560
+      },
+      "fields": [
+        {
+          "unid": "5d9ca011-e433-4c95-b4d9-f443a1fbccbb",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the list"
+        },
+        {
+          "unid": "9fa01bb1-fe90-4c95-8228-8db75f9e272a",
+          "name": "paths",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Paths in the element that make it unique (default: the whole element)"
+        },
+        {
+          "unid": "2f83a4a9-2c4e-4bc9-8d1b-cb4e6c748f67",
+          "name": "keepLast",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Keep the last duplicate instead of the first"
+        },
+        {
+          "unid": "3a1e881c-092b-4f4c-987c-ddc91a4e4a58",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the result (default: the list)"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "025bb574-f887-417d-aa2b-a38acfe5e80d",
+      "name": "SortDirection",
+      "description": "Sort direction",
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "7b3ed85c-6514-46a0-8a53-dc252a72c3bf",
+          "name": "asc",
+          "value": "asc"
+        },
+        {
+          "unid": "80079d52-c4fe-46e5-a89e-9d7ce3bceb60",
+          "name": "desc",
+          "value": "desc"
+        }
+      ]
+    },
+    {
+      "unid": "60088d46-4493-4ec0-b59c-d555ece3d77f",
+      "name": "SortKind",
+      "description": "How values are compared",
+      "pos": {
+        "x": 420,
+        "y": 300
+      },
+      "values": [
+        {
+          "unid": "b9d3d69c-3e2d-4eeb-8cd0-885eeb20a42c",
+          "name": "auto",
+          "value": "auto"
+        },
+        {
+          "unid": "284930f4-7b4b-4426-ac59-b15940d35bec",
+          "name": "number",
+          "value": "number"
+        },
+        {
+          "unid": "97d56806-c044-4208-8fd8-27497b52dc8f",
+          "name": "text",
+          "value": "text"
+        },
+        {
+          "unid": "5eff6326-0a93-4f24-9148-034662247342",
+          "name": "date",
+          "value": "date"
+        }
+      ]
+    },
+    {
+      "unid": "d76e28dc-063a-43ad-acbf-8566b330d4b0",
+      "name": "LimitFrom",
+      "description": "Which end of the list is kept",
+      "pos": {
+        "x": 420,
+        "y": 560
+      },
+      "values": [
+        {
+          "unid": "010107c7-06a0-4c43-9491-182ea28c2d5e",
+          "name": "first",
+          "value": "first"
+        },
+        {
+          "unid": "3097f931-e95e-4d62-9ff9-74a0d889549e",
+          "name": "last",
+          "value": "last"
+        }
+      ]
+    }
+  ],
+  "links": []
+}

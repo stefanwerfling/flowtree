@@ -296,6 +296,16 @@ declares, or none), `subprocess()` starts the child on the executing node.
 `Equal`/`FieldTo` keep their format 1 semantics. Helpers: `TextTemplate` (`{{params.a.b}}`, paths only) and
 `FormValidator` (`check(spec)`, `validate(spec, values)`).
 
+Lists and data (E2 of `docs/entries-roadmap.md`), all on params alone: `Filter` (rules of Condition on each element
+`item` / `itemIndex`, kept elements at the list or `target`, removed ones at `removed`), `Sort` (keys with path,
+direction, kind auto / number / text / date; missing values last, stable), `Limit` (first / last n), `Unique` (by paths or
+the whole element), `Fields` (rename, remove, keep only), `Json` (parse / stringify; port `error`), `Text` (between,
+replace, case, trim, match, extract, split, join, length; placeholders in its texts), `DateTime` (now, add / subtract,
+format, parts, between, round, info with German holidays; wall clock of a time zone, default UTC; port `error`),
+`Calculate` (`Formula`: safe parser, + - * / % ^, min max round floor ceil abs sqrt, params by path; port `error`),
+`StopError` (fails the token with a message), `Counter` (per process in the global data `counter.<name>`).
+Error ports pass `error: {name, message}` like `onError: port`. Helpers: `ListParam`, `DateValue`, `Holidays`, `Formula`.
+
 Triggers (E1 of `docs/entries-roadmap.md`): `Schedule` (rules every N seconds / minutes / hours / days / months,
 weekdays, or cron, in a time zone; params of the config + `schedule.at`) and `ErrorTrigger` (a failed process of another
 workflow of the same tenant; params `failed.*`). Both are fired by `ProcessTriggers` (`ProcessEngine.triggers`):

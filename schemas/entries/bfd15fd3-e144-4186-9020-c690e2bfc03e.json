@@ -1,0 +1,738 @@
+{
+  "schemas": [
+    {
+      "unid": "aeb9ed0a-7839-4745-bbbf-53d7fb12a691",
+      "name": "FieldsConfig",
+      "description": "Config of Fields (rename, remove or keep params)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "24f0f340-7579-483c-970d-a051e5c8420a",
+          "name": "rename",
+          "type": {
+            "type": "be9adfeb-d298-4471-b51b-684a4f4ee0a3",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Old path -> new path"
+        },
+        {
+          "unid": "7bcae2ce-a45e-449d-92b9-0a425019c75b",
+          "name": "remove",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Paths removed"
+        },
+        {
+          "unid": "c666f7ed-b5bc-4476-8bf4-e99a27fb13d4",
+          "name": "keep",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Only these paths are kept (after rename and remove)"
+        }
+      ]
+    },
+    {
+      "unid": "04ce7acf-3608-46e3-8b0d-cf02f4e78ac4",
+      "name": "JsonConfig",
+      "description": "Config of Json (text to data and back)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 420
+      },
+      "fields": [
+        {
+          "unid": "834109ca-f7ea-47e0-92cc-cf8cf331a45a",
+          "name": "mode",
+          "type": {
+            "type": "d7f2156d-ddc7-404f-be97-adb708672174",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "parse: JSON text to data, stringify: data to JSON text"
+        },
+        {
+          "unid": "1944eb8f-9042-4503-91f4-b7f1396a1b24",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the value"
+        },
+        {
+          "unid": "8d701610-16b5-40c5-bd33-5f8e5830ab06",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the result (default: the value)"
+        },
+        {
+          "unid": "f031f293-5f62-4a66-b411-3c3e069e77c9",
+          "name": "pretty",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "stringify: indented text"
+        }
+      ]
+    },
+    {
+      "unid": "57ad9cec-85e5-43d0-8bc8-6580269a910c",
+      "name": "TextConfig",
+      "description": "Config of Text (works on a text param)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 800
+      },
+      "fields": [
+        {
+          "unid": "96f4f21e-9a19-481b-a0d1-89e062079c54",
+          "name": "operation",
+          "type": {
+            "type": "d4e0bc89-5781-4b57-b070-06aad817ce16",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "What to do"
+        },
+        {
+          "unid": "f915351e-7999-4f4c-a8b3-4a77b27c3b5b",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the text (join: of the list)"
+        },
+        {
+          "unid": "f47c42e2-6f48-451a-9ddc-1704664132f9",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the result (default: the text)"
+        },
+        {
+          "unid": "ad678fed-1802-4eff-a8bb-06958818bea4",
+          "name": "start",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "between: text before the part (placeholders)"
+        },
+        {
+          "unid": "9a6dd4e5-dfab-4ba7-910b-c31a7ffba5d0",
+          "name": "end",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "between: text after the part (placeholders)"
+        },
+        {
+          "unid": "254c091b-7bad-4035-8506-e7967ed449d7",
+          "name": "search",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "replace / match / extract: text or regular expression (placeholders)"
+        },
+        {
+          "unid": "803337d9-db4d-49b9-a156-deee019203b4",
+          "name": "replacement",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "replace: new text, $1 for a group with regex (placeholders)"
+        },
+        {
+          "unid": "f5dc5f12-109b-47b3-a30b-72b014a027ca",
+          "name": "regex",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "search is a regular expression"
+        },
+        {
+          "unid": "84ac7a63-fdeb-4013-add2-1d687f6bab7f",
+          "name": "ignoreCase",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Ignore case"
+        },
+        {
+          "unid": "95590846-bed4-424f-b027-e57a64d809c8",
+          "name": "all",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "replace / extract: every occurrence (default: the first)"
+        },
+        {
+          "unid": "73c86244-cafb-427f-979c-ad8954cc2e0d",
+          "name": "separator",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "split / join: separator (default \",\")"
+        }
+      ]
+    },
+    {
+      "unid": "6e7f7d3a-b9e4-4912-b927-9373466e1d3c",
+      "name": "DateTimeConfig",
+      "description": "Config of DateTime (dates as ISO texts or Unix ms)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1180
+      },
+      "fields": [
+        {
+          "unid": "6e0b0c25-364f-4f73-a910-140dcac0d01b",
+          "name": "operation",
+          "type": {
+            "type": "de29cf80-4157-4025-9234-22ee8dac6326",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "What to do"
+        },
+        {
+          "unid": "de19dffc-672d-488e-8bdb-8a691a6a527f",
+          "name": "field",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the date (now: none)"
+        },
+        {
+          "unid": "d8660d3a-8a54-40a5-9d77-b356156fc9ff",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the result (default: the date; now: date, between: span, parts / info: dateInfo)"
+        },
+        {
+          "unid": "39332c1e-38b5-46c2-a82a-3830158ca94e",
+          "name": "amount",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "add / subtract: how many units; round: step in units (default 1)"
+        },
+        {
+          "unid": "5863388b-8296-45a0-a540-3c8405153bc8",
+          "name": "amountFrom",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "add / subtract: param path of the amount"
+        },
+        {
+          "unid": "c563de6b-667c-456e-9b82-f87de1cf6850",
+          "name": "unit",
+          "type": {
+            "type": "ae058aa5-066a-4e30-a85c-1f54904c4382",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "add / subtract / between / round: unit (default days)"
+        },
+        {
+          "unid": "f9e0e747-f038-4b94-925a-ceaf4107d88d",
+          "name": "format",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "format: pattern like dd.MM.yyyy HH:mm, or iso / ms; result of the other operations (default iso)"
+        },
+        {
+          "unid": "9fdff0cb-144c-4899-a78d-0fda0a2e1af1",
+          "name": "timezone",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "IANA time zone of the wall clock and of texts without offset (default UTC)"
+        },
+        {
+          "unid": "12b2b777-3bf0-483a-9c09-35e4f195fc4b",
+          "name": "to",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "between: param path of the second date"
+        },
+        {
+          "unid": "094bea2e-684d-4dc4-acdc-0a276a783280",
+          "name": "round",
+          "type": {
+            "type": "1204c334-7eb4-467e-b6fb-a54afcf8f833",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "round: down (default), up or nearest"
+        },
+        {
+          "unid": "6b59ec3a-5bc5-4287-8fc9-c767925030fd",
+          "name": "region",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "info: German state for the holidays, e.g. BY (default: nationwide only)"
+        }
+      ]
+    },
+    {
+      "unid": "d8621db2-a2a5-40be-986e-38afffba3398",
+      "name": "CalculateConfig",
+      "description": "Config of Calculate (a formula with params)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1560
+      },
+      "fields": [
+        {
+          "unid": "c95a57ca-cedb-46c7-a748-db31a0049e1f",
+          "name": "formula",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Formula, e.g. (price * count) * 1.19; params by path, functions min max round floor ceil abs sqrt"
+        },
+        {
+          "unid": "47a9d2a9-4233-40bd-945f-5675d3681dff",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the result (default result)"
+        },
+        {
+          "unid": "93aeed72-1c1d-4d14-86af-347358c21655",
+          "name": "decimals",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Round the result to decimals"
+        }
+      ]
+    },
+    {
+      "unid": "14265d32-31a6-473b-b280-3c0f62dea6c9",
+      "name": "StopErrorConfig",
+      "description": "Config of StopError (fails the process)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 1940
+      },
+      "fields": [
+        {
+          "unid": "bf8fd113-4665-48c1-a492-180ed53ef73f",
+          "name": "message",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Error message (placeholders)"
+        }
+      ]
+    },
+    {
+      "unid": "2ec0c542-a598-4998-ad2b-7b35dbd42ba4",
+      "name": "CounterConfig",
+      "description": "Config of Counter (a number kept in the process)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 2320
+      },
+      "fields": [
+        {
+          "unid": "acee8690-da9f-4a89-826c-26c57dc99fd8",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Name of the counter"
+        },
+        {
+          "unid": "70756dde-077a-46cd-a21a-4c679f0dd8b1",
+          "name": "step",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Added on every run (default 1)"
+        },
+        {
+          "unid": "3b351050-02b7-44ba-84d9-ec5b94173407",
+          "name": "start",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Value before the first run (default 0)"
+        },
+        {
+          "unid": "61efc9fa-6e1e-42b2-af73-20a0c1c71d24",
+          "name": "reset",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Set to start instead of counting"
+        },
+        {
+          "unid": "bf22a7d9-3ad3-4f00-814d-7ebbd3232199",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the value (default: the name)"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "d7f2156d-ddc7-404f-be97-adb708672174",
+      "name": "JsonMode",
+      "description": "Direction of Json",
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "694bc12b-769e-43d8-9c35-ce48a605cc6d",
+          "name": "parse",
+          "value": "parse"
+        },
+        {
+          "unid": "4da5c6bd-9874-42d1-8e25-dadf97330e91",
+          "name": "stringify",
+          "value": "stringify"
+        }
+      ]
+    },
+    {
+      "unid": "d4e0bc89-5781-4b57-b070-06aad817ce16",
+      "name": "TextOperation",
+      "description": "Operation of Text",
+      "pos": {
+        "x": 420,
+        "y": 300
+      },
+      "values": [
+        {
+          "unid": "d9b188c3-e594-4a42-bfe4-57d13c084f46",
+          "name": "between",
+          "value": "between"
+        },
+        {
+          "unid": "d7231fea-c5c7-429d-8ab9-c72582553372",
+          "name": "replace",
+          "value": "replace"
+        },
+        {
+          "unid": "1f72ef24-4da8-493e-b29f-50490b67431b",
+          "name": "upper",
+          "value": "upper"
+        },
+        {
+          "unid": "233005a2-8dfe-4119-b451-c15964ff556c",
+          "name": "lower",
+          "value": "lower"
+        },
+        {
+          "unid": "f878cd37-7120-4c95-9a08-89320c736ad6",
+          "name": "capitalize",
+          "value": "capitalize"
+        },
+        {
+          "unid": "1ca7c04f-c4e4-4bcf-83c5-f926ee4bf812",
+          "name": "trim",
+          "value": "trim"
+        },
+        {
+          "unid": "24e73b23-df5c-4518-8f70-9d97e6b6a55f",
+          "name": "match",
+          "value": "match"
+        },
+        {
+          "unid": "81a9f8bd-95d1-458e-ab13-55cae17135e3",
+          "name": "extract",
+          "value": "extract"
+        },
+        {
+          "unid": "bf773447-883f-4ab5-a728-02f586c4598d",
+          "name": "split",
+          "value": "split"
+        },
+        {
+          "unid": "2c4aac01-1ebd-4b51-ac2f-3bb3afdd7d3b",
+          "name": "join",
+          "value": "join"
+        },
+        {
+          "unid": "eb2360d9-3e7d-4cb8-a99e-7d8c41bf2e1f",
+          "name": "length",
+          "value": "length"
+        }
+      ]
+    },
+    {
+      "unid": "de29cf80-4157-4025-9234-22ee8dac6326",
+      "name": "DateOperation",
+      "description": "Operation of DateTime",
+      "pos": {
+        "x": 420,
+        "y": 560
+      },
+      "values": [
+        {
+          "unid": "e5c66dc7-9f68-43c4-8476-eeb055736a05",
+          "name": "now",
+          "value": "now"
+        },
+        {
+          "unid": "16b421c2-14c1-4bbb-a614-69f1358b50c6",
+          "name": "add",
+          "value": "add"
+        },
+        {
+          "unid": "96c919cb-c2d1-4e56-98d0-3fbf13803c0f",
+          "name": "subtract",
+          "value": "subtract"
+        },
+        {
+          "unid": "0fc64c56-2c9e-4e16-a71f-92b9782b6ef0",
+          "name": "format",
+          "value": "format"
+        },
+        {
+          "unid": "eb1cc316-a115-4784-aa94-8de400ac9b08",
+          "name": "parts",
+          "value": "parts"
+        },
+        {
+          "unid": "ef46842d-6951-4b6b-b9cb-7a1fb57ab3cc",
+          "name": "between",
+          "value": "between"
+        },
+        {
+          "unid": "4a6990d9-ac96-4330-8963-b0caef873528",
+          "name": "round",
+          "value": "round"
+        },
+        {
+          "unid": "d1c83d79-a3cb-452c-bda2-36bcbfab56ea",
+          "name": "info",
+          "value": "info"
+        }
+      ]
+    },
+    {
+      "unid": "ae058aa5-066a-4e30-a85c-1f54904c4382",
+      "name": "DateUnit",
+      "description": "Unit of a time span",
+      "pos": {
+        "x": 420,
+        "y": 820
+      },
+      "values": [
+        {
+          "unid": "e00fbb66-dae6-4bae-8160-8dab31c5d35e",
+          "name": "milliseconds",
+          "value": "milliseconds"
+        },
+        {
+          "unid": "40140c80-b6e2-4e4d-8390-fd5bd03e80fa",
+          "name": "seconds",
+          "value": "seconds"
+        },
+        {
+          "unid": "d358aa94-2b4e-4f60-95ce-a216fb578087",
+          "name": "minutes",
+          "value": "minutes"
+        },
+        {
+          "unid": "0078b6b9-ca92-4973-ab88-ddc184ae8c58",
+          "name": "hours",
+          "value": "hours"
+        },
+        {
+          "unid": "9fb29314-ec8c-4287-8e9c-996c3ae75272",
+          "name": "days",
+          "value": "days"
+        },
+        {
+          "unid": "8f616b22-0cc7-4707-a78b-7c53c1e6c903",
+          "name": "weeks",
+          "value": "weeks"
+        },
+        {
+          "unid": "06378ace-3889-46dd-a6d3-9a7970143206",
+          "name": "months",
+          "value": "months"
+        },
+        {
+          "unid": "d2bf0d3c-b00e-4de0-90d7-4fc71d626c1a",
+          "name": "years",
+          "value": "years"
+        }
+      ]
+    },
+    {
+      "unid": "1204c334-7eb4-467e-b6fb-a54afcf8f833",
+      "name": "DateRound",
+      "description": "Rounding of a time",
+      "pos": {
+        "x": 800,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "50bd5ea6-3b93-4e3d-ad49-4afe608a72a2",
+          "name": "down",
+          "value": "down"
+        },
+        {
+          "unid": "505ef126-2f75-4537-aa4d-bb797c8c6663",
+          "name": "up",
+          "value": "up"
+        },
+        {
+          "unid": "915364a0-c203-41b3-a13e-634fd2abe4a4",
+          "name": "nearest",
+          "value": "nearest"
+        }
+      ]
+    }
+  ],
+  "links": []
+}

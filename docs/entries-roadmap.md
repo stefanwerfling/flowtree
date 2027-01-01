@@ -1,6 +1,6 @@
 # Entries roadmap: more building blocks for workflows
 
-Status: E1 done (2027-01-01), E2–E4 planned. Stages executed in order. Each entry lists where it goes: **core** (flowtree,
+Status: E1 and E2 done (2027-01-01), E3–E4 planned. Stages executed in order. Each entry lists where it goes: **core** (flowtree,
 browser safe, no dependencies beyond `vts`), **node** (flowtree-node, needs the server: store, HTTP, credentials,
 users) or **plugin** (flowtree-node entry plugin, may run isolated).
 
@@ -88,7 +88,8 @@ the node picker; start entries are listed under "Triggers" whatever their catego
 
 ### E2 — lists and data (core; Counter across processes in the node)
 
-Filter (rules like Condition, kept / removed ports), Sort (keys, direction, numbers / texts / dates), Limit (first /
+Filter (rules like Condition on each element `item`; kept elements at the list or a target, removed ones optionally
+at their own path — a list stays one token, so no second port), Sort (keys, direction, numbers / texts / dates), Limit (first /
 last n), Unique (by fields), Fields (rename, remove, keep only), Json (parse text, to text), Text, DateTime (ISO
 strings and Unix ms, timezone, German holidays as in the PHP original), Calculate (own safe parser: + - * / % ^,
 brackets, min / max / round / abs, params as variables; error port), StopError (fails the token with a message),
