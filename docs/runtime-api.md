@@ -318,6 +318,10 @@ ends on `action`; `SubWorkflowHandler.outcomesOf(definition)` lists the End outc
 `Anchor` / `Jump` (named jump without an edge: the compiler collects `anchor()` names into the `CompileScope`, Jump
 resolves its Anchor in `compile()` — unknown or duplicate names are compile errors; `WorkflowParams` follows
 `jumpTo()` like an edge on the pseudo port `jump`).
+
+E6: `Debug` (message with placeholders to `RunContext.logger` and as the trace message of the step, `params: true`
+appends the params as JSON), `GlobalData` (`set` / `get` / `delete` of `data.<key>` in the global data of the process;
+`get` declares its target params for `WorkflowParams`). The PHP original's `Include` is `SubWorkflow` with `outcomes`.
 Error ports pass `error: {name, message}` like `onError: port`. Helpers: `ListParam`, `DateValue`, `Holidays`, `Formula`.
 
 Triggers (E1 of `docs/entries-roadmap.md`): `Schedule` (rules every N seconds / minutes / hours / days / months,

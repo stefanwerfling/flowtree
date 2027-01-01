@@ -64,6 +64,26 @@ export enum DateRound {
 }
 
 /**
+ * Enum DebugLevel
+ */
+export enum DebugLevel {
+    'severe' = 'severe',
+    'warning' = 'warning',
+    'info' = 'info',
+    'config' = 'config',
+    'fine' = 'fine',
+}
+
+/**
+ * Enum GlobalDataMode
+ */
+export enum GlobalDataMode {
+    'get' = 'get',
+    'set' = 'set',
+    'delete' = 'delete',
+}
+
+/**
  * Schema of FieldsConfig
  * Config of Fields (rename, remove or keep params)
  */
@@ -246,3 +266,36 @@ export const SchemaAnchorConfig = Vts.object({
  * Type of schema AnchorConfig
  */
 export type AnchorConfig = ExtractSchemaResultType<typeof SchemaAnchorConfig>;
+
+/**
+ * Schema of DebugConfig
+ * Config of Debug (a message in the run trace and the log)
+ */
+export const SchemaDebugConfig = Vts.object({
+    message: Vts.string({description: 'Message, template with {{ params.x }}'}),
+    level: Vts.optional(Vts.enum(DebugLevel)),
+    params: Vts.optional(Vts.boolean({description: 'Append the params as JSON'})),
+}, {
+    description: 'Config of Debug (a message in the run trace and the log)',
+});
+
+/**
+ * Type of schema DebugConfig
+ */
+export type DebugConfig = ExtractSchemaResultType<typeof SchemaDebugConfig>;
+
+/**
+ * Schema of GlobalDataConfig
+ * Config of GlobalData (values kept in the process across branches and loops)
+ */
+export const SchemaGlobalDataConfig = Vts.object({
+    mode: Vts.enum(GlobalDataMode),
+    values: SchemaRecordString,
+}, {
+    description: 'Config of GlobalData (values kept in the process across branches and loops)',
+});
+
+/**
+ * Type of schema GlobalDataConfig
+ */
+export type GlobalDataConfig = ExtractSchemaResultType<typeof SchemaGlobalDataConfig>;

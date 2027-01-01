@@ -47,6 +47,20 @@ export var DateRound;
     DateRound["up"] = "up";
     DateRound["nearest"] = "nearest";
 })(DateRound || (DateRound = {}));
+export var DebugLevel;
+(function (DebugLevel) {
+    DebugLevel["severe"] = "severe";
+    DebugLevel["warning"] = "warning";
+    DebugLevel["info"] = "info";
+    DebugLevel["config"] = "config";
+    DebugLevel["fine"] = "fine";
+})(DebugLevel || (DebugLevel = {}));
+export var GlobalDataMode;
+(function (GlobalDataMode) {
+    GlobalDataMode["get"] = "get";
+    GlobalDataMode["set"] = "set";
+    GlobalDataMode["delete"] = "delete";
+})(GlobalDataMode || (GlobalDataMode = {}));
 export const SchemaFieldsConfig = Vts.object({
     rename: Vts.optional(SchemaRecordString),
     remove: Vts.optional(Vts.array(Vts.string({ description: 'Paths removed' }))),
@@ -130,5 +144,18 @@ export const SchemaAnchorConfig = Vts.object({
     name: Vts.string({ description: 'Name, unique in the workflow' }),
 }, {
     description: 'Config of Anchor (target of Jump entries)',
+});
+export const SchemaDebugConfig = Vts.object({
+    message: Vts.string({ description: 'Message, template with {{ params.x }}' }),
+    level: Vts.optional(Vts.enum(DebugLevel)),
+    params: Vts.optional(Vts.boolean({ description: 'Append the params as JSON' })),
+}, {
+    description: 'Config of Debug (a message in the run trace and the log)',
+});
+export const SchemaGlobalDataConfig = Vts.object({
+    mode: Vts.enum(GlobalDataMode),
+    values: SchemaRecordString,
+}, {
+    description: 'Config of GlobalData (values kept in the process across branches and loops)',
 });
 //# sourceMappingURL=Data.js.map

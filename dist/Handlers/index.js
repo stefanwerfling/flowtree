@@ -34,4 +34,6 @@ export * from './WaitHandler.js';
 export * from './AnchorHandler.js';
 export * from './JumpHandler.js';
 export * from './MaxTryHandler.js';
+export * from './DebugHandler.js';
+export * from './GlobalDataHandler.js';
 //# sourceMappingURL=index.js.map

@@ -209,11 +209,17 @@ export {
     JumpConfig,
     SchemaAnchorConfig,
     AnchorConfig,
+    SchemaDebugConfig,
+    DebugConfig,
+    SchemaGlobalDataConfig,
+    GlobalDataConfig,
     JsonMode,
     TextOperation,
     DateOperation,
     DateUnit,
     DateRound,
+    DebugLevel,
+    GlobalDataMode,
 } from './Entries/Data.js';
 export {
     SchemaEmitOutput,

@@ -1,6 +1,6 @@
 # Entries roadmap: more building blocks for workflows
 
-Status: E1–E5 done (2027-01-01). Stages executed in order. Each entry lists where it goes: **core** (flowtree,
+Status: E1–E6 done (2027-01-01). Stages executed in order. Each entry lists where it goes: **core** (flowtree,
 browser safe, no dependencies beyond `vts`), **node** (flowtree-node, needs the server: store, HTTP, credentials,
 users) or **plugin** (flowtree-node entry plugin, may run isolated).
 
@@ -59,8 +59,8 @@ the node picker; start entries are listed under "Triggers" whatever their catego
 | Key | Label | core (flowtree) | node (built in) | plugin |
 |---|---|---|---|---|
 | `trigger` | Triggers | Start, **Schedule**, **ErrorTrigger** | **Webhook** | |
-| `flow` | Flow | Condition, Switch, Equal, Split, Join, Wait, SubWorkflow, End, NoOp, **StopError**, **Counter** (per process), **MaxTry**, **Anchor**, **Jump** | **Counter** across processes | |
-| `data` | Fields | Set, FieldTo, Aggregate, **Fields** (rename / remove / keep), **Json** | | |
+| `flow` | Flow | Condition, Switch, Equal, Split, Join, Wait, SubWorkflow, End, NoOp, **StopError**, **Counter** (per process), **MaxTry**, **Anchor**, **Jump**, **Debug** | **Counter** across processes | |
+| `data` | Fields | Set, FieldTo, Aggregate, **Fields** (rename / remove / keep), **Json**, **GlobalData** | | |
 | `list` | Lists | **Filter**, **Sort**, **Limit**, **Unique** | | |
 | `text` | Text | **Text** (part between, replace, case, trim, regex match / extract, split / join) | | |
 | `date` | Date & time | **DateTime** (now, add, subtract, format, parts, between, round, weekday / holiday info) | | |
@@ -131,6 +131,20 @@ Ideas of the PHP original that fit the core (see its entries `action_include`, `
 Done (2027-01-01): all in the core, see `runtime-api.md` §3. The `Counter` with `reset` already covers the PHP
 original's "reset counter"; a "reset execute count" entry is not needed (`maxSteps` counts per run). Node UI: the
 SubWorkflow form can fill `outcomes` from the child (`SubWorkflowHandler.outcomesOf`).
+
+### E6 — more from the PHP original (core)
+
+Entries `action_debug`, `action_globaldata` and `action_include` of the PHP original:
+
+- `Debug`: a message (placeholders, optionally the params as JSON) to the runtime log (level severe … fine) and into
+  the run trace of the step; the params pass unchanged;
+- `GlobalData`: values in the global data of the process (`data.<key>`), shared by all tokens, branches and loop
+  passes: `set` (param → key), `get` (key → param; a missing key removes the param), `delete`. The PHP original had
+  only the frame of this entry;
+- `Include`: no own entry. The PHP original ran the included workflow as a sub-process with the params of the
+  parent and continued on the port named after the End it reached — that is `SubWorkflow` with `outcomes` (E5).
+
+Done (2027-01-01).
 
 ## 5. Rules
 

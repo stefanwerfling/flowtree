@@ -41,6 +41,18 @@ export declare enum DateRound {
     'up' = "up",
     'nearest' = "nearest"
 }
+export declare enum DebugLevel {
+    'severe' = "severe",
+    'warning' = "warning",
+    'info' = "info",
+    'config' = "config",
+    'fine' = "fine"
+}
+export declare enum GlobalDataMode {
+    'get' = "get",
+    'set' = "set",
+    'delete' = "delete"
+}
 export declare const SchemaFieldsConfig: import("vts").ObjectSchema<{
     rename: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
     remove: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
@@ -115,3 +127,14 @@ export declare const SchemaAnchorConfig: import("vts").ObjectSchema<{
     name: import("vts").StringSchema<import("vts").StringSchemaOptions>;
 }>;
 export type AnchorConfig = ExtractSchemaResultType<typeof SchemaAnchorConfig>;
+export declare const SchemaDebugConfig: import("vts").ObjectSchema<{
+    message: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+    level: import("vts").OptionalSchema<import("vts").EnumSchema<DebugLevel>>;
+    params: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+}>;
+export type DebugConfig = ExtractSchemaResultType<typeof SchemaDebugConfig>;
+export declare const SchemaGlobalDataConfig: import("vts").ObjectSchema<{
+    mode: import("vts").EnumSchema<GlobalDataMode>;
+    values: import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+}>;
+export type GlobalDataConfig = ExtractSchemaResultType<typeof SchemaGlobalDataConfig>;

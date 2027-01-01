@@ -623,6 +623,89 @@
           "description": "Name, unique in the workflow"
         }
       ]
+    },
+    {
+      "unid": "c794cf01-b9a7-4d9a-8a92-86aba57a268d",
+      "name": "DebugConfig",
+      "description": "Config of Debug (a message in the run trace and the log)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 3200
+      },
+      "fields": [
+        {
+          "unid": "ab5ebb07-8810-4e12-91a6-58a2c3d08429",
+          "name": "message",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Message, template with {{ params.x }}"
+        },
+        {
+          "unid": "669acd5e-0281-4426-b429-f1df1ecdb0c3",
+          "name": "level",
+          "type": {
+            "type": "23831782-90b3-41e3-b136-0a31f0d4125b",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Log level, default info"
+        },
+        {
+          "unid": "294b7b77-a561-4233-b098-4d5fc9fa2917",
+          "name": "params",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Append the params as JSON"
+        }
+      ]
+    },
+    {
+      "unid": "f675c1dc-fd16-4823-8c8d-80f74fc2893a",
+      "name": "GlobalDataConfig",
+      "description": "Config of GlobalData (values kept in the process across branches and loops)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 3400
+      },
+      "fields": [
+        {
+          "unid": "1d0daa5d-51cf-43b1-a6c7-774d2035ef62",
+          "name": "mode",
+          "type": {
+            "type": "ebda4327-ce88-4c81-9397-a75f1f9b3c9b",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "get (global -> params), set (params -> global) or delete"
+        },
+        {
+          "unid": "a89e7a94-d467-4817-9c63-dda20fa71c0d",
+          "name": "values",
+          "type": {
+            "type": "be9adfeb-d298-4471-b51b-684a4f4ee0a3",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Global key -> param path (delete: the keys)"
+        }
+      ]
     }
   ],
   "enums": [
@@ -838,6 +921,68 @@
           "unid": "915364a0-c203-41b3-a13e-634fd2abe4a4",
           "name": "nearest",
           "value": "nearest"
+        }
+      ]
+    },
+    {
+      "unid": "23831782-90b3-41e3-b136-0a31f0d4125b",
+      "name": "DebugLevel",
+      "description": "Log level of Debug",
+      "pos": {
+        "x": 420,
+        "y": 3200
+      },
+      "values": [
+        {
+          "unid": "921a2f39-d34c-41d8-a48e-5701e7ec754a",
+          "name": "severe",
+          "value": "severe"
+        },
+        {
+          "unid": "b4b65318-36df-4fe3-a6e2-6a24549e899a",
+          "name": "warning",
+          "value": "warning"
+        },
+        {
+          "unid": "d0835947-39a8-4e9e-b6dc-b865f9072300",
+          "name": "info",
+          "value": "info"
+        },
+        {
+          "unid": "2d9b540a-31fe-4a05-8a43-bc131205e957",
+          "name": "config",
+          "value": "config"
+        },
+        {
+          "unid": "7788c6cc-4df6-4d09-9228-fa6a5b8f258b",
+          "name": "fine",
+          "value": "fine"
+        }
+      ]
+    },
+    {
+      "unid": "ebda4327-ce88-4c81-9397-a75f1f9b3c9b",
+      "name": "GlobalDataMode",
+      "description": "What GlobalData does",
+      "pos": {
+        "x": 420,
+        "y": 3400
+      },
+      "values": [
+        {
+          "unid": "75f5af53-f828-4912-b258-bc88a1074d45",
+          "name": "get",
+          "value": "get"
+        },
+        {
+          "unid": "3d4be651-d855-4209-8776-21baebbd1ddf",
+          "name": "set",
+          "value": "set"
+        },
+        {
+          "unid": "26c871fc-b09b-42c9-a48f-8038eae69532",
+          "name": "delete",
+          "value": "delete"
         }
       ]
     }
