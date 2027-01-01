@@ -31,6 +31,22 @@ export const SchemaWorkflowLimits = Vts.object({
 export type WorkflowLimits = ExtractSchemaResultType<typeof SchemaWorkflowLimits>;
 
 /**
+ * Schema of WorkflowRetention
+ * How long the host keeps ended processes of a workflow (days, 0 = forever); missing values: the host default
+ */
+export const SchemaWorkflowRetention = Vts.object({
+    days: Vts.optional(Vts.number({description: 'Days an ended or aborted process is kept'})),
+    failedDays: Vts.optional(Vts.number({description: 'Days a failed process is kept'})),
+}, {
+    description: 'How long the host keeps ended processes of a workflow (days, 0 = forever); missing values: the host default',
+});
+
+/**
+ * Type of schema WorkflowRetention
+ */
+export type WorkflowRetention = ExtractSchemaResultType<typeof SchemaWorkflowRetention>;
+
+/**
  * Schema of WorkflowSettings
  * Settings of a workflow
  */
@@ -39,6 +55,7 @@ export const SchemaWorkflowSettings = Vts.object({
     limits: Vts.optional(SchemaWorkflowLimits),
     errorWorkflow: Vts.optional(Vts.string({description: 'Workflow started when a process fails'})),
     trace: Vts.optional(Vts.enum(TraceMode)),
+    retention: Vts.optional(SchemaWorkflowRetention),
 }, {
     description: 'Settings of a workflow',
 });

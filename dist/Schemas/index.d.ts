@@ -3,7 +3,7 @@ export { SchemaCredentialRef, CredentialRef, SchemaRecordCredentialRef, RecordCr
 export { SchemaEntryRetry, EntryRetry, SchemaPlacementHint, PlacementHint, SchemaEntrySettings, EntrySettings, EntryOnError, EntryBreakpoint, PlacementMode, } from './Workflow/EntrySettings.js';
 export { SchemaEntryUi, EntryUi, SchemaEntryDefinition, EntryDefinition, } from './Workflow/EntryDefinition.js';
 export { SchemaEdgeFrom, EdgeFrom, SchemaEdgeTo, EdgeTo, SchemaEdgeTarget, EdgeTarget, SchemaEdgeDefinition, EdgeDefinition, } from './Workflow/EdgeDefinition.js';
-export { SchemaWorkflowLimits, WorkflowLimits, SchemaWorkflowSettings, WorkflowSettings, SchemaWorkflowDefinition, WorkflowDefinition, TraceMode, } from './Workflow/WorkflowDefinition.js';
+export { SchemaWorkflowLimits, WorkflowLimits, SchemaWorkflowRetention, WorkflowRetention, SchemaWorkflowSettings, WorkflowSettings, SchemaWorkflowDefinition, WorkflowDefinition, TraceMode, } from './Workflow/WorkflowDefinition.js';
 export { SchemaFormFieldOption, FormFieldOption, SchemaFormFieldCondition, FormFieldCondition, SchemaFormField, FormField, SchemaFormSpec, FormSpec, FormFieldType, } from './Workflow/Form.js';
 export { SchemaParamSpec, ParamSpec, SchemaConfigFieldHint, ConfigFieldHint, ParamType, ConfigWidget, } from './Workflow/Params.js';
 export { SchemaEntryParamV1, EntryParamV1, SchemaEntryLinkV1, EntryLinkV1, SchemaEntryV1, EntryV1, SchemaWorkflowV1, WorkflowV1, } from './Legacy/WorkflowV1.js';

@@ -40,6 +40,8 @@ export {
 export {
     SchemaWorkflowLimits,
     WorkflowLimits,
+    SchemaWorkflowRetention,
+    WorkflowRetention,
     SchemaWorkflowSettings,
     WorkflowSettings,
     SchemaWorkflowDefinition,

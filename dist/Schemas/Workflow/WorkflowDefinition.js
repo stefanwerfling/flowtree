@@ -16,11 +16,18 @@ export const SchemaWorkflowLimits = Vts.object({
 }, {
     description: 'Limits of a workflow, runtime defaults apply for missing values',
 });
+export const SchemaWorkflowRetention = Vts.object({
+    days: Vts.optional(Vts.number({ description: 'Days an ended or aborted process is kept' })),
+    failedDays: Vts.optional(Vts.number({ description: 'Days a failed process is kept' })),
+}, {
+    description: 'How long the host keeps ended processes of a workflow (days, 0 = forever); missing values: the host default',
+});
 export const SchemaWorkflowSettings = Vts.object({
     autoAdopt: Vts.optional(Vts.boolean({ description: 'Processes follow new versions automatically, default false' })),
     limits: Vts.optional(SchemaWorkflowLimits),
     errorWorkflow: Vts.optional(Vts.string({ description: 'Workflow started when a process fails' })),
     trace: Vts.optional(Vts.enum(TraceMode)),
+    retention: Vts.optional(SchemaWorkflowRetention),
 }, {
     description: 'Settings of a workflow',
 });

@@ -34,7 +34,7 @@ describe('WorkflowDefinitionValidator', () => {
             ...minimal(),
             description: 'd',
             tenant: 't1',
-            settings: {autoAdopt: false, limits: {maxSteps: 10, maxRunTime: 1000, maxTokens: 5, deadline: null}, errorWorkflow: 'err'},
+            settings: {autoAdopt: false, limits: {maxSteps: 10, maxRunTime: 1000, maxTokens: 5, deadline: null}, errorWorkflow: 'err', retention: {days: 30, failedDays: 0}},
             meta: {anything: [1, 2]}
         };
 
@@ -114,6 +114,16 @@ describe('WorkflowDefinitionValidator', () => {
 
         expect(() => WorkflowDefinitionValidator.assert(def)).toThrow(ModelException);
         expect(() => WorkflowDefinitionValidator.assert(def)).toThrow('Invalid workflow definition: format: expected 2;');
+    });
+});
+
+describe('WorkflowDefinitionValidator: retention', () => {
+    it('accepts whole days from 0 and rejects the rest', () => {
+        const ok = WorkflowDefinitionValidator.validate({...minimal(), settings: {retention: {days: 0, failedDays: 90}}});
+        const bad = WorkflowDefinitionValidator.validate({...minimal(), settings: {retention: {days: -1, failedDays: 1.5}}});
+
+        expect(ok.ok).toBe(true);
+        expect(bad.ok ? [] : bad.errors.map((e: {path: string;}): string => e.path)).toEqual(['settings.retention.days', 'settings.retention.failedDays']);
     });
 });
 

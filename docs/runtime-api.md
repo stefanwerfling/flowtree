@@ -135,6 +135,8 @@ export interface WorkflowSettings {
     limits?: Partial<Limits>;
     errorWorkflow?: string;                    // started with the failed process as input (optional)
     trace?: 'off' | 'steps' | 'params';        // run data per step (Q7), default off; RunOptions.trace wins
+    retention?: {days?: number; failedDays?: number;}; // data for the host: days ended / aborted and failed
+                                               // processes are kept (0 = forever); the engine itself deletes nothing
 }
 
 export interface EntryDefinition {

@@ -11,6 +11,11 @@ export declare const SchemaWorkflowLimits: import("vts").ObjectSchema<{
     deadline: import("vts").OptionalSchema<import("vts").OrSchema<import("vts").NullSchema | import("vts").NumberSchema>>;
 }>;
 export type WorkflowLimits = ExtractSchemaResultType<typeof SchemaWorkflowLimits>;
+export declare const SchemaWorkflowRetention: import("vts").ObjectSchema<{
+    days: import("vts").OptionalSchema<import("vts").NumberSchema>;
+    failedDays: import("vts").OptionalSchema<import("vts").NumberSchema>;
+}>;
+export type WorkflowRetention = ExtractSchemaResultType<typeof SchemaWorkflowRetention>;
 export declare const SchemaWorkflowSettings: import("vts").ObjectSchema<{
     autoAdopt: import("vts").OptionalSchema<import("vts").BooleanSchema>;
     limits: import("vts").OptionalSchema<import("vts").ObjectSchema<{
@@ -21,6 +26,10 @@ export declare const SchemaWorkflowSettings: import("vts").ObjectSchema<{
     }>>;
     errorWorkflow: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     trace: import("vts").OptionalSchema<import("vts").EnumSchema<TraceMode>>;
+    retention: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        days: import("vts").OptionalSchema<import("vts").NumberSchema>;
+        failedDays: import("vts").OptionalSchema<import("vts").NumberSchema>;
+    }>>;
 }>;
 export type WorkflowSettings = ExtractSchemaResultType<typeof SchemaWorkflowSettings>;
 export declare const SchemaWorkflowDefinition: import("vts").ObjectSchema<{
@@ -40,6 +49,10 @@ export declare const SchemaWorkflowDefinition: import("vts").ObjectSchema<{
         }>>;
         errorWorkflow: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         trace: import("vts").OptionalSchema<import("vts").EnumSchema<TraceMode>>;
+        retention: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+            days: import("vts").OptionalSchema<import("vts").NumberSchema>;
+            failedDays: import("vts").OptionalSchema<import("vts").NumberSchema>;
+        }>>;
     }>>;
     entries: import("vts").ArraySchema<import("vts").ObjectSchema<{
         id: import("vts").StringSchema<import("vts").StringSchemaOptions>;

@@ -3,7 +3,7 @@ export { SchemaCredentialRef, SchemaRecordCredentialRef, } from './Workflow/Cred
 export { SchemaEntryRetry, SchemaPlacementHint, SchemaEntrySettings, EntryOnError, EntryBreakpoint, PlacementMode, } from './Workflow/EntrySettings.js';
 export { SchemaEntryUi, SchemaEntryDefinition, } from './Workflow/EntryDefinition.js';
 export { SchemaEdgeFrom, SchemaEdgeTo, SchemaEdgeTarget, SchemaEdgeDefinition, } from './Workflow/EdgeDefinition.js';
-export { SchemaWorkflowLimits, SchemaWorkflowSettings, SchemaWorkflowDefinition, TraceMode, } from './Workflow/WorkflowDefinition.js';
+export { SchemaWorkflowLimits, SchemaWorkflowRetention, SchemaWorkflowSettings, SchemaWorkflowDefinition, TraceMode, } from './Workflow/WorkflowDefinition.js';
 export { SchemaFormFieldOption, SchemaFormFieldCondition, SchemaFormField, SchemaFormSpec, FormFieldType, } from './Workflow/Form.js';
 export { SchemaParamSpec, SchemaConfigFieldHint, ParamType, ConfigWidget, } from './Workflow/Params.js';
 export { SchemaEntryParamV1, SchemaEntryLinkV1, SchemaEntryV1, SchemaWorkflowV1, } from './Legacy/WorkflowV1.js';

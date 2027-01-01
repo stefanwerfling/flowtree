@@ -48,6 +48,11 @@ export class WorkflowDefinitionValidator {
             int('settings.limits.deadline', limits.deadline, 0);
         }
         nonEmpty('settings.errorWorkflow', def.settings?.errorWorkflow);
+        const retention = def.settings?.retention;
+        if (retention !== undefined) {
+            int('settings.retention.days', retention.days, 0);
+            int('settings.retention.failedDays', retention.failedDays, 0);
+        }
         const ids = new Set();
         def.entries.forEach((entry, i) => {
             const p = `entries[${i}]`;
