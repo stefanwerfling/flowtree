@@ -158,5 +158,7 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
   readable enum names, isolated plugin hints / docs, German entry docs.
 - After U7 (2026-12-31): Switch cases with an operator, another value (valueFrom) or rules of their own (`SwitchCase.op`,
   `valueFrom`, `match`, `rules`; `field` optional), case builder in the node UI; readable names of enum choices in the
-  generated config forms. Still open: isolated plugin hints / docs, German entry docs, input / output preview in the
-  editor.
+  generated config forms.
+- Input / output view (node UI): the latest run on the editor canvas (status per entry, tokens per connection), a
+  process started in the editor is shown as it runs; input and output of an entry side by side with the ports taken
+  and the values changed. Needs the trace mode "params". Still open: isolated plugin hints / docs, German entry docs.
