@@ -33,7 +33,7 @@ alphabetically.
 Triggers: a **trigger entry** reacts to events of an app (e.g. an infolog saved) and passes its fields as params;
 **cronjobs** per workflow start entry create processes on a schedule (with automatic clean-up of old processes).
 
-**n8n** — the node picker asks "What triggers this workflow?" first (manually, on a schedule, on webhook call, on form
+**Visual workflow tools** — a typical node picker asks "What triggers this workflow?" first (manually, on a schedule, on webhook call, on form
 submission, when executed by another workflow, on app event, other: error trigger, email IMAP, local file ...), then
 "What happens next?" with the groups AI, Action in an app, **Data transformation** (popular: Edit Fields, Code,
 Date & Time; add or remove items: Filter, Remove Duplicates, Split Out, Limit; combine: Summarize, Aggregate, Merge;
@@ -83,7 +83,7 @@ the node picker; start entries are listed under "Triggers" whatever their catego
   method, auth by header token or basic auth from a credential, request as start params, answer immediately / when
   the process ends or waits / by `RespondWebhook`, size and rate limit) and `RespondWebhook`; route
   `ANY /hook/<workflow>/<path>` without login.
-- node UI: palette / picker groups in order with labels, trigger config forms (rule list like n8n, cron with a
+- node UI: palette / picker groups in order with labels, trigger config forms (a rule list, cron with a
   readable preview of the next runs; webhook URL with copy button), "active triggers" on the workflow list.
 - later (2027-01-01): a `filter` on Schedule, ErrorTrigger and Webhook (Condition rules on the start params, core
   `TriggerFilter`); a filtered webhook call answers 200 `{filtered: true}` without a process.

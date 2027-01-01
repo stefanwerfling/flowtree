@@ -17,8 +17,8 @@ API details: [`runtime-api.md`](runtime-api.md) (draft v3). Porting notes of the
 - **Both limits**: step limit and time limits.
 - **Credentials never travel** between nodes.
 
-Non-goals (for now): item-list data model à la n8n, a visual editor in this repository, own integrations beyond
-basic entries (those come as flowtree-node plugins).
+Non-goals (for now): item-list data model (a list of items per entry), a visual editor in this repository, own
+integrations beyond basic entries (those come as flowtree-node plugins).
 
 ## 2. Projects and layers
 
@@ -204,8 +204,8 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
 
 ### 6.1 What others do
 
-- **n8n**: credentials are encrypted in the database with the instance encryption key; in queue mode that key
-  **must be shared with every worker and webhook processor**, otherwise they cannot decrypt (common failure:
+- **Queue-based workflow servers**: credentials are often encrypted in the database with the instance encryption
+  key; in queue mode that key **must be shared with every worker and webhook processor**, otherwise they cannot decrypt (common failure:
   "mismatching encryption keys"). Newer versions separate a master key from rotatable data keys. → Every worker can
   read every credential.
 - **Temporal**: encryption is opt-in via a payload codec; keys stay with clients and workers, the Temporal service only
@@ -220,12 +220,12 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
    object (`toJSON()`/`toString()` → `"[redacted]"`), so it cannot slip into params, logs or traces by accident.
 3. **Routing follows the credential** (credential affinity): instead of moving the secret to the step, the step moves
    to the node that holds the secret. Nodes advertise credential *ids* only.
-4. **Within one node** (figtree cluster), workers share the node's vault key, like n8n workers — that is the trust
-   boundary of a node. **Across nodes** there is no shared key.
+4. **Within one node** (figtree cluster), workers share the node's vault key, like the workers of a queue-based server —
+   that is the trust boundary of a node. **Across nodes** there is no shared key.
 5. **Delegation (opt-in, later)**: an owner node may hand out a short-lived, scoped derivative (e.g. an OAuth access
    token, a pre-signed URL) for one step to a trusted node — never the long-lived secret. Admin rule per credential.
 6. **At rest** (flowtree-node): envelope encryption — per-credential data keys encrypted with the node master key
-   (rotatable data keys, as n8n moved to); external secret stores (Vault, env) as further `CredentialProvider`s.
+   (rotatable data keys, as newer servers do); external secret stores (Vault, env) as further `CredentialProvider`s.
    Implemented so far (step 6, format `v1`): AES-256-GCM per value directly with the node key, credential id as AAD;
    envelope keys + key rotation are still open (a `v2` value format can be added next to `v1`).
 7. **Optional payload encryption** for params in queue/store (Temporal-style codec), so Redis/DB only see
@@ -241,9 +241,9 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
   `ClusterQueue` there); flowtree: in-memory queue.
 - `WorkerPool` (flowtree, `node:worker_threads`): CPU-heavy steps off the main thread inside one process.
 
-## 8. Comparison with n8n (summary)
+## 8. Comparison with an item-list workflow server (summary)
 
-| | n8n | FlowTree (target) |
+| | Item-list workflow server | FlowTree (target) |
 |---|---|---|
 | Data model | item lists per node, paired-item tracking | one params object per token, Split/Aggregate for batches |
 | Parallel branches | branches run one after another in a fixed order (v1: depth-first, leftmost first); Merge waits for its inputs | tokens, join modes `all`/`any`/`count`/timeout, matched by scope |
@@ -252,7 +252,7 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
 | Error handling | per node retry (wait between tries capped at 5 s), "continue (error output)", error workflow; retry + continue options interact poorly | `error` port, retries as delayed resume (no cap), else visible stop `error` |
 | Scaling | queue mode (Redis + workers) for *one* instance | queue + workers per node **and** federation of nodes |
 | Credentials | one encryption key shared by all workers | stay on the owner node, references only, routing by credential affinity |
-| License / embedding | Sustainable Use License; embedding into a product needs a commercial agreement (n8n Embed) | MIT, library with 0 dependencies |
+| License / embedding | often source-available; embedding into a product needs a commercial agreement | MIT, library with 0 dependencies |
 | Integrations, editor, community | large, mature | to be built (flowtree-node plugins) |
 
 ## 9. Roadmap
@@ -280,18 +280,5 @@ The `ExecutionRouter` decides per step: `local`, `queue` (local scale-out), or `
 
 ## Sources (research 2026-12-29)
 
-- n8n queue mode, shared encryption key: <https://docs.n8n.io/hosting/scaling/queue-mode/>,
-  <https://docs.n8n.io/hosting/configuration/configuration-examples/encryption-key>,
-  <https://community.n8n.io/t/credentials-error-in-queue-mode/11972>
-- n8n key rotation (master key / data keys): <https://docs.n8n.io/hosting/securing/encryption-key-rotation/>
-- n8n execution order / Merge: <https://docs.n8n.io/flow-logic/execution-order>,
-  <https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge/>, <https://github.com/n8n-io/n8n/issues/15981>
-- n8n Wait node and editing during waits: <https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait>,
-  <https://dev.to/haopengai/the-deploy-that-broke-running-jobs-changing-an-n8n-workflow-while-executions-are-in-flight-335i>
-- n8n error handling: <https://docs.n8n.io/build/flow-logic/handle-errors-gracefully>,
-  <https://community.n8n.io/t/every-node-retry-on-fail-max-5000ms-why/273374>,
-  <https://community.n8n.io/t/retry-on-fail-and-on-error-compatibility/123694>
-- n8n license: <https://docs.n8n.io/n8n-community-license/sustainable-use-license>,
-  <https://docs.n8n.io/n8n-community-license/community-license/license-faq>
 - Temporal payload encryption / codec server: <https://docs.temporal.io/production-deployment/data-encryption>,
   <https://docs.temporal.io/codec-server>

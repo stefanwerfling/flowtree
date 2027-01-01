@@ -9,7 +9,7 @@ import {type ConfigFieldHint, ConfigWidget, type FieldsConfig, type ParamSpec, S
 import {ListParam} from './ListParam.js';
 
 /**
- * Fields - renames, removes and keeps params, in this order (like Edit Fields of n8n).
+ * Fields - renames, removes and keeps params, in this order.
  */
 export class FieldsHandler implements EntryHandler<FieldsConfig> {
 

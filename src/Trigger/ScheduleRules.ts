@@ -9,8 +9,8 @@ import {ZonedTime} from './ZonedTime.js';
 type Range = {min: number; max: number;};
 
 /**
- * ScheduleRules - turns the rules of a Schedule into cron expressions (like the Schedule Trigger of n8n and the
- * cronjobs of the PHP original) and finds the next run:
+ * ScheduleRules - turns the rules of a Schedule into cron expressions (like the cronjobs of the PHP original) and
+ * finds the next run:
  *
  * - seconds: every N seconds (from the full minute), minutes: every N minutes at second s (from the full hour),
  * - hours: every N hours at minute m (from midnight), days: every N days at h:m (from the 1st of the month),

@@ -13,11 +13,11 @@ The flowtree-node UI works, but it is hard to use:
 - the lists show technical columns (tokens, stop reasons, tenant, parent) instead of what a user asks (how far, where,
   errors, who).
 
-The PHP original (format 1) and n8n both hide the engine and let users pick values instead of typing them.
+The PHP original (format 1) and current visual workflow tools both hide the engine and let users pick values instead of typing them.
 
 ## 2. Comparison
 
-| Area | PHP original | n8n | flowtree-node today |
+| Area | PHP original | Visual workflow tools | flowtree-node today |
 |---|---|---|---|
 | Lists | multi-line cells (name / workflow / last entry), progress bar, errors in red, runtime, responsibles; sub-processes as tree; context menu, double click opens | name, tags, updated, active switch; executions: status, start, duration | 12 technical columns, separate filter card |
 | Editor | library tree with search, drag to canvas; "add next entry" on a free port with suggested follow-up types; note as node tooltip; validity dot; documentation per entry | "+" with search, node = icon + name + subtitle | palette with filter, drag, "+" on free ports (no suggestions) |
@@ -34,7 +34,7 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
 ## 3. Principles
 
 1. **Pick, don't type.** Every config value that can come from the process gets the value picker; free text stays
-   possible (n8n: fixed / expression).
+   possible (a fixed / expression toggle).
 2. **Only what is there.** The picker offers the params available *at this entry* (upstream outputs, start form,
    task forms), not every param of the workflow (the PHP original's gap).
 3. **Declared, not hand-written.** Forms stay generated from `configSchema`; schema hints (`x-ft` style, see U2) say
@@ -77,10 +77,10 @@ The PHP original (format 1) and n8n both hide the engine and let users pick valu
 
 ### U4 Entry inspector
 
-- Side panel in the editor instead of a modal (n8n / modern editors): tabs Entry / General (label, note, on error,
+- Side panel in the editor instead of a modal (as in modern editors): tabs Entry / General (label, note, on error,
   timeout, retry) / Advanced (version, placement, breakpoint, meta) / Docs.
 - Note shown as tooltip on the node; docs text per entry type (handler `docs`, markdown).
-- Input / output preview from the last run (trace `params` / `output`) next to the form (n8n style).
+- Input / output preview from the last run (trace `params` / `output`) next to the form.
 
 ### U5 Process view
 

@@ -8,9 +8,9 @@ import {type ConfigFieldHint, type ErrorTriggerConfig, ParamType, type ParamSpec
 import {TriggerFilter} from './TriggerFilter.js';
 
 /**
- * ErrorTrigger - start entry ProcessTriggers starts when a process of another workflow of the same tenant fails (like
- * the Error Trigger of n8n), e.g. to send a message. Params: `failed.process`, `failed.workflow`, `failed.version`,
- * `failed.entry`, `failed.error`. A failure of a workflow with an ErrorTrigger never starts itself.
+ * ErrorTrigger - start entry ProcessTriggers starts when a process of another workflow of the same tenant fails,
+ * e.g. to send a message. Params: `failed.process`, `failed.workflow`, `failed.version`, `failed.entry`,
+ * `failed.error`. A failure of a workflow with an ErrorTrigger never starts itself.
  */
 export class ErrorTriggerHandler implements EntryHandler<ErrorTriggerConfig> {
 

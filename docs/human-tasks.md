@@ -3,7 +3,7 @@
 People take part in a process: they approve, fill in a form, read an info, pick a value. They see their work in an
 inbox, start workflows they may start and follow their processes on a dashboard. This was the strength of the PHP
 original (dialog entries, responsible users, percent, "my processes", start permissions, dashboard) and is the
-weak spot of n8n (form trigger and "wait for form" only, no task list).
+weak spot of many visual workflow tools (a form trigger and "wait for form" only, no task list).
 
 This document fixes the model and splits the work over the projects:
 

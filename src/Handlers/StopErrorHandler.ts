@@ -1,4 +1,4 @@
-// New: flow entry StopError (E2 of docs/entries-roadmap.md, like Stop and Error of n8n)
+// New: flow entry StopError (E2 of docs/entries-roadmap.md)
 import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
 import type {Params} from '../Runtime/Params.js';
 import type {StepResult} from '../Runtime/StepResult.js';
