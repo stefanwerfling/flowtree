@@ -2,6 +2,7 @@ import { ErrorTriggerHandler } from '../Handlers/ErrorTriggerHandler.js';
 import { ScheduleHandler } from '../Handlers/ScheduleHandler.js';
 import { ProcessStatus, StopReason } from '../Schemas/index.js';
 import { ScheduleRules } from '../Trigger/ScheduleRules.js';
+import { TriggerFilter } from '../Handlers/TriggerFilter.js';
 export class ProcessTriggers {
     _start;
     _logger;
@@ -71,12 +72,17 @@ export class ProcessTriggers {
             }
             const config = trigger.config;
             const at = trigger.next;
+            const params = { ...config.params ?? {}, schedule: { at: at } };
             trigger.next = ScheduleRules.next(config, now);
+            if (!TriggerFilter.matches(config.filter, params)) {
+                this._logger.fine(`schedule ${trigger.workflow}/${trigger.entry}: filtered`);
+                continue;
+            }
             try {
                 await this._start(trigger.workflow, {
                     version: trigger.version,
                     start: trigger.entry,
-                    params: { ...config.params ?? {}, schedule: { at: at } },
+                    params: params,
                     tenant: trigger.tenant,
                     triggerSource: ProcessTriggers.SOURCE_SCHEDULE
                 });
@@ -107,15 +113,17 @@ export class ProcessTriggers {
                 (trigger.tenant !== null && trigger.tenant !== state.tenant)) {
                 continue;
             }
-            const only = trigger.config.workflows ?? [];
-            if (only.length > 0 && !only.includes(state.workflow)) {
+            const config = trigger.config;
+            const only = config.workflows ?? [];
+            const params = { [ErrorTriggerHandler.FAILED]: failed };
+            if ((only.length > 0 && !only.includes(state.workflow)) || !TriggerFilter.matches(config.filter, params)) {
                 continue;
             }
             try {
                 await this._start(trigger.workflow, {
                     version: trigger.version,
                     start: trigger.entry,
-                    params: { [ErrorTriggerHandler.FAILED]: failed },
+                    params: params,
                     tenant: trigger.tenant,
                     triggerSource: ProcessTriggers.SOURCE_ERROR
                 });

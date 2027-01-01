@@ -6,6 +6,7 @@ import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
 import {type ConfigFieldHint, ParamType, type ParamSpec, SchemaScheduleConfig, type ScheduleConfig} from '../Schemas/index.js';
 import {ScheduleRules} from '../Trigger/ScheduleRules.js';
+import {TriggerFilter} from './TriggerFilter.js';
 
 /**
  * Schedule - start entry the node starts by its rules (every N seconds ... months, weekdays, cron) in a time zone, like
@@ -32,13 +33,16 @@ export class ScheduleHandler implements EntryHandler<ScheduleConfig> {
     public readonly configHints: readonly ConfigFieldHint[] = [
         {path: 'rules', label: 'Rules'},
         {path: 'timezone', label: 'Time zone'},
-        {path: 'params', label: 'Start values'}
+        {path: 'params', label: 'Start values'},
+        {path: 'filter', label: 'Filter'}
     ];
     public readonly docs = [
         'Starts a process on a schedule: every N seconds, minutes, hours, days or months, on weekdays, or by a cron',
         'expression. Several rules add up. Runs missed while the node was down are not repeated.',
         '',
         '**Values:** the start values of the config and `schedule.at` (planned time).',
+        '',
+        'With a *Filter* (rules like a Condition on these values) a due run starts only when the filter holds.',
         '',
         '**Ports:** `action`.'
     ].join('\n');
@@ -65,7 +69,7 @@ export class ScheduleHandler implements EntryHandler<ScheduleConfig> {
      * @returns {ScheduleConfig}
      */
     public compile(config: ScheduleConfig): ScheduleConfig {
-        const issues = ScheduleRules.check(config);
+        const issues = [...ScheduleRules.check(config), ...TriggerFilter.issues(config.filter)];
 
         if (issues.length > 0) {
             throw new Error(issues.join('; '));

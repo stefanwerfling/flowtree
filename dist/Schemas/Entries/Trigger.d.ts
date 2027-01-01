@@ -32,9 +32,55 @@ export declare const SchemaScheduleConfig: import("vts").ObjectSchema<{
     }>>;
     timezone: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+    filter: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        op: import("vts").OptionalSchema<import("vts").EnumSchema<import("./Basic.js").ConditionOperator>>;
+        value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+        valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        match: import("vts").OptionalSchema<import("vts").EnumSchema<import("./Basic.js").ConditionMatch>>;
+        rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+            field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            op: import("vts").OptionalSchema<import("vts").EnumSchema<import("./Basic.js").ConditionOperator>>;
+            value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            match: import("vts").OptionalSchema<import("vts").EnumSchema<import("./Basic.js").ConditionMatch>>;
+            rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+                field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+                op: import("vts").EnumSchema<import("./Basic.js").ConditionOperator>;
+                value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+                valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+                ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            }>>>;
+        }>>>;
+    }>>;
 }>;
 export type ScheduleConfig = ExtractSchemaResultType<typeof SchemaScheduleConfig>;
 export declare const SchemaErrorTriggerConfig: import("vts").ObjectSchema<{
     workflows: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
+    filter: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+        field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        op: import("vts").OptionalSchema<import("vts").EnumSchema<import("./Basic.js").ConditionOperator>>;
+        value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+        valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+        ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        match: import("vts").OptionalSchema<import("vts").EnumSchema<import("./Basic.js").ConditionMatch>>;
+        rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+            field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            op: import("vts").OptionalSchema<import("vts").EnumSchema<import("./Basic.js").ConditionOperator>>;
+            value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            match: import("vts").OptionalSchema<import("vts").EnumSchema<import("./Basic.js").ConditionMatch>>;
+            rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+                field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+                op: import("vts").EnumSchema<import("./Basic.js").ConditionOperator>;
+                value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+                valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+                ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            }>>>;
+        }>>>;
+    }>>;
 }>;
 export type ErrorTriggerConfig = ExtractSchemaResultType<typeof SchemaErrorTriggerConfig>;

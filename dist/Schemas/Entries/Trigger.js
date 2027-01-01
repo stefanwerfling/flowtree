@@ -1,5 +1,6 @@
 import { Vts } from 'vts';
 import { SchemaRecordUnknown } from '../Workflow/Common.js';
+import { SchemaConditionConfig } from './Basic.js';
 export var ScheduleUnit;
 (function (ScheduleUnit) {
     ScheduleUnit["seconds"] = "seconds";
@@ -26,11 +27,13 @@ export const SchemaScheduleConfig = Vts.object({
     rules: Vts.array(SchemaScheduleRule),
     timezone: Vts.optional(Vts.string({ description: 'IANA time zone, e.g. Europe/Berlin (default: the node)' })),
     params: Vts.optional(SchemaRecordUnknown),
+    filter: Vts.optional(SchemaConditionConfig),
 }, {
     description: 'Config of Schedule (starts a process by time rules)',
 });
 export const SchemaErrorTriggerConfig = Vts.object({
     workflows: Vts.optional(Vts.array(Vts.string({ description: 'Only failures of these workflow ids (default: all other workflows)' }))),
+    filter: Vts.optional(SchemaConditionConfig),
 }, {
     description: 'Config of ErrorTrigger (started when a process of another workflow fails)',
 });

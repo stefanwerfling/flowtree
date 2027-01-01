@@ -333,6 +333,11 @@ the Webhook of flowtree-node live in the host. Helpers in `src/Trigger/`: `Zoned
 Intl), `CronExpression` (`[second] minute hour day month weekday`, next time in a zone, daylight saving gaps skipped),
 `ScheduleRules` (rules -> cron, `check`, `next`, `upcoming`). Groups of entry types: `EntryCategories` (display order of `EntryHandler.category`).
 
+Trigger filter: `Schedule` and `ErrorTrigger` (and the Webhook of the host) take an optional `filter`, a
+`ConditionConfig` evaluated on the params the process would start with; `TriggerFilter.matches(filter, params)` is
+false → nothing starts (a filtered schedule run is not repeated). `TriggerFilter.issues()` / `ConditionHandler.issues()`
+check it at compile time, `ConditionHandler.matches(params, config)` is the evaluation of Condition.
+
 ## 4. Compiled workflow
 
 ```ts

@@ -85,6 +85,8 @@ the node picker; start entries are listed under "Triggers" whatever their catego
   `ANY /hook/<workflow>/<path>` without login.
 - node UI: palette / picker groups in order with labels, trigger config forms (rule list like n8n, cron with a
   readable preview of the next runs; webhook URL with copy button), "active triggers" on the workflow list.
+- later (2027-01-01): a `filter` on Schedule, ErrorTrigger and Webhook (Condition rules on the start params, core
+  `TriggerFilter`); a filtered webhook call answers 200 `{filtered: true}` without a process.
 
 ### E2 — lists and data (core; Counter across processes in the node)
 

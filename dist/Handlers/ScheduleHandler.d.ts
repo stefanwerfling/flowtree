@@ -22,6 +22,29 @@ export declare class ScheduleHandler implements EntryHandler<ScheduleConfig> {
         }>>;
         timezone: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+        filter: import("vts").OptionalSchema<import("vts").ObjectSchema<{
+            field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            op: import("vts").OptionalSchema<import("vts").EnumSchema<import("../Schemas/index.js").ConditionOperator>>;
+            value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+            valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+            ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+            match: import("vts").OptionalSchema<import("vts").EnumSchema<import("../Schemas/index.js").ConditionMatch>>;
+            rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+                field: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+                op: import("vts").OptionalSchema<import("vts").EnumSchema<import("../Schemas/index.js").ConditionOperator>>;
+                value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+                valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+                ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+                match: import("vts").OptionalSchema<import("vts").EnumSchema<import("../Schemas/index.js").ConditionMatch>>;
+                rules: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
+                    field: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+                    op: import("vts").EnumSchema<import("../Schemas/index.js").ConditionOperator>;
+                    value: import("vts").OptionalSchema<import("vts").UnknownSchema>;
+                    valueFrom: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+                    ignoreCase: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+                }>>>;
+            }>>>;
+        }>>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
     readonly docs: string;

@@ -146,6 +146,17 @@
             "types": []
           },
           "description": "Start params"
+        },
+        {
+          "unid": "6fcada50-b5c7-47df-9dbc-a550c0b11de3",
+          "name": "filter",
+          "type": {
+            "type": "548bf9d4-75a7-45c3-86ca-7676eaa73889",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Start only when this condition holds for the start params (same rules as Condition)"
         }
       ]
     },
@@ -171,6 +182,17 @@
             "types": []
           },
           "description": "Only failures of these workflow ids (default: all other workflows)"
+        },
+        {
+          "unid": "1e203456-e505-4dcc-a86e-b5fd0bb0c102",
+          "name": "filter",
+          "type": {
+            "type": "548bf9d4-75a7-45c3-86ca-7676eaa73889",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Start only when this condition holds for the start params (same rules as Condition)"
         }
       ]
     }

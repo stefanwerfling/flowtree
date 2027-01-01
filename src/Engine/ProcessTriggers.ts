@@ -12,6 +12,7 @@ import {
     type WorkflowDefinition
 } from '../Schemas/index.js';
 import {ScheduleRules} from '../Trigger/ScheduleRules.js';
+import {TriggerFilter} from '../Handlers/TriggerFilter.js';
 
 /**
  * A trigger entry of a workflow.
@@ -169,16 +170,22 @@ export class ProcessTriggers {
 
             const config = trigger.config as ScheduleConfig;
             const at = trigger.next;
+            const params = {...config.params ?? {}, schedule: {at: at}};
 
             // the next run after now: runs missed in between are dropped
             trigger.next = ScheduleRules.next(config, now);
+
+            if (!TriggerFilter.matches(config.filter, params)) {
+                this._logger.fine(`schedule ${trigger.workflow}/${trigger.entry}: filtered`);
+                continue;
+            }
 
             try {
                 // eslint-disable-next-line no-await-in-loop
                 await this._start(trigger.workflow, {
                     version: trigger.version,
                     start: trigger.entry,
-                    params: {...config.params ?? {}, schedule: {at: at}},
+                    params: params,
                     tenant: trigger.tenant,
                     triggerSource: ProcessTriggers.SOURCE_SCHEDULE
                 });
@@ -219,9 +226,11 @@ export class ProcessTriggers {
                 continue;
             }
 
-            const only = (trigger.config as ErrorTriggerConfig).workflows ?? [];
+            const config = trigger.config as ErrorTriggerConfig;
+            const only = config.workflows ?? [];
+            const params = {[ErrorTriggerHandler.FAILED]: failed};
 
-            if (only.length > 0 && !only.includes(state.workflow)) {
+            if ((only.length > 0 && !only.includes(state.workflow)) || !TriggerFilter.matches(config.filter, params)) {
                 continue;
             }
 
@@ -230,7 +239,7 @@ export class ProcessTriggers {
                 await this._start(trigger.workflow, {
                     version: trigger.version,
                     start: trigger.entry,
-                    params: {[ErrorTriggerHandler.FAILED]: failed},
+                    params: params,
                     tenant: trigger.tenant,
                     triggerSource: ProcessTriggers.SOURCE_ERROR
                 });

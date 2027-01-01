@@ -189,6 +189,39 @@ describe('ProcessTriggers', () => {
         expect(await processes(store, 'other')).toHaveLength(0);
     });
 
+    it('starts only when the filter holds', async() => {
+        const clock = manualClock();
+        const {engine, queue, store} = setup(clock);
+
+        await engine.deploy(new Wf('broken').entry('s', 'Start').entry('x', 'Flaky', {message: 'disk full'}).entry('e', 'End').chain('s', 'x', 'e').build());
+        await engine.deploy(new Wf('disk').entry('t', 'ErrorTrigger', {filter: {field: 'failed.error', op: 'contains', value: 'DISK', ignoreCase: true}}).entry('e', 'End').chain('t', 'e').build());
+        await engine.deploy(new Wf('net').entry('t', 'ErrorTrigger', {filter: {match: 'all', rules: [{field: 'failed.error', op: 'contains', value: 'timeout'}]}}).entry('e', 'End').chain('t', 'e').build());
+        await engine.deploy(new Wf('tick')
+        .entry('s', 'Schedule', {rules: [{every: 'seconds', interval: 30}], params: {on: false}, timezone: 'UTC', filter: {field: 'on', op: 'eq', value: true}})
+        .entry('e', 'End').chain('s', 'e').build());
+        await engine.listen();
+
+        await engine.start('broken');
+        clock.advance(600_000);
+        expect(await engine.triggers.tick()).toBe(0);
+        await queue.idle();
+
+        expect(await processes(store, 'disk')).toHaveLength(1);
+        expect(await processes(store, 'net')).toHaveLength(0);
+        expect(await processes(store, 'tick')).toHaveLength(0);
+        // the filtered run is not repeated on the next tick
+        expect(engine.triggers.list().find((t) => t.workflow === 'tick')?.next).toBe(1_620_000);
+    });
+
+    it('checks the filter at compile time', () => {
+        const result = WorkflowCompiler.compile(new Wf().entry('t', 'ErrorTrigger', {filter: {field: '', op: 'eq'}}).entry('e', 'End').chain('t', 'e').build(), testRegistry());
+        const schedule = WorkflowCompiler.compile(new Wf()
+        .entry('s', 'Schedule', {rules: [{every: 'seconds', interval: 30}], filter: {rules: []}}).entry('e', 'End').chain('s', 'e').build(), testRegistry());
+
+        expect(result.ok ? [] : result.errors.map((e) => e.message).join()).toMatch(/filter: field and op are required/u);
+        expect(schedule.ok ? [] : schedule.errors.map((e) => e.message).join()).toMatch(/filter: rules: at least one rule/u);
+    });
+
     it('keeps the latest version', async() => {
         const {engine} = setup(manualClock());
         const v2 = new Wf('wf', 2).entry('t', 'ErrorTrigger', {}).entry('e', 'End').chain('t', 'e').build();

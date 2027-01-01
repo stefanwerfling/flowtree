@@ -30,6 +30,13 @@ export class ConditionHandler {
         return [{ name: Ports.TRUE }, { name: Ports.FALSE }];
     }
     compile(config) {
+        const issues = ConditionHandler.issues(config);
+        if (issues.length > 0) {
+            throw new Error(issues.join('; '));
+        }
+        return config;
+    }
+    static issues(config) {
         const issues = [];
         const check = (c, at) => {
             if (c.field === undefined || c.field === '' || c.op === undefined) {
@@ -68,10 +75,10 @@ export class ConditionHandler {
                 }
             });
         }
-        if (issues.length > 0) {
-            throw new Error(issues.join('; '));
-        }
-        return config;
+        return issues;
+    }
+    static matches(params, config) {
+        return config.rules === undefined ? ConditionHandler.test(params, config) : ConditionHandler.group(params, config.match, config.rules);
     }
     static test(params, c) {
         if (c.field === undefined || c.op === undefined) {
@@ -87,8 +94,7 @@ export class ConditionHandler {
         return match === ConditionMatch.any ? rules.some(one) : rules.every(one);
     }
     run(_ctx, params, config) {
-        const ok = config.rules === undefined ? ConditionHandler.test(params, config) : ConditionHandler.group(params, config.match, config.rules);
-        return Step.next(ok ? Ports.TRUE : Ports.FALSE, params);
+        return Step.next(ConditionHandler.matches(params, config) ? Ports.TRUE : Ports.FALSE, params);
     }
 }
 //# sourceMappingURL=ConditionHandler.js.map

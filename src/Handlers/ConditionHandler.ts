@@ -66,6 +66,22 @@ export class ConditionHandler implements EntryHandler<ConditionConfig> {
      * @returns {ConditionConfig}
      */
     public compile(config: ConditionConfig): ConditionConfig {
+        const issues = ConditionHandler.issues(config);
+
+        if (issues.length > 0) {
+            throw new Error(issues.join('; '));
+        }
+
+        return config;
+    }
+
+    /**
+     * Problems of a condition (incomplete comparisons, paths that do not parse, empty groups); also used for the
+     * filter of the triggers.
+     * @param {ConditionConfig} config
+     * @returns {string[]}
+     */
+    public static issues(config: ConditionConfig): string[] {
         const issues: string[] = [];
         const check = (c: Comparison, at: string): void => {
             if (c.field === undefined || c.field === '' || c.op === undefined) {
@@ -102,11 +118,17 @@ export class ConditionHandler implements EntryHandler<ConditionConfig> {
             });
         }
 
-        if (issues.length > 0) {
-            throw new Error(issues.join('; '));
-        }
+        return issues;
+    }
 
-        return config;
+    /**
+     * Whether a condition holds for the params.
+     * @param {Params} params
+     * @param {ConditionConfig} config
+     * @returns {boolean}
+     */
+    public static matches(params: Params, config: ConditionConfig): boolean {
+        return config.rules === undefined ? ConditionHandler.test(params, config) : ConditionHandler.group(params, config.match, config.rules);
     }
 
     /**
@@ -141,9 +163,7 @@ export class ConditionHandler implements EntryHandler<ConditionConfig> {
     }
 
     public run(_ctx: RunContext, params: Params, config: ConditionConfig): StepResult {
-        const ok = config.rules === undefined ? ConditionHandler.test(params, config) : ConditionHandler.group(params, config.match, config.rules);
-
-        return Step.next(ok ? Ports.TRUE : Ports.FALSE, params);
+        return Step.next(ConditionHandler.matches(params, config) ? Ports.TRUE : Ports.FALSE, params);
     }
 
 }

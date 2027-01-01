@@ -5,6 +5,7 @@ import type {Params} from '../Runtime/Params.js';
 import {Ports} from '../Runtime/Ports.js';
 import {Step, type StepResult} from '../Runtime/StepResult.js';
 import {type ConfigFieldHint, type ErrorTriggerConfig, ParamType, type ParamSpec, SchemaErrorTriggerConfig} from '../Schemas/index.js';
+import {TriggerFilter} from './TriggerFilter.js';
 
 /**
  * ErrorTrigger - start entry ProcessTriggers starts when a process of another workflow of the same tenant fails (like
@@ -29,12 +30,16 @@ export class ErrorTriggerHandler implements EntryHandler<ErrorTriggerConfig> {
     public readonly start = true;
     public readonly configSchema = SchemaErrorTriggerConfig;
     public readonly configHints: readonly ConfigFieldHint[] = [
-        {path: 'workflows', label: 'Only for the workflows'}
+        {path: 'workflows', label: 'Only for the workflows'},
+        {path: 'filter', label: 'Filter'}
     ];
     public readonly docs = [
         'Starts a process when a process of another workflow fails, e.g. to inform someone.',
         '',
         '**Values:** `failed.process`, `failed.workflow`, `failed.version`, `failed.entry`, `failed.error`.',
+        '',
+        'With a *Filter* (rules like a Condition on these values, e.g. `failed.error` *contains* `timeout`) only matching',
+        'failures start a process.',
         '',
         '**Ports:** `action`.'
     ].join('\n');
@@ -60,6 +65,21 @@ export class ErrorTriggerHandler implements EntryHandler<ErrorTriggerConfig> {
             {path: `${f}.entry`, type: ParamType.string, label: 'Entry that failed'},
             {path: `${f}.error`, type: ParamType.string, label: 'Error message'}
         );
+    }
+
+    /**
+     * Check the filter.
+     * @param {ErrorTriggerConfig} config
+     * @returns {ErrorTriggerConfig}
+     */
+    public compile(config: ErrorTriggerConfig): ErrorTriggerConfig {
+        const issues = TriggerFilter.issues(config.filter);
+
+        if (issues.length > 0) {
+            throw new Error(issues.join('; '));
+        }
+
+        return config;
     }
 
     public run(_ctx: RunContext, params: Params): StepResult {

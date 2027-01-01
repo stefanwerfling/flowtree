@@ -40,6 +40,8 @@ export declare class ConditionHandler implements EntryHandler<ConditionConfig> {
     readonly docs: string;
     outputs(): readonly PortDefinition[];
     compile(config: ConditionConfig): ConditionConfig;
+    static issues(config: ConditionConfig): string[];
+    static matches(params: Params, config: ConditionConfig): boolean;
     static test(params: Params, c: Comparison): boolean;
     static group(params: Params, match: ConditionMatch | undefined, rules: readonly (ConditionRule | ConditionLeaf)[]): boolean;
     run(_ctx: RunContext, params: Params, config: ConditionConfig): StepResult;
