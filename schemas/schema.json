@@ -188,6 +188,17 @@
             "icon": "file",
             "istoggle": true,
             "links": []
+          },
+          {
+            "unid": "2e6d1d1e-6c3b-4f0e-9d6a-5b7c0c1f7a11",
+            "name": "Trigger",
+            "type": "file",
+            "entrys": [],
+            "schemas": [],
+            "enums": [],
+            "icon": "file",
+            "istoggle": true,
+            "links": []
           }
         ],
         "schemas": [],

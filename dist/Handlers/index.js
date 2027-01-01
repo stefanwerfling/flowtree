@@ -4,9 +4,12 @@ export * from './Compare.js';
 export * from './ConditionHandler.js';
 export * from './EndHandler.js';
 export * from './EqualHandler.js';
+export * from './ErrorTriggerHandler.js';
 export * from './FieldToHandler.js';
 export * from './JoinHandler.js';
 export * from './NoOpHandler.js';
+export * from './RespondWebhookHandler.js';
+export * from './ScheduleHandler.js';
 export * from './SetHandler.js';
 export * from './SplitHandler.js';
 export * from './StartHandler.js';
@@ -14,4 +17,5 @@ export * from './SubWorkflowHandler.js';
 export * from './SwitchHandler.js';
 export * from './UserTaskHandler.js';
 export * from './WaitHandler.js';
+export * from './WebhookHandler.js';
 //# sourceMappingURL=index.js.map

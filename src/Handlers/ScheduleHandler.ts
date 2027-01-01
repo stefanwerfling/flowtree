@@ -1,0 +1,76 @@
+// New: trigger entry Schedule (starts processes by time rules)
+import type {EntryHandler, PortDefinition, RunContext} from '../Runtime/EntryHandler.js';
+import {ParamSpecs} from '../Runtime/ParamSpecs.js';
+import type {Params} from '../Runtime/Params.js';
+import {Ports} from '../Runtime/Ports.js';
+import {Step, type StepResult} from '../Runtime/StepResult.js';
+import {type ConfigFieldHint, ParamType, type ParamSpec, SchemaScheduleConfig, type ScheduleConfig} from '../Schemas/index.js';
+import {ScheduleRules} from '../Trigger/ScheduleRules.js';
+
+/**
+ * Schedule - start entry the node starts by its rules (every N seconds ... months, weekdays, cron) in a time zone, like
+ * the cronjobs of the PHP original. The node passes the params of the config and `schedule.at` (planned time, Unix ms).
+ * The runtime itself only passes the params on; the timing is done by the node (ScheduleRules.next()).
+ */
+export class ScheduleHandler implements EntryHandler<ScheduleConfig> {
+
+    /**
+     * Param of the planned time.
+     */
+    public static readonly AT = 'schedule.at';
+
+    public readonly type = 'Schedule';
+    public readonly version = 1;
+    public readonly category = 'trigger';
+    public readonly start = true;
+    public readonly configSchema = SchemaScheduleConfig;
+    public readonly configHints: readonly ConfigFieldHint[] = [
+        {path: 'rules', label: 'Rules'},
+        {path: 'timezone', label: 'Time zone'},
+        {path: 'params', label: 'Start values'}
+    ];
+    public readonly docs = [
+        'Starts a process on a schedule: every N seconds, minutes, hours, days or months, on weekdays, or by a cron',
+        'expression. Several rules add up. Runs missed while the node was down are not repeated.',
+        '',
+        '**Values:** the start values of the config and `schedule.at` (planned time).',
+        '',
+        '**Ports:** `action`.'
+    ].join('\n');
+
+    public outputs(): readonly PortDefinition[] {
+        return [{name: Ports.ACTION}];
+    }
+
+    /**
+     * Start values and the planned time.
+     * @param {ScheduleConfig} config
+     * @param {readonly ParamSpec[]} input
+     * @returns {ParamSpec[]}
+     */
+    public params(config: ScheduleConfig, input: readonly ParamSpec[]): ParamSpec[] {
+        const fromConfig = Object.entries(config.params ?? {}).flatMap(([key, value]): ParamSpec[] => ParamSpecs.fromValue(key, value));
+
+        return ParamSpecs.set(input, ...fromConfig, {path: ScheduleHandler.AT, type: ParamType.date, label: 'Planned time'});
+    }
+
+    /**
+     * Check rules and time zone.
+     * @param {ScheduleConfig} config
+     * @returns {ScheduleConfig}
+     */
+    public compile(config: ScheduleConfig): ScheduleConfig {
+        const issues = ScheduleRules.check(config);
+
+        if (issues.length > 0) {
+            throw new Error(issues.join('; '));
+        }
+
+        return config;
+    }
+
+    public run(_ctx: RunContext, params: Params): StepResult {
+        return Step.next(Ports.ACTION, params);
+    }
+
+}

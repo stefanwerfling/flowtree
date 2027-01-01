@@ -8,6 +8,7 @@ export * from './Process/index.js';
 export * from './Schemas/index.js';
 export * from './Model/index.js';
 export * from './Runtime/index.js';
+export * from './Trigger/index.js';
 export * from './Handlers/index.js';
 export * from './Spi/index.js';
 export * from './Protocol/index.js';

@@ -18,7 +18,7 @@ export class StartHandler implements EntryHandler<StartConfig> {
 
     public readonly type = 'Start';
     public readonly version = 1;
-    public readonly category = 'flow';
+    public readonly category = 'trigger';
     public readonly start = true;
     public readonly configSchema = SchemaStartConfig;
     public readonly configHints: readonly ConfigFieldHint[] = [

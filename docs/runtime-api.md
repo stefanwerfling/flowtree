@@ -296,6 +296,16 @@ declares, or none), `subprocess()` starts the child on the executing node.
 `Equal`/`FieldTo` keep their format 1 semantics. Helpers: `TextTemplate` (`{{params.a.b}}`, paths only) and
 `FormValidator` (`check(spec)`, `validate(spec, values)`).
 
+Triggers (E1 of `docs/entries-roadmap.md`, start entries fired by the node; the runtime only passes their params on):
+`Schedule` (rules every N seconds / minutes / hours / days / months, weekdays, or cron, in a time zone; params of the
+config + `schedule.at`), `Webhook` (path with `:params`, method, auth by the credentials `header` / `basic`, answer
+immediately / at the end / by `RespondWebhook`; params `body`, `query`, `headers`, `route`, `method`), `ErrorTrigger`
+(a failed process of another workflow; params `failed.*`). `RespondWebhook` keeps the answer (status, headers, body)
+in the process global `webhook.response`; the first one counts. Helpers in `src/Trigger/`: `ZonedTime` (wall clock of
+an IANA zone via Intl), `CronExpression` (`[second] minute hour day month weekday`, next time in a zone, daylight
+saving gaps skipped), `ScheduleRules` (rules -> cron, `check`, `next`, `upcoming`), `WebhookPath` (`check`, `match`).
+Groups of entry types: `EntryCategories` (display order of `EntryHandler.category`).
+
 ## 4. Compiled workflow
 
 ```ts

@@ -163,6 +163,24 @@ export {
     FieldToConfig,
 } from './Entries/Legacy.js';
 export {
+    SchemaScheduleRule,
+    ScheduleRule,
+    SchemaScheduleConfig,
+    ScheduleConfig,
+    SchemaWebhookConfig,
+    WebhookConfig,
+    SchemaRespondWebhookConfig,
+    RespondWebhookConfig,
+    SchemaWebhookResponseData,
+    WebhookResponseData,
+    SchemaErrorTriggerConfig,
+    ErrorTriggerConfig,
+    ScheduleUnit,
+    WebhookMethod,
+    WebhookAuth,
+    WebhookResponse,
+} from './Entries/Trigger.js';
+export {
     SchemaEmitOutput,
     EmitOutput,
     SchemaWaitSpec,
