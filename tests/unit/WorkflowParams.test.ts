@@ -1,6 +1,6 @@
 // New: tests of the design-time params (U1): ParamSpecs helpers, handler params(), WorkflowParams data flow
 import {describe, expect, it} from 'vitest';
-import {EntryHandlerRegistry, FormFieldType, type ParamSpec, ParamSpecs, ParamType, registerBasicHandlers, WorkflowParams} from '../../src/index.js';
+import {EntryHandlerRegistry, FormFieldType, type ParamSpec, ParamSpecs, ParamType, BasicHandlers, WorkflowParams} from '../../src/index.js';
 import {testRegistry, Wf} from './runtimeHelpers.js';
 
 const paths = (list: readonly ParamSpec[] | undefined): string[] => (list ?? []).map((s: ParamSpec): string => s.path);
@@ -144,7 +144,7 @@ describe('configHints', () => {
     it('label every top-level config field and document every basic entry', () => {
         type Desc = {items?: Record<string, unknown>;};
 
-        for (const handler of registerBasicHandlers(new EntryHandlerRegistry()).list()) {
+        for (const handler of BasicHandlers.register(new EntryHandlerRegistry()).list()) {
             expect(handler.docs, handler.type).toMatch(/\S/u);
 
             const labelled = new Set((handler.configHints ?? []).filter((h) => h.label !== undefined).map((h) => h.path));

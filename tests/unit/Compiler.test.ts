@@ -1,3 +1,4 @@
+// New: tests of WorkflowCompiler (config checks, ports, edges, starts, credentials, join warnings)
 import {describe, expect, it} from 'vitest';
 import {
     CompileException,

@@ -1,3 +1,4 @@
+// New: tests of WorkerPool (steps in worker threads, against dist)
 import {existsSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
 

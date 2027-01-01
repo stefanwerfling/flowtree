@@ -1,7 +1,7 @@
 // New: protocol version and validation of messages (node <-> node, node <-> UI)
 import {type Schema, SchemaCompiler, type SchemaErrors} from 'vts';
 import {ModelException} from '../Model/ModelException.js';
-import {flattenSchemaErrors} from '../Model/ModelIssue.js';
+import {SchemaIssues} from '../Model/SchemaIssues.js';
 
 /**
  * Protocol - messages are plain JSON, versioned (`protocol`) and validated with their vts schema on receipt
@@ -23,7 +23,7 @@ export class Protocol {
         const errors: SchemaErrors = [];
 
         if (!SchemaCompiler.validate(schema, data, errors)) {
-            throw new ModelException(flattenSchemaErrors(errors), what);
+            throw new ModelException(SchemaIssues.flatten(errors), what);
         }
 
         const version = (data as {protocol?: unknown;}).protocol;

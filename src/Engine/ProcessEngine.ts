@@ -41,17 +41,6 @@ export type ProcessEngineOptions = {
 };
 
 /**
- * Sleep.
- * @param {number} ms
- * @returns {Promise<void>}
- */
-const sleep = async(ms: number): Promise<void> => {
-    await new Promise<void>((resolve: () => void): void => {
-        setTimeout(resolve, ms);
-    });
-};
-
-/**
  * ProcessEngine - the scheduler of FlowTree: processes live in a ProcessStore, jobs in an ExecutionQueue, the
  * WorkflowRuntime moves them on. Every change of a process happens under a lease (one runner per process).
  *
@@ -395,7 +384,7 @@ export class ProcessEngine {
             }
 
             // eslint-disable-next-line no-await-in-loop -- polling a lease
-            await sleep(delay);
+            await ProcessEngine._sleep(delay);
         }
 
         throw new EngineException(`Process "${processId}" is busy`, EngineException.BUSY);
@@ -471,6 +460,17 @@ export class ProcessEngine {
         if (loaded === null) {
             this.runtime.loadDefinition(def);
         }
+    }
+
+    /**
+     * Sleep.
+     * @param {number} ms
+     * @returns {Promise<void>}
+     */
+    protected static async _sleep(ms: number): Promise<void> {
+        await new Promise<void>((resolve: () => void): void => {
+            setTimeout(resolve, ms);
+        });
     }
 
 }

@@ -1,3 +1,4 @@
+// New: tests of EntryTypeRegistry (custom types, aliases, cast)
 /* eslint-disable max-classes-per-file -- test fixture classes */
 import {afterEach, beforeEach, describe, expect, it} from 'vitest';
 import {

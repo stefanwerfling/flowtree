@@ -37,26 +37,6 @@ export type StepExecuteOptions = {
 };
 
 /**
- * Serialize an error.
- * @param {unknown} e
- * @returns {StopError}
- */
-const toStopError = (e: unknown): StopError => {
-    if (e instanceof Error) {
-        const error: StopError = {name: e.name, message: e.message};
-        const code = (e as {code?: unknown;}).code;
-
-        if (typeof code === 'string' || typeof code === 'number') {
-            error.code = code;
-        }
-
-        return error;
-    }
-
-    return {name: 'Error', message: String(e)};
-};
-
-/**
  * StepExecutor - runs one step of a RemoteStepRequest with a local handler and returns the RemoteStepResult.
  * The context is reduced: global data is a read-only snapshot, subprocess() is not available, credentials are
  * resolved with the vault of this node. Never throws: errors (also invalid requests) are part of the result.
@@ -103,7 +83,7 @@ export class StepExecutor {
 
             result.result = StepResultCodec.toData(step);
         } catch (e) {
-            result.error = toStopError(e);
+            result.error = StepExecutor._toStopError(e);
         }
 
         result.ms = this._now() - t0;
@@ -211,6 +191,26 @@ export class StepExecutor {
         error.name = 'AbortError';
 
         return error;
+    }
+
+    /**
+     * Serialize an error.
+     * @param {unknown} e
+     * @returns {StopError}
+     */
+    protected static _toStopError(e: unknown): StopError {
+        if (e instanceof Error) {
+            const error: StopError = {name: e.name, message: e.message};
+            const code = (e as {code?: unknown;}).code;
+
+            if (typeof code === 'string' || typeof code === 'number') {
+                error.code = code;
+            }
+
+            return error;
+        }
+
+        return {name: 'Error', message: String(e)};
     }
 
 }

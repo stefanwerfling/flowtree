@@ -1,3 +1,4 @@
+// New: test fixtures of the format 1 layer (entry classes, graph builders)
 /* eslint-disable max-classes-per-file -- test fixture classes */
 import {expect} from 'vitest';
 import {Time} from '../../src/Core/Time.js';

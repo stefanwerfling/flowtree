@@ -1,12 +1,12 @@
 import { SchemaCompiler } from 'vts';
 import { ModelException } from '../Model/ModelException.js';
-import { flattenSchemaErrors } from '../Model/ModelIssue.js';
+import { SchemaIssues } from '../Model/SchemaIssues.js';
 export class Protocol {
     static VERSION = 1;
     static assert(schema, data, what) {
         const errors = [];
         if (!SchemaCompiler.validate(schema, data, errors)) {
-            throw new ModelException(flattenSchemaErrors(errors), what);
+            throw new ModelException(SchemaIssues.flatten(errors), what);
         }
         const version = data.protocol;
         if (version !== undefined && version !== Protocol.VERSION) {

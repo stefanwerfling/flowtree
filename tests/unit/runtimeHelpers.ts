@@ -1,3 +1,4 @@
+// New: test fixtures of the token runtime (definitions, registries, clock)
 import {
     type EdgeDefinition,
     type EntryDefinition,
@@ -6,7 +7,7 @@ import {
     type EntrySettings,
     Ports,
     type ProcessState,
-    registerBasicHandlers,
+    BasicHandlers,
     type RunContext,
     Step,
     type StepResult,
@@ -82,7 +83,7 @@ export const flakyHandler: EntryHandler<{failures?: number; message?: string;}> 
  * Registry with the basic handlers and the test handlers.
  * @returns {EntryHandlerRegistry}
  */
-export const testRegistry = (): EntryHandlerRegistry => registerBasicHandlers(new EntryHandlerRegistry())
+export const testRegistry = (): EntryHandlerRegistry => BasicHandlers.register(new EntryHandlerRegistry())
 .register(trailHandler)
 .register(asyncTrailHandler)
 .register(greaterThanHandler)

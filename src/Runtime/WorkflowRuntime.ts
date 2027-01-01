@@ -1,6 +1,6 @@
 // New: token runtime — runs processes (ProcessState) on compiled workflows
 import {Logger} from '../Core/Logger/Logger.js';
-import {registerBasicHandlers} from '../Handlers/BasicHandlers.js';
+import {BasicHandlers} from '../Handlers/BasicHandlers.js';
 import {Protocol} from '../Protocol/Protocol.js';
 import {StepResultCodec} from '../Protocol/StepResultCodec.js';
 import {
@@ -26,7 +26,8 @@ import {CredentialAccessor} from './CredentialAccessor.js';
 import type {JoinDecision, RunContext, SubprocessOptions} from './EntryHandler.js';
 import {EntryHandlerRegistry} from './EntryHandlerRegistry.js';
 import {GlobalData} from './GlobalData.js';
-import {type Limits, mergeLimits} from './Limits.js';
+import type {Limits} from './Limits.js';
+import {RuntimeLimits} from './RuntimeLimits.js';
 import type {Params} from './Params.js';
 import {Ports} from './Ports.js';
 import type {LoadedEntry, LoadedWorkflow, RunState} from './RuntimeInternals.js';
@@ -39,37 +40,6 @@ import {WorkflowCompiler} from './WorkflowCompiler.js';
  * Guard messages that resume automatically on the next run (per-run limits, aborted run).
  */
 const AUTO_RESUME = new Set<string>(['maxSteps', 'maxRunTime', 'signal']);
-
-/**
- * Value is a thenable.
- * @param {unknown} value
- * @returns {boolean}
- */
-const isThenable = (value: unknown): value is PromiseLike<unknown> => typeof value === 'object' && value !== null && typeof (value as {then?: unknown;}).then === 'function';
-
-/**
- * Serialize an error for TokenStop.
- * @param {unknown} e
- * @returns {StopError}
- */
-const serializeError = (e: unknown): StopError => {
-    if (e instanceof Error) {
-        const err: StopError = {name: e.name, message: e.message};
-        const code = (e as {code?: unknown;}).code;
-
-        if (e.stack !== undefined) {
-            err.stack = e.stack;
-        }
-
-        if (typeof code === 'string' || typeof code === 'number') {
-            err.code = code;
-        }
-
-        return err;
-    }
-
-    return {name: 'Error', message: String(e)};
-};
 
 /**
  * WorkflowRuntime - executes processes with the token model (docs/runtime-api.md §5, §6).
@@ -138,7 +108,7 @@ export class WorkflowRuntime {
      */
     public constructor(options: RuntimeOptions = {}) {
         this._options = options;
-        this.handlers = options.handlers ?? registerBasicHandlers(new EntryHandlerRegistry());
+        this.handlers = options.handlers ?? BasicHandlers.register(new EntryHandlerRegistry());
         this._now = options.now ?? Date.now;
         this._newId = options.idGenerator ?? ((): string => globalThis.crypto.randomUUID());
 
@@ -618,7 +588,7 @@ export class WorkflowRuntime {
 
         const lw = this._workflowFor(state);
         const now = this._now();
-        const limits: Limits = mergeLimits(this._options.limits, lw.wf.limits, opts.limits);
+        const limits: Limits = RuntimeLimits.merge(this._options.limits, lw.wf.limits, opts.limits);
         // run option over the workflow settings
         const traceMode = opts.trace ?? lw.wf.trace;
         let trace: TraceRecord[] | null = null;
@@ -859,7 +829,7 @@ export class WorkflowRuntime {
                 error = e;
             }
 
-            if (!failed && isThenable(result)) {
+            if (!failed && WorkflowRuntime._isThenable(result)) {
                 if (r.sync) {
                     Promise.resolve(result).catch((): undefined => undefined);
                     r.steps--;
@@ -1567,7 +1537,7 @@ export class WorkflowRuntime {
      */
     protected _fail(r: RunState, token: Token, le: LoadedEntry, error: unknown, t0: number): void {
         const {retry, onError} = le.c.settings;
-        const serialized = serializeError(error);
+        const serialized = WorkflowRuntime._serializeError(error);
 
         if (retry !== undefined && token.attempt < retry.max) {
             token.attempt++;
@@ -1925,7 +1895,7 @@ export class WorkflowRuntime {
      */
     protected _throwOnError(r: RunState): void {
         if (r.opts.throwOnError === true && r.hasError) {
-            throw new RuntimeException(`Entry error: ${serializeError(r.error).message}`, RuntimeException.STEP_ERROR, {cause: r.error});
+            throw new RuntimeException(`Entry error: ${WorkflowRuntime._serializeError(r.error).message}`, RuntimeException.STEP_ERROR, {cause: r.error});
         }
     }
 
@@ -2075,6 +2045,39 @@ export class WorkflowRuntime {
         this._refresh(state);
 
         return {...report, ok: true};
+    }
+
+    /**
+     * Value is a thenable.
+     * @param {unknown} value
+     * @returns {boolean}
+     */
+    protected static _isThenable(value: unknown): value is PromiseLike<unknown> {
+        return typeof value === 'object' && value !== null && typeof (value as {then?: unknown;}).then === 'function';
+    }
+
+    /**
+     * Serialize an error for TokenStop.
+     * @param {unknown} e
+     * @returns {StopError}
+     */
+    protected static _serializeError(e: unknown): StopError {
+        if (e instanceof Error) {
+            const err: StopError = {name: e.name, message: e.message};
+            const code = (e as {code?: unknown;}).code;
+
+            if (e.stack !== undefined) {
+                err.stack = e.stack;
+            }
+
+            if (typeof code === 'string' || typeof code === 'number') {
+                err.code = code;
+            }
+
+            return err;
+        }
+
+        return {name: 'Error', message: String(e)};
     }
 
 }

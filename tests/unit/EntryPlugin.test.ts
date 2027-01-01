@@ -1,3 +1,4 @@
+// New: tests of the entry plugin contract (EntryPluginBase, isEntryPlugin, registration)
 import {describe, expect, it} from 'vitest';
 import {EntryHandlerRegistry, EntryPluginBase, isEntryPlugin, Ports, Step} from '../../src/index.js';
 

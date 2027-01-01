@@ -1,3 +1,4 @@
+// New: tests of EntryList (id index, add / remove, lookup)
 import {describe, expect, it} from 'vitest';
 import {Action, EntryList, Start} from '../../src/index.js';
 import {TrailAction} from './helpers.js';

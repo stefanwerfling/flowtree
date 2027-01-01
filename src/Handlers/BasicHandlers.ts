@@ -29,36 +29,46 @@ import {UserTaskHandler} from './UserTaskHandler.js';
 import {WaitHandler} from './WaitHandler.js';
 
 /**
- * Register the basic handlers (Start, End, NoOp, Condition, Switch, Set, Split, Join, Aggregate, Wait, SubWorkflow,
- * UserTask, the triggers Schedule / ErrorTrigger (fired by ProcessTriggers), and Equal / FieldTo of format 1).
- * @param {EntryHandlerRegistry} registry
- * @returns {EntryHandlerRegistry}
+ * BasicHandlers - the entry handlers of the core.
  */
-export const registerBasicHandlers = (registry: EntryHandlerRegistry): EntryHandlerRegistry => registry
-.register(new StartHandler())
-.register(new EndHandler())
-.register(new NoOpHandler())
-.register(new ConditionHandler())
-.register(new SwitchHandler())
-.register(new SetHandler())
-.register(new SplitHandler())
-.register(new JoinHandler())
-.register(new AggregateHandler())
-.register(new WaitHandler())
-.register(new SubWorkflowHandler())
-.register(new UserTaskHandler())
-.register(new EqualHandler())
-.register(new FieldToHandler())
-.register(new ScheduleHandler())
-.register(new ErrorTriggerHandler())
-.register(new FilterHandler())
-.register(new SortHandler())
-.register(new LimitHandler())
-.register(new UniqueHandler())
-.register(new FieldsHandler())
-.register(new JsonHandler())
-.register(new TextHandler())
-.register(new DateTimeHandler())
-.register(new CalculateHandler())
-.register(new StopErrorHandler())
-.register(new CounterHandler());
+export class BasicHandlers {
+
+    /**
+     * Register the basic handlers (Start, End, NoOp, Condition, Switch, Set, Split, Join, Aggregate, Wait, SubWorkflow,
+     * UserTask, the triggers Schedule / ErrorTrigger (fired by ProcessTriggers), the list and data entries, and
+     * Equal / FieldTo of format 1).
+     * @param {EntryHandlerRegistry} registry
+     * @returns {EntryHandlerRegistry}
+     */
+    public static register(registry: EntryHandlerRegistry): EntryHandlerRegistry {
+        return registry
+        .register(new StartHandler())
+        .register(new EndHandler())
+        .register(new NoOpHandler())
+        .register(new ConditionHandler())
+        .register(new SwitchHandler())
+        .register(new SetHandler())
+        .register(new SplitHandler())
+        .register(new JoinHandler())
+        .register(new AggregateHandler())
+        .register(new WaitHandler())
+        .register(new SubWorkflowHandler())
+        .register(new UserTaskHandler())
+        .register(new EqualHandler())
+        .register(new FieldToHandler())
+        .register(new ScheduleHandler())
+        .register(new ErrorTriggerHandler())
+        .register(new FilterHandler())
+        .register(new SortHandler())
+        .register(new LimitHandler())
+        .register(new UniqueHandler())
+        .register(new FieldsHandler())
+        .register(new JsonHandler())
+        .register(new TextHandler())
+        .register(new DateTimeHandler())
+        .register(new CalculateHandler())
+        .register(new StopErrorHandler())
+        .register(new CounterHandler());
+    }
+
+}

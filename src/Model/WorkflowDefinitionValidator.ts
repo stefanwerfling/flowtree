@@ -2,7 +2,8 @@
 import {SchemaCompiler, type SchemaErrors} from 'vts';
 import {EntryRetry, PlacementHint, PlacementMode, SchemaWorkflowDefinition, WorkflowDefinition} from '../Schemas/index.js';
 import {ModelException} from './ModelException.js';
-import {flattenSchemaErrors, type ModelIssue, type ModelResult} from './ModelIssue.js';
+import type {ModelIssue, ModelResult} from './ModelIssue.js';
+import {SchemaIssues} from './SchemaIssues.js';
 
 /**
  * WorkflowDefinitionValidator - checks a workflow definition (format 2): the structure via the generated vts schema
@@ -22,7 +23,7 @@ export class WorkflowDefinitionValidator {
         const schemaErrors: SchemaErrors = [];
 
         if (!SchemaCompiler.validate(SchemaWorkflowDefinition, data, schemaErrors)) {
-            return {ok: false, errors: flattenSchemaErrors(schemaErrors)};
+            return {ok: false, errors: SchemaIssues.flatten(schemaErrors)};
         }
 
         const errors = WorkflowDefinitionValidator._check(data);

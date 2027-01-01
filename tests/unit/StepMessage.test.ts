@@ -1,6 +1,6 @@
 // New: a note of a step (Step.next message) in the trace and through the protocol codec
 import {describe, expect, it} from 'vitest';
-import {EntryHandlerRegistry, type EntryHandler, Ports, ProcessStatus, registerBasicHandlers, Step, StepResultCodec, TraceMode, WorkflowRuntime} from '../../src/index.js';
+import {EntryHandlerRegistry, type EntryHandler, Ports, ProcessStatus, BasicHandlers, Step, StepResultCodec, TraceMode, WorkflowRuntime} from '../../src/index.js';
 import {manualClock, Wf} from './runtimeHelpers.js';
 
 const noteHandler: EntryHandler<Record<string, unknown>> = {
@@ -13,7 +13,7 @@ const noteHandler: EntryHandler<Record<string, unknown>> = {
 describe('Step message', () => {
     it('goes into the trace record of the step', () => {
         const clock = manualClock();
-        const rt = new WorkflowRuntime({handlers: registerBasicHandlers(new EntryHandlerRegistry()).register(noteHandler), now: clock.now});
+        const rt = new WorkflowRuntime({handlers: BasicHandlers.register(new EntryHandlerRegistry()).register(noteHandler), now: clock.now});
 
         rt.loadDefinition(new Wf().settings({trace: TraceMode.steps}).entry('s', 'Start').entry('n', 'Note').entry('e', 'End').chain('s', 'n', 'e').build());
 

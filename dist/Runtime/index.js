@@ -7,6 +7,7 @@ export * from './EntryHandler.js';
 export * from './EntryHandlerRegistry.js';
 export * from './GlobalData.js';
 export * from './Limits.js';
+export * from './RuntimeLimits.js';
 export * from './ParamPath.js';
 export * from './TextTemplate.js';
 export * from './Params.js';

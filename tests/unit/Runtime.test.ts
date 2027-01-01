@@ -1,3 +1,4 @@
+// New: tests of WorkflowRuntime (tokens, split / join, limits, stops, breakpoints, trace, adopt)
 import {beforeEach, describe, expect, it} from 'vitest';
 import {
     EntryBreakpoint,

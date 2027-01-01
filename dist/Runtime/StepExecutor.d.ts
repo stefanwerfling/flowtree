@@ -1,5 +1,5 @@
 import { Logger } from '../Core/Logger/Logger.js';
-import { type RemoteStepRequest, type RemoteStepResult } from '../Schemas/index.js';
+import { type RemoteStepRequest, type RemoteStepResult, type StopError } from '../Schemas/index.js';
 import type { CredentialProvider } from '../Spi/CredentialProvider.js';
 import type { EntryHandlerRegistry } from './EntryHandlerRegistry.js';
 import type { StepResult } from './StepResult.js';
@@ -21,4 +21,5 @@ export declare class StepExecutor {
     execute(data: unknown, options?: StepExecuteOptions): Promise<RemoteStepResult>;
     protected _run(request: RemoteStepRequest, signal?: AbortSignal): Promise<StepResult>;
     protected static _cancelled(signal: AbortSignal): Error;
+    protected static _toStopError(e: unknown): StopError;
 }

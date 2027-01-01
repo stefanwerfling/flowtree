@@ -44,4 +44,5 @@ export declare class ProcessEngine {
     protected _storeChildren(state: ProcessState): Promise<void>;
     protected _notifyParent(state: ProcessState | null): Promise<void>;
     protected _ensureLoaded(id: string, version?: number): Promise<void>;
+    protected static _sleep(ms: number): Promise<void>;
 }

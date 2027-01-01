@@ -1,3 +1,4 @@
+// New: tests of the format 2 model: validator and the format 1 <-> 2 converter (round trips)
 import {beforeEach, describe, expect, it} from 'vitest';
 import {
     Connector,

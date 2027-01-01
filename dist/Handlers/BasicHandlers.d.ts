@@ -1,2 +1,4 @@
 import type { EntryHandlerRegistry } from '../Runtime/EntryHandlerRegistry.js';
-export declare const registerBasicHandlers: (registry: EntryHandlerRegistry) => EntryHandlerRegistry;
+export declare class BasicHandlers {
+    static register(registry: EntryHandlerRegistry): EntryHandlerRegistry;
+}

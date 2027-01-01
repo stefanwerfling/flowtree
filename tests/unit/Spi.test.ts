@@ -1,3 +1,4 @@
+// New: tests of the in-memory SPI defaults (store, queue, routers, credentials, Secret)
 import {inspect} from 'node:util';
 import {describe, expect, it} from 'vitest';
 import {

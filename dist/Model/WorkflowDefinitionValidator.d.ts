@@ -1,5 +1,5 @@
 import { EntryRetry, PlacementHint, WorkflowDefinition } from '../Schemas/index.js';
-import { type ModelIssue, type ModelResult } from './ModelIssue.js';
+import type { ModelIssue, ModelResult } from './ModelIssue.js';
 export declare class WorkflowDefinitionValidator {
     static readonly FORMAT = 2;
     static validate(data: unknown): ModelResult<WorkflowDefinition>;

@@ -1,13 +1,13 @@
 import { SchemaCompiler } from 'vts';
 import { PlacementMode, SchemaWorkflowDefinition } from '../Schemas/index.js';
 import { ModelException } from './ModelException.js';
-import { flattenSchemaErrors } from './ModelIssue.js';
+import { SchemaIssues } from './SchemaIssues.js';
 export class WorkflowDefinitionValidator {
     static FORMAT = 2;
     static validate(data) {
         const schemaErrors = [];
         if (!SchemaCompiler.validate(SchemaWorkflowDefinition, data, schemaErrors)) {
-            return { ok: false, errors: flattenSchemaErrors(schemaErrors) };
+            return { ok: false, errors: SchemaIssues.flatten(schemaErrors) };
         }
         const errors = WorkflowDefinitionValidator._check(data);
         return errors.length > 0 ? { ok: false, errors: errors } : { ok: true, value: data };

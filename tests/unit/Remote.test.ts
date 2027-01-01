@@ -1,3 +1,4 @@
+// New: tests of remote steps (StepExecutor, RemoteExecutor, complete)
 import {describe, expect, it} from 'vitest';
 import {
     type EntryHandler,
@@ -10,7 +11,7 @@ import {
     Ports,
     Protocol,
     ProcessStatus,
-    registerBasicHandlers,
+    BasicHandlers,
     type RemoteExecutor,
     type RemoteStepRequest,
     type RemoteStepResult,
@@ -54,7 +55,7 @@ const upperHandler: EntryHandler<{suffix?: string;}> = {
 
 const remoteNode = (): StepExecutor => new StepExecutor({
     node: 'b',
-    handlers: registerBasicHandlers(new EntryHandlerRegistry()).register(upperHandler),
+    handlers: BasicHandlers.register(new EntryHandlerRegistry()).register(upperHandler),
     credentials: new MemoryCredentialProvider([{id: 'k1', type: 'api', value: 'secret-b'}])
 });
 

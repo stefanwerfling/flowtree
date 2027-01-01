@@ -1,6 +1,6 @@
 // New: compiles a workflow definition (format 2) into an executable CompiledWorkflow
 import {SchemaCompiler, type SchemaErrors} from 'vts';
-import {flattenSchemaErrors} from '../Model/ModelIssue.js';
+import {SchemaIssues} from '../Model/SchemaIssues.js';
 import {WorkflowDefinitionValidator} from '../Model/WorkflowDefinitionValidator.js';
 import {EntryOnError, TraceMode, type EdgeDefinition, type EntryDefinition, type WorkflowDefinition} from '../Schemas/index.js';
 import {CompileException} from './CompileException.js';
@@ -284,7 +284,7 @@ export class WorkflowCompiler {
             const schemaErrors: SchemaErrors = [];
 
             if (!SchemaCompiler.validate(handler.configSchema, config, schemaErrors)) {
-                errors.push(...flattenSchemaErrors(schemaErrors, `${path}.config`));
+                errors.push(...SchemaIssues.flatten(schemaErrors, `${path}.config`));
                 return null;
             }
         }

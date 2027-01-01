@@ -1,5 +1,5 @@
 import { SchemaCompiler } from 'vts';
-import { flattenSchemaErrors } from '../Model/ModelIssue.js';
+import { SchemaIssues } from '../Model/SchemaIssues.js';
 import { WorkflowDefinitionValidator } from '../Model/WorkflowDefinitionValidator.js';
 import { EntryOnError, TraceMode } from '../Schemas/index.js';
 import { CompileException } from './CompileException.js';
@@ -149,7 +149,7 @@ export class WorkflowCompiler {
         if (handler.configSchema !== undefined) {
             const schemaErrors = [];
             if (!SchemaCompiler.validate(handler.configSchema, config, schemaErrors)) {
-                errors.push(...flattenSchemaErrors(schemaErrors, `${path}.config`));
+                errors.push(...SchemaIssues.flatten(schemaErrors, `${path}.config`));
                 return null;
             }
         }

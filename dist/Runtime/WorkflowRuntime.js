@@ -1,31 +1,16 @@
 import { Logger } from '../Core/Logger/Logger.js';
-import { registerBasicHandlers } from '../Handlers/BasicHandlers.js';
+import { BasicHandlers } from '../Handlers/BasicHandlers.js';
 import { Protocol } from '../Protocol/Protocol.js';
 import { StepResultCodec } from '../Protocol/StepResultCodec.js';
 import { EntryBreakpoint, EntryOnError, ProcessStatus, SchemaRemoteStepResult, StopReason, TokenStatus } from '../Schemas/index.js';
 import { CredentialAccessor } from './CredentialAccessor.js';
 import { EntryHandlerRegistry } from './EntryHandlerRegistry.js';
 import { GlobalData } from './GlobalData.js';
-import { mergeLimits } from './Limits.js';
+import { RuntimeLimits } from './RuntimeLimits.js';
 import { Ports } from './Ports.js';
 import { RuntimeException } from './RuntimeException.js';
 import { WorkflowCompiler } from './WorkflowCompiler.js';
 const AUTO_RESUME = new Set(['maxSteps', 'maxRunTime', 'signal']);
-const isThenable = (value) => typeof value === 'object' && value !== null && typeof value.then === 'function';
-const serializeError = (e) => {
-    if (e instanceof Error) {
-        const err = { name: e.name, message: e.message };
-        const code = e.code;
-        if (e.stack !== undefined) {
-            err.stack = e.stack;
-        }
-        if (typeof code === 'string' || typeof code === 'number') {
-            err.code = code;
-        }
-        return err;
-    }
-    return { name: 'Error', message: String(e) };
-};
 export class WorkflowRuntime {
     handlers;
     _options;
@@ -42,7 +27,7 @@ export class WorkflowRuntime {
     _running = new WeakSet();
     constructor(options = {}) {
         this._options = options;
-        this.handlers = options.handlers ?? registerBasicHandlers(new EntryHandlerRegistry());
+        this.handlers = options.handlers ?? BasicHandlers.register(new EntryHandlerRegistry());
         this._now = options.now ?? Date.now;
         this._newId = options.idGenerator ?? (() => globalThis.crypto.randomUUID());
         if (options.idGenerator === undefined) {
@@ -338,7 +323,7 @@ export class WorkflowRuntime {
         this._assertIdle(state);
         const lw = this._workflowFor(state);
         const now = this._now();
-        const limits = mergeLimits(this._options.limits, lw.wf.limits, opts.limits);
+        const limits = RuntimeLimits.merge(this._options.limits, lw.wf.limits, opts.limits);
         const traceMode = opts.trace ?? lw.wf.trace;
         let trace = null;
         if (traceMode !== false) {
@@ -518,7 +503,7 @@ export class WorkflowRuntime {
                 failed = true;
                 error = e;
             }
-            if (!failed && isThenable(result)) {
+            if (!failed && WorkflowRuntime._isThenable(result)) {
                 if (r.sync) {
                     Promise.resolve(result).catch(() => undefined);
                     r.steps--;
@@ -963,7 +948,7 @@ export class WorkflowRuntime {
     }
     _fail(r, token, le, error, t0) {
         const { retry, onError } = le.c.settings;
-        const serialized = serializeError(error);
+        const serialized = WorkflowRuntime._serializeError(error);
         if (retry !== undefined && token.attempt < retry.max) {
             token.attempt++;
             const delay = retry.delay * ((retry.backoff ?? 1) ** (token.attempt - 1));
@@ -1176,7 +1161,7 @@ export class WorkflowRuntime {
     }
     _throwOnError(r) {
         if (r.opts.throwOnError === true && r.hasError) {
-            throw new RuntimeException(`Entry error: ${serializeError(r.error).message}`, RuntimeException.STEP_ERROR, { cause: r.error });
+            throw new RuntimeException(`Entry error: ${WorkflowRuntime._serializeError(r.error).message}`, RuntimeException.STEP_ERROR, { cause: r.error });
         }
     }
     _assertIdle(state) {
@@ -1262,6 +1247,23 @@ export class WorkflowRuntime {
         state.hash = target.hash;
         this._refresh(state);
         return { ...report, ok: true };
+    }
+    static _isThenable(value) {
+        return typeof value === 'object' && value !== null && typeof value.then === 'function';
+    }
+    static _serializeError(e) {
+        if (e instanceof Error) {
+            const err = { name: e.name, message: e.message };
+            const code = e.code;
+            if (e.stack !== undefined) {
+                err.stack = e.stack;
+            }
+            if (typeof code === 'string' || typeof code === 'number') {
+                err.code = code;
+            }
+            return err;
+        }
+        return { name: 'Error', message: String(e) };
     }
 }
 //# sourceMappingURL=WorkflowRuntime.js.map

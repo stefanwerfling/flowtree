@@ -1,3 +1,4 @@
+// New: JSON round trips of the format 1 layer (entries, params, links, groups, foreign exports)
 import {beforeEach, describe, expect, it} from 'vitest';
 import {
     Connector,

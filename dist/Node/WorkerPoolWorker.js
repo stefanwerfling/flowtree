@@ -1,5 +1,5 @@
 import { parentPort, workerData } from 'node:worker_threads';
-import { registerBasicHandlers } from '../Handlers/BasicHandlers.js';
+import { BasicHandlers } from '../Handlers/BasicHandlers.js';
 import { EntryHandlerRegistry } from '../Runtime/EntryHandlerRegistry.js';
 import { StepExecutor } from '../Runtime/StepExecutor.js';
 import { Secret } from '../Spi/Secret.js';
@@ -10,7 +10,7 @@ if (port !== null) {
     try {
         const mod = await import(data.module);
         const api = mod.register === undefined && mod.default !== undefined ? mod.default : mod;
-        const registry = registerBasicHandlers(new EntryHandlerRegistry());
+        const registry = BasicHandlers.register(new EntryHandlerRegistry());
         await api.register?.(registry, data.data);
         const own = api.credentials?.();
         const shared = own === undefined ? null : new StepExecutor({ node: data.node, handlers: registry, credentials: own });

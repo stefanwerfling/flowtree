@@ -1,3 +1,4 @@
+// New: tests of EntryPluginWorkers (plugin entries in a worker pool, against dist)
 import {existsSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
 import type {CredentialRef} from '../../src/Schemas/index.js';
@@ -20,7 +21,7 @@ describe.skipIf(!existsSync(dist))('EntryPluginWorkers (dist)', () => {
         new Plugin(info).registerEntries(own);
 
         const workers = new node.EntryPluginWorkers({main: plugin, info: info, resourceLimits: {maxOldGenerationSizeMb: 64}});
-        const registry = lib.registerBasicHandlers(new lib.EntryHandlerRegistry());
+        const registry = lib.BasicHandlers.register(new lib.EntryHandlerRegistry());
         const resolved: string[] = [];
 
         workers.registerInto(own, registry);

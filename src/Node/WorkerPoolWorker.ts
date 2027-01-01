@@ -1,6 +1,6 @@
 // New: worker thread of WorkerPool (executes steps with StepExecutor)
 import {parentPort, workerData} from 'node:worker_threads';
-import {registerBasicHandlers} from '../Handlers/BasicHandlers.js';
+import {BasicHandlers} from '../Handlers/BasicHandlers.js';
 import {EntryHandlerRegistry} from '../Runtime/EntryHandlerRegistry.js';
 import {StepExecutor} from '../Runtime/StepExecutor.js';
 import type {CredentialRef} from '../Schemas/index.js';
@@ -17,7 +17,7 @@ if (port !== null) {
     try {
         const mod = await import(data.module) as WorkerPoolModule & {default?: WorkerPoolModule;};
         const api: WorkerPoolModule = mod.register === undefined && mod.default !== undefined ? mod.default : mod;
-        const registry = registerBasicHandlers(new EntryHandlerRegistry());
+        const registry = BasicHandlers.register(new EntryHandlerRegistry());
 
         await api.register?.(registry, data.data);
 

@@ -4,11 +4,6 @@ import { ProcessStatus } from '../Schemas/index.js';
 import { WorkflowRuntime } from '../Runtime/WorkflowRuntime.js';
 import { EngineException } from './EngineException.js';
 import { ProcessTriggers } from './ProcessTriggers.js';
-const sleep = async (ms) => {
-    await new Promise((resolve) => {
-        setTimeout(resolve, ms);
-    });
-};
 export class ProcessEngine {
     runtime;
     triggers;
@@ -176,7 +171,7 @@ export class ProcessEngine {
             if (lease !== null) {
                 return lease;
             }
-            await sleep(delay);
+            await ProcessEngine._sleep(delay);
         }
         throw new EngineException(`Process "${processId}" is busy`, EngineException.BUSY);
     }
@@ -223,6 +218,11 @@ export class ProcessEngine {
         if (loaded === null) {
             this.runtime.loadDefinition(def);
         }
+    }
+    static async _sleep(ms) {
+        await new Promise((resolve) => {
+            setTimeout(resolve, ms);
+        });
     }
 }
 //# sourceMappingURL=ProcessEngine.js.map

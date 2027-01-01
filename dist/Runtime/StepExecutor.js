@@ -4,17 +4,6 @@ import { StepResultCodec } from '../Protocol/StepResultCodec.js';
 import { SchemaRemoteStepRequest } from '../Schemas/index.js';
 import { CredentialAccessor } from './CredentialAccessor.js';
 import { ReadonlyGlobalData } from './ReadonlyGlobalData.js';
-const toStopError = (e) => {
-    if (e instanceof Error) {
-        const error = { name: e.name, message: e.message };
-        const code = e.code;
-        if (typeof code === 'string' || typeof code === 'number') {
-            error.code = code;
-        }
-        return error;
-    }
-    return { name: 'Error', message: String(e) };
-};
 export class StepExecutor {
     _options;
     _now;
@@ -41,7 +30,7 @@ export class StepExecutor {
             result.result = StepResultCodec.toData(step);
         }
         catch (e) {
-            result.error = toStopError(e);
+            result.error = StepExecutor._toStopError(e);
         }
         result.ms = this._now() - t0;
         return result;
@@ -122,6 +111,17 @@ export class StepExecutor {
         const error = new Error(`step cancelled${reason instanceof Error ? `: ${reason.message}` : ''}`);
         error.name = 'AbortError';
         return error;
+    }
+    static _toStopError(e) {
+        if (e instanceof Error) {
+            const error = { name: e.name, message: e.message };
+            const code = e.code;
+            if (typeof code === 'string' || typeof code === 'number') {
+                error.code = code;
+            }
+            return error;
+        }
+        return { name: 'Error', message: String(e) };
     }
 }
 //# sourceMappingURL=StepExecutor.js.map

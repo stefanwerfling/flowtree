@@ -1,3 +1,4 @@
+// New: tests of the WorkflowManager singleton reset
 import {describe, expect, it} from 'vitest';
 import {WorkflowManager} from '../../src/WorkflowManager.js';
 

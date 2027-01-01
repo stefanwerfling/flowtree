@@ -255,13 +255,13 @@ export interface Emit {
     params?: Params;                                                 // omitted = unchanged
 }
 
-export const Step = {
-    next: (port: string, params?: Params): StepResult => ({kind: 'emit', outputs: [{port, params}]}),
-    split: (...outputs: Emit[]): StepResult => ({kind: 'emit', outputs}),
-    wait: (opts?: {params?: Params; until?: number; event?: string}): StepResult => ({kind: 'wait', ...opts}),
-    end: (params?: Params, terminate = false): StepResult => ({kind: 'end', params, terminate}),
-    jump: (entry: string, params?: Params): StepResult => ({kind: 'jump', entry, params})
-};
+export class Step {                                                  // static builders
+    public static next(port?: string, params?: Params, message?: string): StepResult;   // message: note for the trace
+    public static split(...outputs: Emit[]): StepResult;
+    public static wait(wait?: WaitOptions): StepResult;
+    public static end(params?: Params, terminate?: boolean): StepResult;
+    public static jump(entry: string, params?: Params): StepResult;
+}
 ```
 
 Errors are thrown (any `Error`); the engine applies `settings.retry` / `onError` (section 6).

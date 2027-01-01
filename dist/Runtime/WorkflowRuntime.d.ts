@@ -84,4 +84,6 @@ export declare class WorkflowRuntime {
     protected _loadedOrLoad(wf: CompiledWorkflow): LoadedWorkflow;
     protected _workflowFor(state: ProcessState): LoadedWorkflow;
     protected _adopt(state: ProcessState, target: CompiledWorkflow, mapping: Record<string, string>, force: boolean): AdoptReport;
+    protected static _isThenable(value: unknown): value is PromiseLike<unknown>;
+    protected static _serializeError(e: unknown): StopError;
 }

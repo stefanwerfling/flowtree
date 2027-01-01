@@ -77,7 +77,7 @@ export type StepResult =
 /**
  * Builders for step results.
  */
-export const Step = {
+export class Step {
 
     /**
      * Continue on one port.
@@ -86,9 +86,13 @@ export const Step = {
      * @param {string} [message] note for the run trace
      * @returns {StepResult}
      */
-    next: (port: string = Ports.ACTION, params?: Params, message?: string): StepResult => message === undefined || message === '' ?
-        {kind: 'emit', outputs: [{port: port, params: params}]} :
-        {kind: 'emit', outputs: [{port: port, params: params}], message: message},
+    public static next(port: string = Ports.ACTION, params?: Params, message?: string): StepResult {
+        if (message === undefined || message === '') {
+            return {kind: 'emit', outputs: [{port: port, params: params}]};
+        }
+
+        return {kind: 'emit', outputs: [{port: port, params: params}], message: message};
+    }
 
     /**
      * Continue on several outputs at once. Always opens a split scope (a following Join collects the tokens),
@@ -96,14 +100,18 @@ export const Step = {
      * @param {Emit[]} outputs
      * @returns {StepResult}
      */
-    split: (...outputs: Emit[]): StepResult => ({kind: 'emit', outputs: outputs, split: true}),
+    public static split(...outputs: Emit[]): StepResult {
+        return {kind: 'emit', outputs: outputs, split: true};
+    }
 
     /**
      * Stop and wait.
      * @param {WaitOptions} wait
      * @returns {StepResult}
      */
-    wait: (wait: WaitOptions = {}): StepResult => ({kind: 'wait', wait: wait}),
+    public static wait(wait: WaitOptions = {}): StepResult {
+        return {kind: 'wait', wait: wait};
+    }
 
     /**
      * End the token.
@@ -111,7 +119,9 @@ export const Step = {
      * @param {boolean} terminate
      * @returns {StepResult}
      */
-    end: (params?: Params, terminate: boolean = false): StepResult => ({kind: 'end', params: params, terminate: terminate}),
+    public static end(params?: Params, terminate: boolean = false): StepResult {
+        return {kind: 'end', params: params, terminate: terminate};
+    }
 
     /**
      * Move to an entry.
@@ -119,5 +129,8 @@ export const Step = {
      * @param {Params} params
      * @returns {StepResult}
      */
-    jump: (entry: string, params?: Params): StepResult => ({kind: 'jump', entry: entry, params: params})
-};
+    public static jump(entry: string, params?: Params): StepResult {
+        return {kind: 'jump', entry: entry, params: params};
+    }
+
+}
