@@ -220,6 +220,17 @@
           "description": "end: terminate the process"
         },
         {
+          "unid": "96c93358-2a92-4b3d-8b09-5c85969d2213",
+          "name": "outcome",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "end: outcome of the process"
+        },
+        {
           "unid": "e7d07bd4-2ca1-4a7d-9d69-05103890c69e",
           "name": "entry",
           "type": {

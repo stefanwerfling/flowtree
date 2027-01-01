@@ -113,4 +113,22 @@ export const SchemaCounterConfig = Vts.object({
 }, {
     description: 'Config of Counter (a number kept in the process)',
 });
+export const SchemaMaxTryConfig = Vts.object({
+    max: Vts.number({ description: 'Passes on port action, then port tryout' }),
+    name: Vts.optional(Vts.string({ description: 'Name of the try counter (default: the entry id)' })),
+    keep: Vts.optional(Vts.boolean({ description: 'Keep counting after tryout (default: start again)' })),
+    target: Vts.optional(Vts.string({ description: 'Param path of the try number (optional)' })),
+}, {
+    description: 'Config of MaxTry (limits how often a path is taken per process)',
+});
+export const SchemaJumpConfig = Vts.object({
+    anchor: Vts.string({ description: 'Name of the Anchor' }),
+}, {
+    description: 'Config of Jump (continues at the Anchor of the same name, no edge)',
+});
+export const SchemaAnchorConfig = Vts.object({
+    name: Vts.string({ description: 'Name, unique in the workflow' }),
+}, {
+    description: 'Config of Anchor (target of Jump entries)',
+});
 //# sourceMappingURL=Data.js.map

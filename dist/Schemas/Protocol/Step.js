@@ -33,6 +33,7 @@ export const SchemaStepResultData = SchemaCompiler.prepare(Vts.object({
     wait: Vts.optional(SchemaWaitSpec),
     params: Vts.optional(SchemaRecordUnknown),
     terminate: Vts.optional(Vts.boolean({ description: 'end: terminate the process' })),
+    outcome: Vts.optional(Vts.string({ description: 'end: outcome of the process' })),
     entry: Vts.optional(Vts.string({ description: 'jump: target entry id' })),
 }, {
     description: 'Serialized StepResult',

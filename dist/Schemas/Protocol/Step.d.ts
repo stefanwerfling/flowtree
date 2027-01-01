@@ -127,6 +127,7 @@ export declare const SchemaStepResultData: import("vts").ObjectSchema<{
     }>>;
     params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
     terminate: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+    outcome: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     entry: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
 }>;
 export type StepResultData = ExtractSchemaResultType<typeof SchemaStepResultData>;

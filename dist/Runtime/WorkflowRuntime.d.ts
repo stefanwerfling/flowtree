@@ -64,7 +64,7 @@ export declare class WorkflowRuntime {
     protected _subprocess(r: RunState, workflow: string, params?: Params, options?: SubprocessOptions): ProcessState | Promise<ProcessState>;
     protected _spawnChild(r: RunState, workflow: string, create: CreateOptions): ProcessState | Promise<ProcessState>;
     protected _fail(r: RunState, token: Token, le: LoadedEntry, error: unknown, t0: number): void;
-    protected _end(r: RunState, token: Token, le: LoadedEntry, params: Params, terminate: boolean, t0: number): void;
+    protected _end(r: RunState, token: Token, le: LoadedEntry, params: Params, terminate: boolean, t0: number, outcome?: string): void;
     protected _stop(r: RunState, token: Token, reason: StopReason, message?: string, error?: StopError): void;
     protected _remove(r: RunState, token: Token): void;
     protected _schedule(r: RunState, tokens: readonly Token[]): void;

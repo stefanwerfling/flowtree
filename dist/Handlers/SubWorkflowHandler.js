@@ -12,23 +12,43 @@ export class SubWorkflowHandler {
         { path: 'workflow', label: 'Workflow' },
         { path: 'version', label: 'Version' },
         { path: 'start', label: 'Start entry' },
-        { path: 'as', label: 'Result name' }
+        { path: 'as', label: 'Result name' },
+        { path: 'outcomes', label: 'Outcomes as ports' }
     ];
     docs = [
         'Runs another workflow as a child process and waits for its end.',
         '',
         'The child gets the params; its result is merged into the params or stored as *Result name*.',
         '',
-        '**Ports:** `action`. A failed child fails this entry (*On error* and *Retry* apply).'
+        'With *Outcomes as ports* every listed outcome of the child (the *Outcome* of the End it reached) gets a port of its',
+        'own; a child that ends elsewhere continues on `action`.',
+        '',
+        '**Ports:** `action`, one per outcome. A failed child fails this entry (*On error* and *Retry* apply).'
     ].join('\n');
     static event(childId) {
         return `subprocess:${childId}`;
     }
-    outputs() {
-        return [{ name: Ports.ACTION }];
+    static outcomesOf(definition) {
+        const outcomes = [];
+        for (const entry of definition.entries) {
+            const outcome = entry.type === 'End' ? entry.config.outcome : undefined;
+            if (typeof outcome === 'string' && outcome !== '' && !outcomes.includes(outcome)) {
+                outcomes.push(outcome);
+            }
+        }
+        return outcomes;
     }
-    params(config, input, port) {
-        if (port !== Ports.ACTION || config.as === undefined || config.as === '') {
+    outputs(config) {
+        const ports = [{ name: Ports.ACTION }];
+        for (const outcome of config.outcomes ?? []) {
+            if (outcome !== '' && !ports.some((p) => p.name.toLowerCase() === outcome.toLowerCase())) {
+                ports.push({ name: outcome, label: outcome });
+            }
+        }
+        return ports;
+    }
+    params(config, input) {
+        if (config.as === undefined || config.as === '') {
             return [...input];
         }
         return ParamSpecs.set(input, { path: config.as, type: ParamType.object, description: 'Result of the child process' });
@@ -41,7 +61,7 @@ export class SubWorkflowHandler {
             }
             const rest = { ...params };
             delete rest[SubWorkflowHandler.PARAM];
-            return this._finish(rest, config, pending.id, pending.status, pending.result ?? null, pending.message);
+            return this._finish(rest, config, pending.id, pending.status, pending.result ?? null, pending.message, pending.outcome);
         }
         const options = {};
         if (config.version !== undefined) {
@@ -60,17 +80,19 @@ export class SubWorkflowHandler {
             }
             const stop = child.tokens.find((t) => t.stop !== null)?.stop;
             const message = stop ? `${stop.reason}${stop.message === undefined ? '' : ` ${stop.message}`}` : undefined;
-            return this._finish(params, config, child.id, child.status, child.result, message);
+            return this._finish(params, config, child.id, child.status, child.result, message, child.outcome);
         };
         const child = ctx.subprocess(config.workflow, params, options);
         return child instanceof Promise ? child.then(done) : done(child);
     }
-    _finish(params, config, id, status, result, message) {
+    _finish(params, config, id, status, result, message, outcome) {
         if (status !== ProcessStatus.ended) {
             throw new Error(`sub-process ${id} (${config.workflow}) is ${status}${message === undefined ? '' : `: ${message}`}`);
         }
         const data = result ?? {};
-        return Step.next(Ports.ACTION, config.as === undefined ? { ...params, ...data } : { ...params, [config.as]: data });
+        const lower = outcome?.toLowerCase();
+        const port = lower === undefined ? undefined : config.outcomes?.find((o) => o.toLowerCase() === lower);
+        return Step.next(port ?? Ports.ACTION, config.as === undefined ? { ...params, ...data } : { ...params, [config.as]: data });
     }
 }
 //# sourceMappingURL=SubWorkflowHandler.js.map

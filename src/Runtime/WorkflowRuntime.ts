@@ -1100,7 +1100,7 @@ export class WorkflowRuntime {
             }
 
             case 'end':
-                this._end(r, token, le, result.params ?? token.params, result.terminate === true, t0);
+                this._end(r, token, le, result.params ?? token.params, result.terminate === true, t0, result.outcome);
                 return [];
 
             case 'jump': {
@@ -1592,10 +1592,18 @@ export class WorkflowRuntime {
      * @param {Params} params
      * @param {boolean} terminate
      * @param {number} t0
+     * @param {string} [outcome] the End's outcome (the last End reached wins, like the result)
      */
-    protected _end(r: RunState, token: Token, le: LoadedEntry, params: Params, terminate: boolean, t0: number): void {
+    protected _end(r: RunState, token: Token, le: LoadedEntry, params: Params, terminate: boolean, t0: number, outcome?: string): void {
         this._remove(r, token);
         r.state.result = {...params};
+
+        if (outcome === undefined) {
+            delete r.state.outcome;
+        } else {
+            r.state.outcome = outcome;
+        }
+
         this._trace(r, token, le, 'end', t0, terminate ? 'terminate' : undefined, undefined, params);
 
         if (terminate) {

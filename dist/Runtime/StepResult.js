@@ -12,8 +12,11 @@ export class Step {
     static wait(wait = {}) {
         return { kind: 'wait', wait: wait };
     }
-    static end(params, terminate = false) {
-        return { kind: 'end', params: params, terminate: terminate };
+    static end(params, terminate = false, outcome) {
+        if (outcome === undefined || outcome === '') {
+            return { kind: 'end', params: params, terminate: terminate };
+        }
+        return { kind: 'end', params: params, terminate: terminate, outcome: outcome };
     }
     static jump(entry, params) {
         return { kind: 'jump', entry: entry, params: params };

@@ -21,6 +21,9 @@ export type EntryInfo = {
     readonly typeVersion: number;
     readonly name: string | null;
 };
+export type CompileScope = {
+    anchor(name: string): string | null;
+};
 export type ProcessView = Readonly<Pick<ProcessState, 'id' | 'workflow' | 'version' | 'tenant' | 'parentId' | 'rootId' | 'meta'>>;
 export type TokenView = {
     readonly id: string;
@@ -85,7 +88,9 @@ export type EntryHandler<C = Record<string, unknown>> = {
     outputs(config: C): readonly PortDefinition[];
     params?(config: C, input: readonly ParamSpec[], port: string): readonly ParamSpec[];
     migrate?(config: unknown, fromVersion: number): unknown;
-    compile?(config: C, entry: EntryInfo): C;
+    compile?(config: C, entry: EntryInfo, scope: CompileScope): C;
+    anchor?(config: C): string | null;
+    jumpTo?(config: C): string | null;
     run(ctx: RunContext, params: Params, config: C): StepResult | Promise<StepResult>;
     join?(view: JoinView, config: C): JoinDecision;
 };

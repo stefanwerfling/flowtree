@@ -1,25 +1,30 @@
 import { ParamSpecs } from './ParamSpecs.js';
 export class WorkflowParams {
+    static JUMP_PORT = 'jump';
     static analyze(definition, registry, options = {}) {
         const entries = new Map(definition.entries.map((e) => [e.id, e]));
         const incoming = new Map();
         const outgoing = new Map();
         const successors = new Map();
-        for (const edge of definition.edges) {
-            if (edge.to === undefined || !entries.has(edge.to.entry) || !entries.has(edge.from.entry)) {
-                continue;
-            }
-            const list = incoming.get(edge.to.entry) ?? [];
-            list.push({ from: edge.from.entry, port: edge.from.port });
-            incoming.set(edge.to.entry, list);
-            outgoing.set(edge.from.entry, (outgoing.get(edge.from.entry) ?? new Set()).add(edge.from.port));
-            successors.set(edge.from.entry, (successors.get(edge.from.entry) ?? new Set()).add(edge.to.entry));
-        }
         const result = new Map();
         const handlers = new Map();
         for (const entry of definition.entries) {
             handlers.set(entry.id, WorkflowParams._handler(entry, registry));
         }
+        const link = (from, port, to) => {
+            const list = incoming.get(to) ?? [];
+            list.push({ from: from, port: port });
+            incoming.set(to, list);
+            outgoing.set(from, (outgoing.get(from) ?? new Set()).add(port));
+            successors.set(from, (successors.get(from) ?? new Set()).add(to));
+        };
+        for (const edge of definition.edges) {
+            if (edge.to === undefined || !entries.has(edge.to.entry) || !entries.has(edge.from.entry)) {
+                continue;
+            }
+            link(edge.from.entry, edge.from.port, edge.to.entry);
+        }
+        WorkflowParams._jumps(handlers, link);
         const isStart = (id) => handlers.get(id)?.handler?.start === true;
         const queue = definition.entries.map((e) => e.id).filter(isStart);
         for (const id of queue) {
@@ -114,6 +119,30 @@ export class WorkflowParams {
             }
             return { ...spec, source: spec.source ?? id };
         }).sort((a, b) => a.path.localeCompare(b.path));
+    }
+    static _jumps(handlers, link) {
+        const anchors = new Map();
+        const name = (fn) => {
+            try {
+                return fn();
+            }
+            catch {
+                return null;
+            }
+        };
+        for (const [id, h] of handlers) {
+            const anchor = h.handler?.anchor === undefined ? null : name(() => h.handler.anchor(h.config));
+            if (anchor !== null && anchor !== '' && !anchors.has(anchor)) {
+                anchors.set(anchor, id);
+            }
+        }
+        for (const [id, h] of handlers) {
+            const to = h.handler?.jumpTo === undefined ? null : name(() => h.handler.jumpTo(h.config));
+            const target = to === null ? undefined : anchors.get(to);
+            if (target !== undefined) {
+                link(id, WorkflowParams.JUMP_PORT, target);
+            }
+        }
     }
 }
 //# sourceMappingURL=WorkflowParams.js.map

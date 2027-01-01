@@ -23,6 +23,9 @@ export class StepResultCodec {
                 if (result.params !== undefined) {
                     data.params = { ...result.params };
                 }
+                if (result.outcome !== undefined) {
+                    data.outcome = result.outcome;
+                }
                 return data;
             }
             case 'jump': {
@@ -63,8 +66,16 @@ export class StepResultCodec {
                 const wait = { ...data.wait ?? {} };
                 return { kind: 'wait', wait: wait };
             }
-            case StepKind.end:
-                return data.params === undefined ? { kind: 'end', terminate: data.terminate === true } : { kind: 'end', params: data.params, terminate: data.terminate === true };
+            case StepKind.end: {
+                const end = { kind: 'end', terminate: data.terminate === true };
+                if (data.params !== undefined) {
+                    end.params = data.params;
+                }
+                if (data.outcome !== undefined) {
+                    end.outcome = data.outcome;
+                }
+                return end;
+            }
             case StepKind.jump:
                 if (data.entry === undefined) {
                     throw new Error('step result jump without entry');

@@ -1,6 +1,6 @@
 # Entries roadmap: more building blocks for workflows
 
-Status: E1–E4 done (2027-01-01). Stages executed in order. Each entry lists where it goes: **core** (flowtree,
+Status: E1–E5 done (2027-01-01). Stages executed in order. Each entry lists where it goes: **core** (flowtree,
 browser safe, no dependencies beyond `vts`), **node** (flowtree-node, needs the server: store, HTTP, credentials,
 users) or **plugin** (flowtree-node entry plugin, may run isolated).
 
@@ -59,7 +59,7 @@ the node picker; start entries are listed under "Triggers" whatever their catego
 | Key | Label | core (flowtree) | node (built in) | plugin |
 |---|---|---|---|---|
 | `trigger` | Triggers | Start, **Schedule**, **ErrorTrigger** | **Webhook** | |
-| `flow` | Flow | Condition, Switch, Equal, Split, Join, Wait, SubWorkflow, End, NoOp, **StopError**, **Counter** (per process) | **Counter** across processes | |
+| `flow` | Flow | Condition, Switch, Equal, Split, Join, Wait, SubWorkflow, End, NoOp, **StopError**, **Counter** (per process), **MaxTry**, **Anchor**, **Jump** | **Counter** across processes | |
 | `data` | Fields | Set, FieldTo, Aggregate, **Fields** (rename / remove / keep), **Json** | | |
 | `list` | Lists | **Filter**, **Sort**, **Limit**, **Unique** | | |
 | `text` | Text | **Text** (part between, replace, case, trim, regex match / extract, split / join) | | |
@@ -118,6 +118,19 @@ transactions. Code (`flowtree-plugin-code`): a new Node.js process per run inste
 permission model works per process): no file system, child processes, workers or code generation from strings,
 empty environment, heap and time limit, and a vm context without any host object. Console output goes into the run
 trace through `Step.next(port, params, message)` (core).
+
+### E5 — from the PHP original (core)
+
+Ideas of the PHP original that fit the core (see its entries `action_include`, `action_maxtry`, `connector_in / _out`):
+
+- outcomes: `End` names how the process ended (`outcome`), `SubWorkflow` continues on a port per listed outcome
+  (`outcomes`, the PHP original used the End names of the sub-workflow as ports);
+- `MaxTry`: `max` passes on `action`, then `tryout` (three attempts, then someone is told);
+- `Anchor` / `Jump`: continue at a named place without a drawn edge (keeps big workflows readable).
+
+Done (2027-01-01): all in the core, see `runtime-api.md` §3. The `Counter` with `reset` already covers the PHP
+original's "reset counter"; a "reset execute count" entry is not needed (`maxSteps` counts per run). Node UI: the
+SubWorkflow form can fill `outcomes` from the child (`SubWorkflowHandler.outcomesOf`).
 
 ## 5. Rules
 

@@ -100,3 +100,18 @@ export declare const SchemaCounterConfig: import("vts").ObjectSchema<{
     target: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
 }>;
 export type CounterConfig = ExtractSchemaResultType<typeof SchemaCounterConfig>;
+export declare const SchemaMaxTryConfig: import("vts").ObjectSchema<{
+    max: import("vts").NumberSchema;
+    name: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    keep: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+    target: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+}>;
+export type MaxTryConfig = ExtractSchemaResultType<typeof SchemaMaxTryConfig>;
+export declare const SchemaJumpConfig: import("vts").ObjectSchema<{
+    anchor: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+}>;
+export type JumpConfig = ExtractSchemaResultType<typeof SchemaJumpConfig>;
+export declare const SchemaAnchorConfig: import("vts").ObjectSchema<{
+    name: import("vts").StringSchema<import("vts").StringSchemaOptions>;
+}>;
+export type AnchorConfig = ExtractSchemaResultType<typeof SchemaAnchorConfig>;

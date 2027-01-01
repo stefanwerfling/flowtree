@@ -132,6 +132,7 @@ export declare const SchemaProcessSnapshot: import("vts").ObjectSchema<{
             ended: import("vts").OrSchema<import("vts").NullSchema | import("vts").NumberSchema>;
         }>;
         result: import("vts").OrSchema<import("vts").NullSchema | import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
+        outcome: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
         wakeAt: import("vts").OrSchema<import("vts").NullSchema | import("vts").NumberSchema>;
         trace: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").ObjectSchema<{
             at: import("vts").NumberSchema;

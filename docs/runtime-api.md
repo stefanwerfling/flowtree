@@ -219,7 +219,11 @@ export interface EntryHandler<C = Record<string, unknown>> {
     migrate?(config: unknown, fromVersion: number): C;
 
     /** Precompute per compiled entry (structured-cloneable result). Default: the config. */
-    compile?(config: C, entry: EntryInfo): unknown;
+    compile?(config: C, entry: EntryInfo, scope: CompileScope): unknown;   // scope.anchor(name) -> entry id (E5)
+
+    /** Named jump target (Anchor) and the Anchor an entry jumps to (Jump); names unique per workflow (E5). */
+    anchor?(config: C): string | null;
+    jumpTo?(config: C): string | null;
 
     /** Execute one step. Sync handlers return directly (no Promise allocated). */
     run(ctx: RunContext, params: Params, config: C): StepResult | Promise<StepResult>;
@@ -304,6 +308,14 @@ replace, case, trim, match, extract, split, join, length; placeholders in its te
 format, parts, between, round, info with German holidays; wall clock of a time zone, default UTC; port `error`),
 `Calculate` (`Formula`: safe parser, + - * / % ^, min max round floor ceil abs sqrt, params by path; port `error`),
 `StopError` (fails the token with a message), `Counter` (per process in the global data `counter.<name>`).
+
+From the PHP original (E5): `End` with an `outcome` (kept as `ProcessState.outcome`, the last End reached wins;
+`Step.end(params, terminate, outcome)`), `SubWorkflow` with `outcomes` (one port per listed child outcome, other
+ends on `action`; `SubWorkflowHandler.outcomesOf(definition)` lists the End outcomes for a config form), `MaxTry`
+(`max` passes on `action`, then one on `tryout`; count per process in `maxtry.<name>`, starts again unless `keep`),
+`Anchor` / `Jump` (named jump without an edge: the compiler collects `anchor()` names into the `CompileScope`, Jump
+resolves its Anchor in `compile()` — unknown or duplicate names are compile errors; `WorkflowParams` follows
+`jumpTo()` like an edge on the pseudo port `jump`).
 Error ports pass `error: {name, message}` like `onError: port`. Helpers: `ListParam`, `DateValue`, `Holidays`, `Formula`.
 
 Triggers (E1 of `docs/entries-roadmap.md`): `Schedule` (rules every N seconds / minutes / hours / days / months,
@@ -376,6 +388,7 @@ export interface ProcessState {
     joins: Record<string, JoinState>;          // key: `${entryId}|${scopeKey}`
     stats: ProcessStats;
     result: Params | null;
+    outcome?: string;                          // EndConfig.outcome of the End reached (E5)
     trace?: TraceRecord[];                     // optional (Q7)
 }
 

@@ -5,7 +5,7 @@ import {WorkflowDefinitionValidator} from '../Model/WorkflowDefinitionValidator.
 import {EntryOnError, TraceMode, type EdgeDefinition, type EntryDefinition, type WorkflowDefinition} from '../Schemas/index.js';
 import {CompileException} from './CompileException.js';
 import type {CompiledEntry, CompiledTarget, CompiledWorkflow, CompileIssue} from './CompiledWorkflow.js';
-import type {EntryInfo, PortDefinition} from './EntryHandler.js';
+import type {CompileScope, EntryInfo, PortDefinition} from './EntryHandler.js';
 import type {CapabilityIndex} from '../Spi/ExecutionRouter.js';
 import type {AnyEntryHandler, EntryHandlerRegistry} from './EntryHandlerRegistry.js';
 import {Ports} from './Ports.js';
@@ -82,7 +82,11 @@ export class WorkflowCompiler {
         const errors: CompileIssue[] = [];
         const warnings: CompileIssue[] = [];
         const migrations: CompileMigration[] = [];
-        const prepared: (Prepared | null)[] = def.entries.map((entry: EntryDefinition, i: number): Prepared | null => WorkflowCompiler._prepare(def, entry, `entries[${i}]`, handlers, errors, migrations, warnings, options));
+        const anchors = WorkflowCompiler._anchors(def, handlers, errors);
+        const scope: CompileScope = {
+            anchor: (name: string): string | null => anchors.get(name) ?? null
+        };
+        const prepared: (Prepared | null)[] = def.entries.map((entry: EntryDefinition, i: number): Prepared | null => WorkflowCompiler._prepare(def, entry, `entries[${i}]`, handlers, errors, migrations, warnings, options, scope));
         const index = new Map<string, number>(def.entries.map((e: EntryDefinition, i: number): [string, number] => [e.id, i]));
         const out: Record<string, CompiledTarget[]>[] = def.entries.map((): Record<string, CompiledTarget[]> => ({}));
 
@@ -215,6 +219,48 @@ export class WorkflowCompiler {
     }
 
     /**
+     * Anchors of the workflow (EntryHandler.anchor): name -> entry id. A name used twice is an error.
+     * @param {WorkflowDefinition} def
+     * @param {EntryHandlerRegistry} handlers
+     * @param {CompileIssue[]} errors
+     * @returns {Map<string, string>}
+     */
+    protected static _anchors(def: WorkflowDefinition, handlers: EntryHandlerRegistry, errors: CompileIssue[]): Map<string, string> {
+        const anchors = new Map<string, string>();
+
+        def.entries.forEach((entry: EntryDefinition, i: number): void => {
+            const handler = handlers.resolve(entry.type, entry.typeVersion)?.handler;
+
+            if (handler?.anchor === undefined) {
+                return;
+            }
+
+            let name: string | null;
+
+            try {
+                name = handler.anchor(entry.config);
+            } catch {
+                // an invalid config is reported by _prepare()
+                return;
+            }
+
+            if (name === null || name === '') {
+                return;
+            }
+
+            const other = anchors.get(name);
+
+            if (other === undefined) {
+                anchors.set(name, entry.id);
+            } else {
+                errors.push({path: `entries[${i}].config`, message: `anchor "${name}" is used by entry "${other}" too`});
+            }
+        });
+
+        return anchors;
+    }
+
+    /**
      * Resolve the handler, migrate and check the config of one entry.
      * @param {WorkflowDefinition} def
      * @param {EntryDefinition} entry
@@ -224,6 +270,7 @@ export class WorkflowCompiler {
      * @param {CompileMigration[]} migrations
      * @param {CompileIssue[]} warnings
      * @param {CompileOptions} options
+     * @param {CompileScope} scope
      * @returns {Prepared|null}
      */
     protected static _prepare(
@@ -234,7 +281,8 @@ export class WorkflowCompiler {
         errors: CompileIssue[],
         migrations: CompileMigration[],
         warnings: CompileIssue[],
-        options: CompileOptions
+        options: CompileOptions,
+        scope: CompileScope
     ): Prepared | null {
         const resolved = handlers.resolve(entry.type, entry.typeVersion);
 
@@ -299,7 +347,7 @@ export class WorkflowCompiler {
 
         try {
             if (handler.compile !== undefined) {
-                config = handler.compile(config, info);
+                config = handler.compile(config, info, scope);
             }
         } catch (e) {
             errors.push({path: `${path}.config`, message: e instanceof Error ? e.message : String(e)});

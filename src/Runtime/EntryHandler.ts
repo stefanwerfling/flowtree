@@ -36,6 +36,17 @@ export type EntryInfo = {
 };
 
 /**
+ * Workflow-wide lookups for EntryHandler.compile().
+ */
+export type CompileScope = {
+
+    /**
+     * Entry id of the Anchor with this name (EntryHandler.anchor), null if there is none.
+     */
+    anchor(name: string): string | null;
+};
+
+/**
  * Process data visible to handlers (no tokens).
  */
 export type ProcessView = Readonly<Pick<ProcessState, 'id' | 'workflow' | 'version' | 'tenant' | 'parentId' | 'rootId' | 'meta'>>;
@@ -240,9 +251,21 @@ export type EntryHandler<C = Record<string, unknown>> = {
     migrate?(config: unknown, fromVersion: number): unknown;
 
     /**
-     * Precompute the config once per compiled entry (structured-cloneable result).
+     * Precompute the config once per compiled entry (structured-cloneable result). The scope resolves names of the
+     * workflow (anchors of Jump entries).
      */
-    compile?(config: C, entry: EntryInfo): C;
+    compile?(config: C, entry: EntryInfo, scope: CompileScope): C;
+
+    /**
+     * Name under which Jump entries reach this entry (Anchor), null for none. Names are unique per workflow.
+     */
+    anchor?(config: C): string | null;
+
+    /**
+     * Name of the Anchor this entry continues at (Jump), null for none: the design-time analysis (WorkflowParams)
+     * treats it like an edge.
+     */
+    jumpTo?(config: C): string | null;
 
     /**
      * Execute one step. Sync handlers return directly (no Promise).

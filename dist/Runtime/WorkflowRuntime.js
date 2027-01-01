@@ -685,7 +685,7 @@ export class WorkflowRuntime {
                 return [];
             }
             case 'end':
-                this._end(r, token, le, result.params ?? token.params, result.terminate === true, t0);
+                this._end(r, token, le, result.params ?? token.params, result.terminate === true, t0, result.outcome);
                 return [];
             case 'jump': {
                 const target = r.lw.byId.get(result.entry);
@@ -981,9 +981,15 @@ export class WorkflowRuntime {
             r.halt = true;
         }
     }
-    _end(r, token, le, params, terminate, t0) {
+    _end(r, token, le, params, terminate, t0, outcome) {
         this._remove(r, token);
         r.state.result = { ...params };
+        if (outcome === undefined) {
+            delete r.state.outcome;
+        }
+        else {
+            r.state.outcome = outcome;
+        }
         this._trace(r, token, le, 'end', t0, terminate ? 'terminate' : undefined, undefined, params);
         if (terminate) {
             for (const t of r.state.tokens) {

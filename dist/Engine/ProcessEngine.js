@@ -193,6 +193,9 @@ export class ProcessEngine {
         }
         const stop = state.tokens.find((t) => t.stop !== null)?.stop;
         const outcome = { id: state.id, status: state.status, result: state.result };
+        if (state.outcome !== undefined) {
+            outcome.outcome = state.outcome;
+        }
         if (stop !== undefined && stop !== null) {
             outcome.message = `${stop.reason}${stop.message === undefined ? '' : ` ${stop.message}`}`;
         }

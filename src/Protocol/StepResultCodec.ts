@@ -42,6 +42,10 @@ export class StepResultCodec {
                     data.params = {...result.params};
                 }
 
+                if (result.outcome !== undefined) {
+                    data.outcome = result.outcome;
+                }
+
                 return data;
             }
 
@@ -109,8 +113,19 @@ export class StepResultCodec {
                 return {kind: 'wait', wait: wait};
             }
 
-            case StepKind.end:
-                return data.params === undefined ? {kind: 'end', terminate: data.terminate === true} : {kind: 'end', params: data.params, terminate: data.terminate === true};
+            case StepKind.end: {
+                const end: Extract<StepResult, {kind: 'end';}> = {kind: 'end', terminate: data.terminate === true};
+
+                if (data.params !== undefined) {
+                    end.params = data.params;
+                }
+
+                if (data.outcome !== undefined) {
+                    end.outcome = data.outcome;
+                }
+
+                return end;
+            }
 
             case StepKind.jump:
                 if (data.entry === undefined) {

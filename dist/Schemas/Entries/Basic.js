@@ -46,6 +46,7 @@ export const SchemaStartConfig = Vts.object({
 });
 export const SchemaEndConfig = Vts.object({
     terminate: Vts.optional(Vts.boolean({ description: 'End the whole process (cancel the other tokens)' })),
+    outcome: Vts.optional(Vts.string({ description: 'Name of the outcome when the process ends here (a port of a calling SubWorkflow)' })),
 }, {
     description: 'Config of End',
 });
@@ -141,8 +142,9 @@ export const SchemaSubWorkflowConfig = Vts.object({
     version: Vts.optional(Vts.number({ description: 'Version, default the latest' })),
     start: Vts.optional(Vts.string({ description: 'Start entry id, default the first start' })),
     as: Vts.optional(Vts.string({ description: 'Param name for the child result, default merged into the params' })),
+    outcomes: Vts.optional(Vts.array(Vts.string({ description: 'Outcomes of the child (End names) as own ports, default only action' }))),
 }, {
-    description: 'Config of SubWorkflow: runs a workflow as child process (ports action, error)',
+    description: 'Config of SubWorkflow: runs a workflow as child process (port action, one port per outcome)',
 });
 export const SchemaUserTaskAssignees = Vts.object({
     users: Vts.optional(Vts.array(Vts.string({ description: 'User names' }))),

@@ -1,13 +1,16 @@
 // New: registration of the basic handlers
 import type {EntryHandlerRegistry} from '../Runtime/EntryHandlerRegistry.js';
 import {AggregateHandler} from './AggregateHandler.js';
+import {AnchorHandler} from './AnchorHandler.js';
 import {CalculateHandler} from './CalculateHandler.js';
 import {CounterHandler} from './CounterHandler.js';
 import {DateTimeHandler} from './DateTimeHandler.js';
 import {FieldsHandler} from './FieldsHandler.js';
 import {FilterHandler} from './FilterHandler.js';
 import {JsonHandler} from './JsonHandler.js';
+import {JumpHandler} from './JumpHandler.js';
 import {LimitHandler} from './LimitHandler.js';
+import {MaxTryHandler} from './MaxTryHandler.js';
 import {SortHandler} from './SortHandler.js';
 import {StopErrorHandler} from './StopErrorHandler.js';
 import {TextHandler} from './TextHandler.js';
@@ -35,8 +38,8 @@ export class BasicHandlers {
 
     /**
      * Register the basic handlers (Start, End, NoOp, Condition, Switch, Set, Split, Join, Aggregate, Wait, SubWorkflow,
-     * UserTask, the triggers Schedule / ErrorTrigger (fired by ProcessTriggers), the list and data entries, and
-     * Equal / FieldTo of format 1).
+     * UserTask, the triggers Schedule / ErrorTrigger (fired by ProcessTriggers), the list and data entries, MaxTry, Anchor / Jump,
+     * and Equal / FieldTo of format 1).
      * @param {EntryHandlerRegistry} registry
      * @returns {EntryHandlerRegistry}
      */
@@ -68,7 +71,10 @@ export class BasicHandlers {
         .register(new DateTimeHandler())
         .register(new CalculateHandler())
         .register(new StopErrorHandler())
-        .register(new CounterHandler());
+        .register(new CounterHandler())
+        .register(new MaxTryHandler())
+        .register(new AnchorHandler())
+        .register(new JumpHandler());
     }
 
 }

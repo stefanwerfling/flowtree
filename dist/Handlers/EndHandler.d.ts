@@ -8,6 +8,7 @@ export declare class EndHandler implements EntryHandler<EndConfig> {
     readonly category = "flow";
     readonly configSchema: import("vts").ObjectSchema<{
         terminate: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+        outcome: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     }>;
     readonly configHints: readonly ConfigFieldHint[];
     readonly docs: string;

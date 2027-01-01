@@ -58,6 +58,17 @@
             "types": []
           },
           "description": "End the whole process (cancel the other tokens)"
+        },
+        {
+          "unid": "ec6a33eb-0168-4b2c-8c9d-a3609e733526",
+          "name": "outcome",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Name of the outcome when the process ends here (a port of a calling SubWorkflow)"
         }
       ]
     },
@@ -561,7 +572,7 @@
     {
       "unid": "9e33b98d-daac-4891-b410-c5065450791c",
       "name": "SubWorkflowConfig",
-      "description": "Config of SubWorkflow: runs a workflow as child process (ports action, error)",
+      "description": "Config of SubWorkflow: runs a workflow as child process (port action, one port per outcome)",
       "extend": {
         "type": "object"
       },
@@ -613,6 +624,17 @@
             "types": []
           },
           "description": "Param name for the child result, default merged into the params"
+        },
+        {
+          "unid": "ed4cfec8-a501-4273-ac1e-5859310af215",
+          "name": "outcomes",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Outcomes of the child (End names) as own ports, default only action"
         }
       ]
     },

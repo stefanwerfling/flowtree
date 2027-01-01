@@ -1264,6 +1264,17 @@
           "description": "Params of the End reached"
         },
         {
+          "unid": "932d2649-9017-46f8-94d6-c50cd1282eae",
+          "name": "outcome",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Outcome of the End reached (EndConfig.outcome)"
+        },
+        {
           "unid": "fb721969-847a-4271-90ad-347a19a3ce03",
           "name": "wakeAt",
           "type": {

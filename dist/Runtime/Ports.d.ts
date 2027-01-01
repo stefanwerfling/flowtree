@@ -8,4 +8,5 @@ export declare const Ports: {
     readonly DEFAULT: "default";
     readonly ITEM: "item";
     readonly EMPTY: "empty";
+    readonly TRYOUT: "tryout";
 };

@@ -40,6 +40,11 @@ export type WorkflowParamsOptions = {
 export class WorkflowParams {
 
     /**
+     * Pseudo port of a jump (EntryHandler.jumpTo) in the analysis.
+     */
+    public static readonly JUMP_PORT = 'jump';
+
+    /**
      * Analyse a definition.
      * @param {WorkflowDefinition} definition
      * @param {EntryHandlerRegistry} registry
@@ -52,26 +57,32 @@ export class WorkflowParams {
         const outgoing = new Map<string, Set<string>>();
         const successors = new Map<string, Set<string>>();
 
-        for (const edge of definition.edges) {
-            if (edge.to === undefined || !entries.has(edge.to.entry) || !entries.has(edge.from.entry)) {
-                continue;
-            }
-
-            const list = incoming.get(edge.to.entry) ?? [];
-
-            list.push({from: edge.from.entry, port: edge.from.port});
-            incoming.set(edge.to.entry, list);
-
-            outgoing.set(edge.from.entry, (outgoing.get(edge.from.entry) ?? new Set<string>()).add(edge.from.port));
-            successors.set(edge.from.entry, (successors.get(edge.from.entry) ?? new Set<string>()).add(edge.to.entry));
-        }
-
         const result = new Map<string, EntryParamFlow>();
         const handlers = new Map<string, {handler: AnyEntryHandler | null; config: Record<string, unknown>;}>();
 
         for (const entry of definition.entries) {
             handlers.set(entry.id, WorkflowParams._handler(entry, registry));
         }
+
+        const link = (from: string, port: string, to: string): void => {
+            const list = incoming.get(to) ?? [];
+
+            list.push({from: from, port: port});
+            incoming.set(to, list);
+
+            outgoing.set(from, (outgoing.get(from) ?? new Set<string>()).add(port));
+            successors.set(from, (successors.get(from) ?? new Set<string>()).add(to));
+        };
+
+        for (const edge of definition.edges) {
+            if (edge.to === undefined || !entries.has(edge.to.entry) || !entries.has(edge.from.entry)) {
+                continue;
+            }
+
+            link(edge.from.entry, edge.from.port, edge.to.entry);
+        }
+
+        WorkflowParams._jumps(handlers, link);
 
         const isStart = (id: string): boolean => handlers.get(id)?.handler?.start === true;
         // breadth first from the starts, then the rest: a graph without loops needs (almost) one pass
@@ -223,6 +234,42 @@ export class WorkflowParams {
 
             return {...spec, source: spec.source ?? id};
         }).sort((a: ParamSpec, b: ParamSpec): number => a.path.localeCompare(b.path));
+    }
+
+    /**
+     * Jumps (EntryHandler.jumpTo) to Anchors (EntryHandler.anchor) as edges on the port JUMP_PORT.
+     * @param {Map} handlers by entry id
+     * @param {Function} link adds an edge
+     */
+    protected static _jumps(
+        handlers: Map<string, {handler: AnyEntryHandler | null; config: Record<string, unknown>;}>,
+        link: (from: string, port: string, to: string) => void
+    ): void {
+        const anchors = new Map<string, string>();
+        const name = (fn: () => string | null): string | null => {
+            try {
+                return fn();
+            } catch {
+                return null;
+            }
+        };
+
+        for (const [id, h] of handlers) {
+            const anchor = h.handler?.anchor === undefined ? null : name((): string | null => h.handler!.anchor!(h.config));
+
+            if (anchor !== null && anchor !== '' && !anchors.has(anchor)) {
+                anchors.set(anchor, id);
+            }
+        }
+
+        for (const [id, h] of handlers) {
+            const to = h.handler?.jumpTo === undefined ? null : name((): string | null => h.handler!.jumpTo!(h.config));
+            const target = to === null ? undefined : anchors.get(to);
+
+            if (target !== undefined) {
+                link(id, WorkflowParams.JUMP_PORT, target);
+            }
+        }
     }
 
 }

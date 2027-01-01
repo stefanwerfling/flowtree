@@ -25,6 +25,7 @@ export type StepResult = {
     kind: 'end';
     params?: Params;
     terminate?: boolean;
+    outcome?: string;
 } | {
     kind: 'jump';
     entry: string;
@@ -34,6 +35,6 @@ export declare class Step {
     static next(port?: string, params?: Params, message?: string): StepResult;
     static split(...outputs: Emit[]): StepResult;
     static wait(wait?: WaitOptions): StepResult;
-    static end(params?: Params, terminate?: boolean): StepResult;
+    static end(params?: Params, terminate?: boolean, outcome?: string): StepResult;
     static jump(entry: string, params?: Params): StepResult;
 }

@@ -1,5 +1,5 @@
 // New: basic entry SubWorkflow
-import {ProcessStatus, type ProcessState, SchemaSubWorkflowConfig, type SubWorkflowConfig, type ParamSpec, ParamType, type ConfigFieldHint} from '../Schemas/index.js';
+import {ProcessStatus, type ProcessState, SchemaSubWorkflowConfig, type SubWorkflowConfig, type ParamSpec, ParamType, type ConfigFieldHint, type WorkflowDefinition} from '../Schemas/index.js';
 import type {EntryHandler, PortDefinition, RunContext, SubprocessOptions} from '../Runtime/EntryHandler.js';
 import {ParamSpecs} from '../Runtime/ParamSpecs.js';
 import type {Params} from '../Runtime/Params.js';
@@ -13,12 +13,14 @@ export type SubprocessOutcome = {
     id: string;
     status?: ProcessStatus;
     result?: Params | null;
+    outcome?: string;
     message?: string;
 };
 
 /**
- * SubWorkflow - runs a workflow as child process (Q5) and continues on port action with its result (merged into the
- * params, or under `as`). A failed child throws (onError / retry of the entry apply).
+ * SubWorkflow - runs a workflow as child process (Q5) and continues with its result (merged into the params, or
+ * under `as`): on the port of the child's outcome (End `outcome`) when `outcomes` lists it, else on port action.
+ * A failed child throws (onError / retry of the entry apply).
  *
  * A child that stops without ending (wait, breakpoint): with a persistent runtime (ProcessEngine) the token waits for
  * event `subprocess:<child id>`; the engine resumes it with the outcome under params[SubWorkflowHandler.PARAM] and the
@@ -39,14 +41,18 @@ export class SubWorkflowHandler implements EntryHandler<SubWorkflowConfig> {
         {path: 'workflow', label: 'Workflow'},
         {path: 'version', label: 'Version'},
         {path: 'start', label: 'Start entry'},
-        {path: 'as', label: 'Result name'}
+        {path: 'as', label: 'Result name'},
+        {path: 'outcomes', label: 'Outcomes as ports'}
     ];
     public readonly docs = [
         'Runs another workflow as a child process and waits for its end.',
         '',
         'The child gets the params; its result is merged into the params or stored as *Result name*.',
         '',
-        '**Ports:** `action`. A failed child fails this entry (*On error* and *Retry* apply).'
+        'With *Outcomes as ports* every listed outcome of the child (the *Outcome* of the End it reached) gets a port of its',
+        'own; a child that ends elsewhere continues on `action`.',
+        '',
+        '**Ports:** `action`, one per outcome. A failed child fails this entry (*On error* and *Retry* apply).'
     ].join('\n');
 
     /**
@@ -58,19 +64,45 @@ export class SubWorkflowHandler implements EntryHandler<SubWorkflowConfig> {
         return `subprocess:${childId}`;
     }
 
-    public outputs(): readonly PortDefinition[] {
-        return [{name: Ports.ACTION}];
+    /**
+     * Outcomes of a workflow: the distinct End outcomes, in the order of the entries (for the config form).
+     * @param {WorkflowDefinition} definition
+     * @returns {string[]}
+     */
+    public static outcomesOf(definition: WorkflowDefinition): string[] {
+        const outcomes: string[] = [];
+
+        for (const entry of definition.entries) {
+            const outcome = entry.type === 'End' ? (entry.config as {outcome?: unknown;}).outcome : undefined;
+
+            if (typeof outcome === 'string' && outcome !== '' && !outcomes.includes(outcome)) {
+                outcomes.push(outcome);
+            }
+        }
+
+        return outcomes;
+    }
+
+    public outputs(config: SubWorkflowConfig): readonly PortDefinition[] {
+        const ports: PortDefinition[] = [{name: Ports.ACTION}];
+
+        for (const outcome of config.outcomes ?? []) {
+            if (outcome !== '' && !ports.some((p: PortDefinition): boolean => p.name.toLowerCase() === outcome.toLowerCase())) {
+                ports.push({name: outcome, label: outcome});
+            }
+        }
+
+        return ports;
     }
 
     /**
      * The child result under `as`; merged into the params without (its keys are not known here).
      * @param {SubWorkflowConfig} config
      * @param {readonly ParamSpec[]} input
-     * @param {string} port
      * @returns {ParamSpec[]}
      */
-    public params(config: SubWorkflowConfig, input: readonly ParamSpec[], port: string): ParamSpec[] {
-        if (port !== Ports.ACTION || config.as === undefined || config.as === '') {
+    public params(config: SubWorkflowConfig, input: readonly ParamSpec[]): ParamSpec[] {
+        if (config.as === undefined || config.as === '') {
             return [...input];
         }
 
@@ -89,7 +121,7 @@ export class SubWorkflowHandler implements EntryHandler<SubWorkflowConfig> {
 
             delete rest[SubWorkflowHandler.PARAM];
 
-            return this._finish(rest, config, pending.id, pending.status, pending.result ?? null, pending.message);
+            return this._finish(rest, config, pending.id, pending.status, pending.result ?? null, pending.message, pending.outcome);
         }
 
         const options: SubprocessOptions = {};
@@ -114,7 +146,7 @@ export class SubWorkflowHandler implements EntryHandler<SubWorkflowConfig> {
             const stop = child.tokens.find((t: ProcessState['tokens'][number]): boolean => t.stop !== null)?.stop;
             const message = stop ? `${stop.reason}${stop.message === undefined ? '' : ` ${stop.message}`}` : undefined;
 
-            return this._finish(params, config, child.id, child.status, child.result, message);
+            return this._finish(params, config, child.id, child.status, child.result, message, child.outcome);
         };
 
         const child = ctx.subprocess(config.workflow, params, options);
@@ -130,16 +162,19 @@ export class SubWorkflowHandler implements EntryHandler<SubWorkflowConfig> {
      * @param {ProcessStatus} status
      * @param {Params|null} result
      * @param {string} message
+     * @param {string} outcome End outcome of the child
      * @returns {StepResult}
      */
-    protected _finish(params: Params, config: SubWorkflowConfig, id: string, status: ProcessStatus, result: Params | null, message?: string): StepResult {
+    protected _finish(params: Params, config: SubWorkflowConfig, id: string, status: ProcessStatus, result: Params | null, message?: string, outcome?: string): StepResult {
         if (status !== ProcessStatus.ended) {
             throw new Error(`sub-process ${id} (${config.workflow}) is ${status}${message === undefined ? '' : `: ${message}`}`);
         }
 
         const data = result ?? {};
+        const lower = outcome?.toLowerCase();
+        const port = lower === undefined ? undefined : config.outcomes?.find((o: string): boolean => o.toLowerCase() === lower);
 
-        return Step.next(Ports.ACTION, config.as === undefined ? {...params, ...data} : {...params, [config.as]: data});
+        return Step.next(port ?? Ports.ACTION, config.as === undefined ? {...params, ...data} : {...params, [config.as]: data});
     }
 
 }

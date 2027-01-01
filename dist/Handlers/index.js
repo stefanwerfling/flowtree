@@ -31,4 +31,7 @@ export * from './TextHandler.js';
 export * from './UniqueHandler.js';
 export * from './UserTaskHandler.js';
 export * from './WaitHandler.js';
+export * from './AnchorHandler.js';
+export * from './JumpHandler.js';
+export * from './MaxTryHandler.js';
 //# sourceMappingURL=index.js.map

@@ -198,3 +198,51 @@ export const SchemaCounterConfig = Vts.object({
  * Type of schema CounterConfig
  */
 export type CounterConfig = ExtractSchemaResultType<typeof SchemaCounterConfig>;
+
+/**
+ * Schema of MaxTryConfig
+ * Config of MaxTry (limits how often a path is taken per process)
+ */
+export const SchemaMaxTryConfig = Vts.object({
+    max: Vts.number({description: 'Passes on port action, then port tryout'}),
+    name: Vts.optional(Vts.string({description: 'Name of the try counter (default: the entry id)'})),
+    keep: Vts.optional(Vts.boolean({description: 'Keep counting after tryout (default: start again)'})),
+    target: Vts.optional(Vts.string({description: 'Param path of the try number (optional)'})),
+}, {
+    description: 'Config of MaxTry (limits how often a path is taken per process)',
+});
+
+/**
+ * Type of schema MaxTryConfig
+ */
+export type MaxTryConfig = ExtractSchemaResultType<typeof SchemaMaxTryConfig>;
+
+/**
+ * Schema of JumpConfig
+ * Config of Jump (continues at the Anchor of the same name, no edge)
+ */
+export const SchemaJumpConfig = Vts.object({
+    anchor: Vts.string({description: 'Name of the Anchor'}),
+}, {
+    description: 'Config of Jump (continues at the Anchor of the same name, no edge)',
+});
+
+/**
+ * Type of schema JumpConfig
+ */
+export type JumpConfig = ExtractSchemaResultType<typeof SchemaJumpConfig>;
+
+/**
+ * Schema of AnchorConfig
+ * Config of Anchor (target of Jump entries)
+ */
+export const SchemaAnchorConfig = Vts.object({
+    name: Vts.string({description: 'Name, unique in the workflow'}),
+}, {
+    description: 'Config of Anchor (target of Jump entries)',
+});
+
+/**
+ * Type of schema AnchorConfig
+ */
+export type AnchorConfig = ExtractSchemaResultType<typeof SchemaAnchorConfig>;

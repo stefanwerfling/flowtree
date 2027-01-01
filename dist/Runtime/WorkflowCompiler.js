@@ -15,7 +15,11 @@ export class WorkflowCompiler {
         const errors = [];
         const warnings = [];
         const migrations = [];
-        const prepared = def.entries.map((entry, i) => WorkflowCompiler._prepare(def, entry, `entries[${i}]`, handlers, errors, migrations, warnings, options));
+        const anchors = WorkflowCompiler._anchors(def, handlers, errors);
+        const scope = {
+            anchor: (name) => anchors.get(name) ?? null
+        };
+        const prepared = def.entries.map((entry, i) => WorkflowCompiler._prepare(def, entry, `entries[${i}]`, handlers, errors, migrations, warnings, options, scope));
         const index = new Map(def.entries.map((e, i) => [e.id, i]));
         const out = def.entries.map(() => ({}));
         def.edges.forEach((edge, i) => {
@@ -111,7 +115,34 @@ export class WorkflowCompiler {
     static hash(def) {
         return WorkflowHash.of(def);
     }
-    static _prepare(def, entry, path, handlers, errors, migrations, warnings, options) {
+    static _anchors(def, handlers, errors) {
+        const anchors = new Map();
+        def.entries.forEach((entry, i) => {
+            const handler = handlers.resolve(entry.type, entry.typeVersion)?.handler;
+            if (handler?.anchor === undefined) {
+                return;
+            }
+            let name;
+            try {
+                name = handler.anchor(entry.config);
+            }
+            catch {
+                return;
+            }
+            if (name === null || name === '') {
+                return;
+            }
+            const other = anchors.get(name);
+            if (other === undefined) {
+                anchors.set(name, entry.id);
+            }
+            else {
+                errors.push({ path: `entries[${i}].config`, message: `anchor "${name}" is used by entry "${other}" too` });
+            }
+        });
+        return anchors;
+    }
+    static _prepare(def, entry, path, handlers, errors, migrations, warnings, options, scope) {
         const resolved = handlers.resolve(entry.type, entry.typeVersion);
         if (resolved === null && options.capabilities?.has(entry.type, entry.typeVersion) === true) {
             warnings.push({ path: `${path}.type`, message: `"${entry.type}" version ${entry.typeVersion} only on other nodes: config and ports not checked` });
@@ -161,7 +192,7 @@ export class WorkflowCompiler {
         const info = { workflow: def.id, id: entry.id, type: handler.type, typeVersion: handler.version, name: entry.name ?? null };
         try {
             if (handler.compile !== undefined) {
-                config = handler.compile(config, info);
+                config = handler.compile(config, info, scope);
             }
         }
         catch (e) {

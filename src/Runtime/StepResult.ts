@@ -71,7 +71,7 @@ export type WaitOptions = {
 export type StepResult =
     {kind: 'emit'; outputs: readonly Emit[]; split?: boolean; message?: string;} |
     {kind: 'wait'; wait: WaitOptions;} |
-    {kind: 'end'; params?: Params; terminate?: boolean;} |
+    {kind: 'end'; params?: Params; terminate?: boolean; outcome?: string;} |
     {kind: 'jump'; entry: string; params?: Params;};
 
 /**
@@ -117,10 +117,15 @@ export class Step {
      * End the token.
      * @param {Params} params
      * @param {boolean} terminate
+     * @param {string} [outcome] name of the outcome (a port of a calling SubWorkflow)
      * @returns {StepResult}
      */
-    public static end(params?: Params, terminate: boolean = false): StepResult {
-        return {kind: 'end', params: params, terminate: terminate};
+    public static end(params?: Params, terminate: boolean = false, outcome?: string): StepResult {
+        if (outcome === undefined || outcome === '') {
+            return {kind: 'end', params: params, terminate: terminate};
+        }
+
+        return {kind: 'end', params: params, terminate: terminate, outcome: outcome};
     }
 
     /**

@@ -59,6 +59,7 @@ export declare const SchemaStartConfig: import("vts").ObjectSchema<{
 export type StartConfig = ExtractSchemaResultType<typeof SchemaStartConfig>;
 export declare const SchemaEndConfig: import("vts").ObjectSchema<{
     terminate: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+    outcome: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
 }>;
 export type EndConfig = ExtractSchemaResultType<typeof SchemaEndConfig>;
 export declare const SchemaConditionLeaf: import("vts").ObjectSchema<{
@@ -198,6 +199,7 @@ export declare const SchemaSubWorkflowConfig: import("vts").ObjectSchema<{
     version: import("vts").OptionalSchema<import("vts").NumberSchema>;
     start: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     as: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
+    outcomes: import("vts").OptionalSchema<import("vts").ArraySchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>>;
 }>;
 export type SubWorkflowConfig = ExtractSchemaResultType<typeof SchemaSubWorkflowConfig>;
 export declare const SchemaUserTaskAssignees: import("vts").ObjectSchema<{

@@ -8,6 +8,7 @@ export type WorkflowParamsOptions = {
     start?: readonly ParamSpec[];
 };
 export declare class WorkflowParams {
+    static readonly JUMP_PORT = "jump";
     static analyze(definition: WorkflowDefinition, registry: EntryHandlerRegistry, options?: WorkflowParamsOptions): Map<string, EntryParamFlow>;
     protected static _handler(entry: EntryDefinition, registry: EntryHandlerRegistry): {
         handler: AnyEntryHandler | null;
@@ -21,4 +22,8 @@ export declare class WorkflowParams {
         handler: AnyEntryHandler | null;
         config: Record<string, unknown>;
     }, input: ParamSpec[], port: string): ParamSpec[];
+    protected static _jumps(handlers: Map<string, {
+        handler: AnyEntryHandler | null;
+        config: Record<string, unknown>;
+    }>, link: (from: string, port: string, to: string) => void): void;
 }

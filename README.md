@@ -7,7 +7,10 @@ Workflow engine for TypeScript/Node, a library for long-running business process
 - **Token runtime** (`WorkflowRuntime`): a process is plain data (`ProcessState`), parallel branches are tokens
   (split / join), stops are visible and resumable (error, wait, breakpoint, guard, missing port), limits per run and
   per process, retry / error port, sub-processes, definition versions with "adopt".
-- **Basic entries**: Start, End, NoOp, Condition, Switch, Set, Split, Join, Aggregate, Wait, SubWorkflow.
+- **Basic entries** (browser safe, params and time only): triggers Start, Schedule, ErrorTrigger; flow Condition,
+  Switch, Equal, Split, Join, Wait, SubWorkflow (with outcome ports), End, NoOp, StopError, Counter, MaxTry,
+  Anchor / Jump; fields Set, FieldTo, Aggregate, Fields, Json; lists Filter, Sort, Limit, Unique; Text, DateTime,
+  Calculate; people UserTask (see `docs/entries-roadmap.md`).
 - **Format 1 layer** (`Entry`, `EntryGroup`, `Process`): the object model ported from PHP, convertible to format 2
   (`WorkflowConverter`).
 

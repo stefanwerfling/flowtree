@@ -515,6 +515,114 @@
           "description": "Param path of the value (default: the name)"
         }
       ]
+    },
+    {
+      "unid": "431b140a-b7a6-4040-86d8-b6e0715a4d84",
+      "name": "MaxTryConfig",
+      "description": "Config of MaxTry (limits how often a path is taken per process)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 2560
+      },
+      "fields": [
+        {
+          "unid": "f2fbee67-efd9-483f-a4ed-f980b6d0e655",
+          "name": "max",
+          "type": {
+            "type": "number",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Passes on port action, then port tryout"
+        },
+        {
+          "unid": "678c2e4f-0bb4-4759-bbf2-1ddda4dba44b",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Name of the try counter (default: the entry id)"
+        },
+        {
+          "unid": "0b15aae4-05b1-4171-8af0-919f5ee4b6f4",
+          "name": "keep",
+          "type": {
+            "type": "boolean",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Keep counting after tryout (default: start again)"
+        },
+        {
+          "unid": "a506f082-edaa-497a-87f5-9b7f9ed014b2",
+          "name": "target",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Param path of the try number (optional)"
+        }
+      ]
+    },
+    {
+      "unid": "5c7aec2e-25e5-4063-b621-5c8461a0d84d",
+      "name": "JumpConfig",
+      "description": "Config of Jump (continues at the Anchor of the same name, no edge)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 2760
+      },
+      "fields": [
+        {
+          "unid": "7b342fcd-fb72-4d05-8f34-883afc759c42",
+          "name": "anchor",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Name of the Anchor"
+        }
+      ]
+    },
+    {
+      "unid": "c24dab54-7dc3-4c91-a1d2-823850077b34",
+      "name": "AnchorConfig",
+      "description": "Config of Anchor (target of Jump entries)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 2880
+      },
+      "fields": [
+        {
+          "unid": "656ecdb4-8baf-479e-ba75-1e3c847d2313",
+          "name": "name",
+          "type": {
+            "type": "string",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Name, unique in the workflow"
+        }
+      ]
     }
   ],
   "enums": [

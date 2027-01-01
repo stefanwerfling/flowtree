@@ -7,6 +7,7 @@ export const Ports = {
     FALSE: 'false',
     DEFAULT: 'default',
     ITEM: 'item',
-    EMPTY: 'empty'
+    EMPTY: 'empty',
+    TRYOUT: 'tryout'
 };
 //# sourceMappingURL=Ports.js.map

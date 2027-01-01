@@ -269,6 +269,7 @@ export const SchemaProcessState = SchemaCompiler.prepare(Vts.object({
     joins: SchemaRecordJoinState,
     stats: SchemaProcessStats,
     result: Vts.or([SchemaRecordUnknown, Vts.null()], {description: 'Params of the End reached'}),
+    outcome: Vts.optional(Vts.string({description: 'Outcome of the End reached (EndConfig.outcome)'})),
     wakeAt: Vts.or([Vts.number(), Vts.null()], {description: 'Unix ms when a waiting token or join gets due, for the scheduler'}),
     trace: Vts.optional(Vts.array(SchemaTraceRecord)),
 }, {
