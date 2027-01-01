@@ -1,6 +1,6 @@
 # Entries roadmap: more building blocks for workflows
 
-Status: E1 and E2 done (2027-01-01), E3–E4 planned. Stages executed in order. Each entry lists where it goes: **core** (flowtree,
+Status: E1–E3 done (2027-01-01), E4 planned. Stages executed in order. Each entry lists where it goes: **core** (flowtree,
 browser safe, no dependencies beyond `vts`), **node** (flowtree-node, needs the server: store, HTTP, credentials,
 users) or **plugin** (flowtree-node entry plugin, may run isolated).
 
@@ -100,6 +100,11 @@ Counter (per process; across processes via a node store hook). Each with config 
 SendEmail (SMTP credential type: host, port, TLS, user, password; to / cc / bcc, subject, text / HTML with
 placeholders, attachments from file params later; error port), Notify (message to users / groups / roles in the bell
 of flowtree-node, optional link to the process). Approval by mail stays with UserTask.
+
+Done: Notify is built into flowtree-node (table `notification`, message bell next to the task bell, live event only
+to the receiver). SendEmail is the plugin `flowtree-plugin-email` with its own small SMTP client (Node built-ins
+only: tls / starttls without downgrade / none, AUTH PLAIN or LOGIN, UTF-8 MIME, text and / or HTML with escaped
+values, bcc only in the envelope); credential type `smtp` `{host, port, security, user, password, from}`.
 
 ### E4 — database and code (plugins)
 
