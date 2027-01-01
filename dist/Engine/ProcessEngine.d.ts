@@ -6,6 +6,7 @@ import type { AdoptReport, CreateOptions, RunOptions, RuntimeOptions } from '../
 import type { CompiledWorkflow } from '../Runtime/CompiledWorkflow.js';
 import type { Params } from '../Runtime/Params.js';
 import { WorkflowRuntime } from '../Runtime/WorkflowRuntime.js';
+import { ProcessTriggers } from './ProcessTriggers.js';
 export type ProcessEngineOptions = {
     store: ProcessStore;
     queue: ExecutionQueue;
@@ -17,6 +18,7 @@ export type ProcessEngineOptions = {
 };
 export declare class ProcessEngine {
     readonly runtime: WorkflowRuntime;
+    readonly triggers: ProcessTriggers;
     protected _options: ProcessEngineOptions;
     protected _store: ProcessStore;
     protected _queue: ExecutionQueue;

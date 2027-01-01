@@ -1,0 +1,227 @@
+{
+  "schemas": [
+    {
+      "unid": "0cfc946b-0a35-466c-a14b-668ee1a3d1b5",
+      "name": "ScheduleRule",
+      "description": "One rule of a schedule: every N units or a cron expression",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 40
+      },
+      "fields": [
+        {
+          "unid": "80cf255d-05c2-466c-b2df-49f4d3d91929",
+          "name": "every",
+          "type": {
+            "type": "d4b274a3-3bbd-431f-b590-0792da0f75bf",
+            "optional": false,
+            "array": false,
+            "types": []
+          },
+          "description": "Unit (cron: the expression in cron)"
+        },
+        {
+          "unid": "bebf29a4-531e-411a-9ba2-96a3a5ffcc90",
+          "name": "interval",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Units between runs (seconds, minutes, hours, days, months; default 1)"
+        },
+        {
+          "unid": "2fb314f3-704c-443a-bf5d-6ddd6e031623",
+          "name": "second",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Second of the minute (seconds rules excluded, default 0)"
+        },
+        {
+          "unid": "0c3b13d2-a9e0-45b4-b248-cf2336fb74a7",
+          "name": "minute",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Minute of the hour (hours, days, weeks, months; default 0)"
+        },
+        {
+          "unid": "9b9eba81-cb4f-455b-b0fb-dbc6ce175570",
+          "name": "hour",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Hour of the day (days, weeks, months; default 0)"
+        },
+        {
+          "unid": "9b3d618f-e1b8-4453-9a86-f0879f599aef",
+          "name": "weekdays",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Weekdays, 0 = Sunday (weeks)"
+        },
+        {
+          "unid": "6465fffa-fbf1-49cc-972e-29af995cb68f",
+          "name": "day",
+          "type": {
+            "type": "number",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Day of the month (months, default 1; months without that day are skipped)"
+        },
+        {
+          "unid": "d86eeb49-63d6-4817-9f9e-15dde41d1d52",
+          "name": "cron",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Cron expression: [second] minute hour day month weekday"
+        }
+      ]
+    },
+    {
+      "unid": "66991bc4-943d-4294-b86e-b317fa698bc9",
+      "name": "ScheduleConfig",
+      "description": "Config of Schedule (starts a process by time rules)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 420
+      },
+      "fields": [
+        {
+          "unid": "4be35c60-933e-472a-85d4-3906712ead68",
+          "name": "rules",
+          "type": {
+            "type": "0cfc946b-0a35-466c-a14b-668ee1a3d1b5",
+            "optional": false,
+            "array": true,
+            "types": []
+          },
+          "description": "Rules, a process starts at each of them"
+        },
+        {
+          "unid": "79318ac6-2133-459e-81d0-0d919169f7fa",
+          "name": "timezone",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "IANA time zone, e.g. Europe/Berlin (default: the node)"
+        },
+        {
+          "unid": "6a3498a9-dba2-4129-8fbe-cf501d608b3c",
+          "name": "params",
+          "type": {
+            "type": "1ca53e89-51a1-422b-952c-937009aea960",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "Start params"
+        }
+      ]
+    },
+    {
+      "unid": "90b0a4a7-9c34-4e66-9c5d-6f5cad341803",
+      "name": "ErrorTriggerConfig",
+      "description": "Config of ErrorTrigger (started when a process of another workflow fails)",
+      "extend": {
+        "type": "object"
+      },
+      "pos": {
+        "x": 40,
+        "y": 700
+      },
+      "fields": [
+        {
+          "unid": "1ce2ddff-c382-4ee5-9463-cb47a039a592",
+          "name": "workflows",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": true,
+            "types": []
+          },
+          "description": "Only failures of these workflow ids (default: all other workflows)"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "unid": "d4b274a3-3bbd-431f-b590-0792da0f75bf",
+      "name": "ScheduleUnit",
+      "description": "Unit of a schedule rule",
+      "pos": {
+        "x": 420,
+        "y": 40
+      },
+      "values": [
+        {
+          "unid": "da611940-155d-443f-8472-9160196e7335",
+          "name": "seconds",
+          "value": "seconds"
+        },
+        {
+          "unid": "db0fde60-81c4-4a87-a539-2a39d58db744",
+          "name": "minutes",
+          "value": "minutes"
+        },
+        {
+          "unid": "e016d02e-d1fa-4aa7-9d4c-708549d3c51d",
+          "name": "hours",
+          "value": "hours"
+        },
+        {
+          "unid": "02480fb8-bb63-424c-941f-e6633c0821e6",
+          "name": "days",
+          "value": "days"
+        },
+        {
+          "unid": "9157af4c-3ef4-4689-8037-828b1207ec29",
+          "name": "weeks",
+          "value": "weeks"
+        },
+        {
+          "unid": "97ba331e-38b5-413e-9ebd-b37bef8edf0b",
+          "name": "months",
+          "value": "months"
+        },
+        {
+          "unid": "9a3940a8-26a7-4318-a066-c2510f2ca750",
+          "name": "cron",
+          "value": "cron"
+        }
+      ]
+    }
+  ],
+  "links": []
+}

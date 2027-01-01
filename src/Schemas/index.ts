@@ -163,6 +163,15 @@ export {
     FieldToConfig,
 } from './Entries/Legacy.js';
 export {
+    SchemaScheduleRule,
+    ScheduleRule,
+    SchemaScheduleConfig,
+    ScheduleConfig,
+    SchemaErrorTriggerConfig,
+    ErrorTriggerConfig,
+    ScheduleUnit,
+} from './Entries/Trigger.js';
+export {
     SchemaEmitOutput,
     EmitOutput,
     SchemaWaitSpec,

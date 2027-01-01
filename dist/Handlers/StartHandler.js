@@ -6,7 +6,7 @@ import { SchemaStartConfig } from '../Schemas/index.js';
 export class StartHandler {
     type = 'Start';
     version = 1;
-    category = 'flow';
+    category = 'trigger';
     start = true;
     configSchema = SchemaStartConfig;
     configHints = [

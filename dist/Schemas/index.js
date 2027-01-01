@@ -11,6 +11,7 @@ export { SchemaScopeFrame, SchemaStopError, SchemaTokenStop, SchemaTokenWait, Sc
 export { SchemaTaskOutcome, SchemaTaskAssignees, SchemaTaskFieldError, SchemaTaskInfo, SchemaTaskSubmission, TaskPriority, } from './Process/Task.js';
 export { SchemaStartConfig, SchemaEndConfig, SchemaConditionLeaf, SchemaConditionRule, SchemaConditionConfig, SchemaSwitchCase, SchemaSwitchConfig, SchemaSetConfig, SchemaSplitConfig, SchemaJoinConfig, SchemaAggregateConfig, SchemaWaitConfig, SchemaSubWorkflowConfig, SchemaUserTaskAssignees, SchemaUserTaskDue, SchemaUserTaskConfig, ConditionOperator, JoinMode, JoinMerge, JoinRest, ConditionMatch, } from './Entries/Basic.js';
 export { SchemaEqualConfig, SchemaFieldToConfig, } from './Entries/Legacy.js';
+export { SchemaScheduleRule, SchemaScheduleConfig, SchemaErrorTriggerConfig, ScheduleUnit, } from './Entries/Trigger.js';
 export { SchemaEmitOutput, SchemaWaitSpec, SchemaStepResultData, StepKind, } from './Protocol/Step.js';
 export { SchemaRemoteStepEntry, SchemaRemoteStepRequest, SchemaRemoteStepResult, SchemaRemoteSubprocessRequest, SchemaRemoteSubprocessResult, SchemaRemoteCancel, } from './Protocol/Remote.js';
 export { SchemaNodeHandlerInfo, SchemaNodeLimits, SchemaNodeHello, SchemaNodeHeartbeat, } from './Protocol/Node.js';

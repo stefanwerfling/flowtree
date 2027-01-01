@@ -3,6 +3,7 @@ import { SubWorkflowHandler } from '../Handlers/SubWorkflowHandler.js';
 import { ProcessStatus } from '../Schemas/index.js';
 import { WorkflowRuntime } from '../Runtime/WorkflowRuntime.js';
 import { EngineException } from './EngineException.js';
+import { ProcessTriggers } from './ProcessTriggers.js';
 const sleep = async (ms) => {
     await new Promise((resolve) => {
         setTimeout(resolve, ms);
@@ -10,6 +11,7 @@ const sleep = async (ms) => {
 };
 export class ProcessEngine {
     runtime;
+    triggers;
     _options;
     _store;
     _queue;
@@ -31,10 +33,12 @@ export class ProcessEngine {
                 this._spawned.set(key, list);
             }
         });
+        this.triggers = new ProcessTriggers(async (workflowId, create) => this.start(workflowId, create), this._logger, options.runtime?.now ?? Date.now);
     }
     async deploy(definition) {
         const wf = this.runtime.loadDefinition(definition);
         await this._store.saveDefinition(definition);
+        this.triggers.register(definition);
         return wf;
     }
     async start(workflowId, options = {}) {
@@ -120,12 +124,14 @@ export class ProcessEngine {
             return null;
         }
         let state;
+        let before;
         try {
             state = await this._store.load(job.processId);
             if (state === null || state.status === ProcessStatus.ended || state.status === ProcessStatus.aborted) {
                 return state;
             }
             await this._ensureLoaded(state.workflow, state.version);
+            before = state.status;
             if (state.autoAdopt) {
                 await this._ensureLoaded(state.workflow);
             }
@@ -141,6 +147,9 @@ export class ProcessEngine {
             await lease.release();
         }
         await this._notifyParent(state);
+        if (state !== null && before !== undefined && before !== ProcessStatus.failed && state.status === ProcessStatus.failed) {
+            await this.triggers.failed(state);
+        }
         return state;
     }
     async _mutate(processId, change) {

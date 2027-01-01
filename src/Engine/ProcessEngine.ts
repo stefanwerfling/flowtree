@@ -9,6 +9,7 @@ import type {CompiledWorkflow} from '../Runtime/CompiledWorkflow.js';
 import type {Params} from '../Runtime/Params.js';
 import {WorkflowRuntime} from '../Runtime/WorkflowRuntime.js';
 import {EngineException} from './EngineException.js';
+import {ProcessTriggers} from './ProcessTriggers.js';
 
 /**
  * Options of ProcessEngine.
@@ -68,6 +69,13 @@ export class ProcessEngine {
 
     public readonly runtime: WorkflowRuntime;
 
+    /**
+     * Trigger entries (Schedule, ErrorTrigger) of the deployed workflows: call triggers.tick() regularly for the
+     * schedules; failures start the ErrorTriggers by themselves. A host that loads definitions from the store
+     * registers them with triggers.register().
+     */
+    public readonly triggers: ProcessTriggers;
+
     protected _options: ProcessEngineOptions;
 
     protected _store: ProcessStore;
@@ -102,6 +110,11 @@ export class ProcessEngine {
                 this._spawned.set(key, list);
             }
         });
+        this.triggers = new ProcessTriggers(
+            async(workflowId: string, create: CreateOptions): Promise<ProcessState> => this.start(workflowId, create),
+            this._logger,
+            options.runtime?.now ?? Date.now
+        );
     }
 
     /**
@@ -113,6 +126,7 @@ export class ProcessEngine {
         const wf = this.runtime.loadDefinition(definition);
 
         await this._store.saveDefinition(definition);
+        this.triggers.register(definition);
 
         return wf;
     }
@@ -298,6 +312,8 @@ export class ProcessEngine {
         }
 
         let state: ProcessState | null;
+        // status before the run: set once the process runs
+        let before: ProcessStatus | undefined;
 
         try {
             state = await this._store.load(job.processId);
@@ -307,6 +323,7 @@ export class ProcessEngine {
             }
 
             await this._ensureLoaded(state.workflow, state.version);
+            before = state.status;
 
             if (state.autoAdopt) {
                 await this._ensureLoaded(state.workflow);
@@ -323,6 +340,11 @@ export class ProcessEngine {
         }
 
         await this._notifyParent(state);
+
+        // a process that failed in this run starts the ErrorTriggers
+        if (state !== null && before !== undefined && before !== ProcessStatus.failed && state.status === ProcessStatus.failed) {
+            await this.triggers.failed(state);
+        }
 
         return state;
     }

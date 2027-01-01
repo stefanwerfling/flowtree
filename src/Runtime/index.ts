@@ -2,6 +2,7 @@ export * from './CompiledWorkflow.js';
 export * from './CompileException.js';
 export * from './CredentialAccessor.js';
 export * from './DelegatedHandler.js';
+export * from './EntryCategories.js';
 export * from './EntryHandler.js';
 export * from './EntryHandlerRegistry.js';
 export * from './GlobalData.js';

@@ -296,6 +296,15 @@ declares, or none), `subprocess()` starts the child on the executing node.
 `Equal`/`FieldTo` keep their format 1 semantics. Helpers: `TextTemplate` (`{{params.a.b}}`, paths only) and
 `FormValidator` (`check(spec)`, `validate(spec, values)`).
 
+Triggers (E1 of `docs/entries-roadmap.md`): `Schedule` (rules every N seconds / minutes / hours / days / months,
+weekdays, or cron, in a time zone; params of the config + `schedule.at`) and `ErrorTrigger` (a failed process of another
+workflow of the same tenant; params `failed.*`). Both are fired by `ProcessTriggers` (`ProcessEngine.triggers`):
+`deploy()` registers the trigger entries of the latest version, the host calls `triggers.tick(now)` regularly for the
+schedules (missed runs are dropped), a run that fails a process starts the ErrorTriggers. Host-specific triggers such as
+the Webhook of flowtree-node live in the host. Helpers in `src/Trigger/`: `ZonedTime` (wall clock of an IANA zone via
+Intl), `CronExpression` (`[second] minute hour day month weekday`, next time in a zone, daylight saving gaps skipped),
+`ScheduleRules` (rules -> cron, `check`, `next`, `upcoming`). Groups of entry types: `EntryCategories` (display order of `EntryHandler.category`).
+
 ## 4. Compiled workflow
 
 ```ts

@@ -5,7 +5,7 @@ import { type StartConfig, type ParamSpec, type ConfigFieldHint } from '../Schem
 export declare class StartHandler implements EntryHandler<StartConfig> {
     readonly type = "Start";
     readonly version = 1;
-    readonly category = "flow";
+    readonly category = "trigger";
     readonly start = true;
     readonly configSchema: import("vts").ObjectSchema<{
         form: import("vts").OptionalSchema<import("vts").ObjectSchema<{

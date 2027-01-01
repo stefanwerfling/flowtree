@@ -2,9 +2,11 @@ import { AggregateHandler } from './AggregateHandler.js';
 import { ConditionHandler } from './ConditionHandler.js';
 import { EndHandler } from './EndHandler.js';
 import { EqualHandler } from './EqualHandler.js';
+import { ErrorTriggerHandler } from './ErrorTriggerHandler.js';
 import { FieldToHandler } from './FieldToHandler.js';
 import { JoinHandler } from './JoinHandler.js';
 import { NoOpHandler } from './NoOpHandler.js';
+import { ScheduleHandler } from './ScheduleHandler.js';
 import { SetHandler } from './SetHandler.js';
 import { SplitHandler } from './SplitHandler.js';
 import { StartHandler } from './StartHandler.js';
@@ -26,5 +28,7 @@ export const registerBasicHandlers = (registry) => registry
     .register(new SubWorkflowHandler())
     .register(new UserTaskHandler())
     .register(new EqualHandler())
-    .register(new FieldToHandler());
+    .register(new FieldToHandler())
+    .register(new ScheduleHandler())
+    .register(new ErrorTriggerHandler());
 //# sourceMappingURL=BasicHandlers.js.map

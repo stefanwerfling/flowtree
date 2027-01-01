@@ -46,43 +46,47 @@ the Webhook has a path (with `:params`), a method, auth (none / header / basic /
 operations (add, subtract, extract part, format, current date, time between, round); Send Email uses a reusable SMTP
 credential; the Code node runs once for all items or once per item with a timeout, without file system or network.
 
-## 3. Groups
+## 3. Groups and where the entries go
 
-One category key per entry type (`EntryHandler.category`), shown in this order in the palette and the node picker;
-start entries are listed under "Triggers" whatever their category. Labels are translated in the node UI.
+The rule of `docs/architecture.md` §1: flowtree holds the **basic entries** — those that work on params, time and
+the engine alone, in any TypeScript host and in the browser. Everything that needs a server (HTTP routes, users,
+shared store) is built into **flowtree-node**; integrations with outside systems (mail server, database, code
+sandbox) are **flowtree-node plugins** like HttpRequest, so they can run isolated and stay optional.
 
-| Key | Label | Entries (existing, **new**) |
-|---|---|---|
-| `trigger` | Triggers | Start, **Schedule**, **Webhook**, **ErrorTrigger** |
-| `flow` | Flow | Condition, Switch, Equal, Split, Join, Wait, SubWorkflow, End, NoOp, **StopError**, **Counter** |
-| `data` | Fields | Set, FieldTo, Aggregate, **Fields** (rename / remove / keep), **Json** |
-| `list` | Lists | **Filter**, **Sort**, **Limit**, **Unique** |
-| `text` | Text | **Text** (part between, replace, case, trim, regex match / extract, split / join) |
-| `date` | Date & time | **DateTime** (now, add, subtract, format, parts, between, round, weekday / holiday info) |
-| `math` | Math | **Calculate** (formula with params, no code) |
-| `human` | People | UserTask |
-| `message` | Messages | **SendEmail**, **Notify** |
-| `integration` | Integration | HttpRequest, **RespondWebhook**, **Sql** |
-| `code` | Code | **Code** |
+One category key per entry type (`EntryHandler.category`, `EntryCategories`), shown in this order in the palette and
+the node picker; start entries are listed under "Triggers" whatever their category. Labels are translated in the node UI.
+
+| Key | Label | core (flowtree) | node (built in) | plugin |
+|---|---|---|---|---|
+| `trigger` | Triggers | Start, **Schedule**, **ErrorTrigger** | **Webhook** | |
+| `flow` | Flow | Condition, Switch, Equal, Split, Join, Wait, SubWorkflow, End, NoOp, **StopError**, **Counter** (per process) | **Counter** across processes | |
+| `data` | Fields | Set, FieldTo, Aggregate, **Fields** (rename / remove / keep), **Json** | | |
+| `list` | Lists | **Filter**, **Sort**, **Limit**, **Unique** | | |
+| `text` | Text | **Text** (part between, replace, case, trim, regex match / extract, split / join) | | |
+| `date` | Date & time | **DateTime** (now, add, subtract, format, parts, between, round, weekday / holiday info) | | |
+| `math` | Math | **Calculate** (formula with params, no code) | | |
+| `human` | People | UserTask | | |
+| `message` | Messages | | **Notify** (bell of users / groups / roles) | **SendEmail** (SMTP) |
+| `integration` | Integration | | **RespondWebhook** | HttpRequest, **Sql** |
+| `code` | Code | | | **Code** (JavaScript in a worker) |
 
 ## 4. Stages
 
 ### E1 — groups and triggers
 
-- core: category order and keys (`EntryCategories`), `Schedule` and `Webhook` start entries (config checked by the
-  compiler: rules, cron syntax, path, method), `RespondWebhook` (passes a status, headers and body to the caller and
-  goes on), `ErrorTrigger` start entry (gets the failed process: id, workflow, entry, error).
-- node: `TriggerService` — on deploy and at start it reads the latest version of every workflow and registers
-  - schedules: one cluster-exclusive job checks due rules every few seconds, starts the process (trigger source
-    `schedule`), skips a run missed while the node was down (no catch-up storm);
-  - webhooks: `ANY /hook/<workflow>/<path>` without login, auth by header token or basic auth from a credential, body /
-    query / headers / route params as start params, response immediately (202 + process id), when the process ends or
-    waits (timeout), or by `RespondWebhook`; size limit, rate limit per hook;
-  - error triggers: a failed process starts the workflows with an ErrorTrigger (not for themselves).
+- core: category order and keys (`EntryCategories`), `Schedule` and `ErrorTrigger` start entries (config checked by
+  the compiler: rules, cron syntax, time zone), `ProcessTriggers` in the ProcessEngine: registers the triggers of the
+  latest versions on deploy, `tick()` starts due schedules (missed runs dropped), a failed process starts the
+  ErrorTriggers of other workflows of its tenant.
+- node: a cluster-exclusive job calls `triggers.tick()` every second, the trigger entries of all latest versions are
+  registered at start and on every new version (cluster event); built-in entries `Webhook` (path with `:params`,
+  method, auth by header token or basic auth from a credential, request as start params, answer immediately / when
+  the process ends or waits / by `RespondWebhook`, size and rate limit) and `RespondWebhook`; route
+  `ANY /hook/<workflow>/<path>` without login.
 - node UI: palette / picker groups in order with labels, trigger config forms (rule list like n8n, cron with a
   readable preview of the next runs; webhook URL with copy button), "active triggers" on the workflow list.
 
-### E2 — lists and data (core)
+### E2 — lists and data (core; Counter across processes in the node)
 
 Filter (rules like Condition, kept / removed ports), Sort (keys, direction, numbers / texts / dates), Limit (first /
 last n), Unique (by fields), Fields (rename, remove, keep only), Json (parse text, to text), Text, DateTime (ISO
@@ -90,13 +94,13 @@ strings and Unix ms, timezone, German holidays as in the PHP original), Calculat
 brackets, min / max / round / abs, params as variables; error port), StopError (fails the token with a message),
 Counter (per process; across processes via a node store hook). Each with config form hints, docs and port params.
 
-### E3 — messages (node)
+### E3 — messages (Notify in the node, SendEmail as plugin)
 
 SendEmail (SMTP credential type: host, port, TLS, user, password; to / cc / bcc, subject, text / HTML with
 placeholders, attachments from file params later; error port), Notify (message to users / groups / roles in the bell
 of flowtree-node, optional link to the process). Approval by mail stays with UserTask.
 
-### E4 — database and code
+### E4 — database and code (plugins)
 
 Sql (plugin, isolated by default: MariaDB / MySQL credential, parameterised queries only, rows as a list, affected
 rows, timeout, max rows), Code (JavaScript in a worker thread per run: timeout, memory limit, no file system, network
