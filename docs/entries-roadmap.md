@@ -1,6 +1,6 @@
 # Entries roadmap: more building blocks for workflows
 
-Status: E1–E3 done (2027-01-01), E4 planned. Stages executed in order. Each entry lists where it goes: **core** (flowtree,
+Status: E1–E4 done (2027-01-01). Stages executed in order. Each entry lists where it goes: **core** (flowtree,
 browser safe, no dependencies beyond `vts`), **node** (flowtree-node, needs the server: store, HTTP, credentials,
 users) or **plugin** (flowtree-node entry plugin, may run isolated).
 
@@ -111,6 +111,13 @@ values, bcc only in the envelope); credential type `smtp` `{host, port, security
 Sql (plugin, isolated by default: MariaDB / MySQL credential, parameterised queries only, rows as a list, affected
 rows, timeout, max rows), Code (JavaScript in a worker thread per run: timeout, memory limit, no file system, network
 or `require`; gets the params, returns params or a list; console output into the run trace).
+
+Done: both are plugins of flowtree-node that ask to be isolated by default. Sql (`flowtree-plugin-sql`, mysql2):
+placeholders always bound (lists for IN, placeholders in quotes refused), rows streamed up to maxRows, read only
+transactions. Code (`flowtree-plugin-code`): a new Node.js process per run instead of a worker thread (the
+permission model works per process): no file system, child processes, workers or code generation from strings,
+empty environment, heap and time limit, and a vm context without any host object. Console output goes into the run
+trace through `Step.next(port, params, message)` (core).
 
 ## 5. Rules
 
