@@ -50,7 +50,7 @@ export declare class WorkflowRuntime {
     protected _guard(r: RunState, now: number): [StopReason, string] | null;
     protected _apply(r: RunState, token: Token, le: LoadedEntry, result: StepResult, t0: number): Token[];
     protected _after(r: RunState, le: LoadedEntry, produced: Token[]): Token[];
-    protected _emit(r: RunState, token: Token, le: LoadedEntry, outputs: readonly Emit[], split: boolean, kind: string, t0: number): Token[];
+    protected _emit(r: RunState, token: Token, le: LoadedEntry, outputs: readonly Emit[], split: boolean, kind: string, t0: number, message?: string): Token[];
     protected _place(r: RunState, token: Token, target: CompiledTarget, params: Params, scope: ScopeFrame[], isNew: boolean): Token[];
     protected _joinArrive(r: RunState, token: Token, le: LoadedEntry): Token[];
     protected _joinDecide(r: RunState, key: string, js: JoinState, le: LoadedEntry, decision: JoinDecision): Token[];

@@ -29,6 +29,7 @@ export const SchemaStepResultData = SchemaCompiler.prepare(Vts.object({
     kind: Vts.enum(StepKind),
     outputs: Vts.optional(Vts.array(SchemaEmitOutput)),
     split: Vts.optional(Vts.boolean({ description: 'emit: open a split scope' })),
+    message: Vts.optional(Vts.string({ description: 'emit: note for the run trace (e.g. console output)' })),
     wait: Vts.optional(SchemaWaitSpec),
     params: Vts.optional(SchemaRecordUnknown),
     terminate: Vts.optional(Vts.boolean({ description: 'end: terminate the process' })),

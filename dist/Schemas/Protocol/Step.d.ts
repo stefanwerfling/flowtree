@@ -71,6 +71,7 @@ export declare const SchemaStepResultData: import("vts").ObjectSchema<{
         params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
     }>>>;
     split: import("vts").OptionalSchema<import("vts").BooleanSchema>;
+    message: import("vts").OptionalSchema<import("vts").StringSchema<import("vts").StringSchemaOptions>>;
     wait: import("vts").OptionalSchema<import("vts").ObjectSchema<{
         params: import("vts").OptionalSchema<import("vts").Object2Schema<import("vts").StringSchema<import("vts").StringSchemaOptions>, import("vts").UnknownSchema>>;
         until: import("vts").OptionalSchema<import("vts").NumberSchema>;

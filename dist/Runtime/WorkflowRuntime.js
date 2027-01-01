@@ -679,7 +679,7 @@ export class WorkflowRuntime {
     _apply(r, token, le, result, t0) {
         switch (result.kind) {
             case 'emit':
-                return this._emit(r, token, le, result.outputs, result.split === true, 'emit', t0);
+                return this._emit(r, token, le, result.outputs, result.split === true, 'emit', t0, result.message);
             case 'wait': {
                 const { wait } = result;
                 if (wait.params !== undefined) {
@@ -726,7 +726,7 @@ export class WorkflowRuntime {
         }
         return produced;
     }
-    _emit(r, token, le, outputs, split, kind, t0) {
+    _emit(r, token, le, outputs, split, kind, t0, message) {
         const pairs = [];
         const missing = [];
         const ports = [];
@@ -748,7 +748,7 @@ export class WorkflowRuntime {
         }
         if (r.trace !== null) {
             const first = pairs[0]?.params;
-            this._trace(r, token, le, kind, t0, undefined, ports, pairs.every((p) => p.params === first) ? first : undefined);
+            this._trace(r, token, le, kind, t0, message, ports, pairs.every((p) => p.params === first) ? first : undefined);
         }
         if (!split && pairs.length === 1) {
             return this._place(r, token, pairs[0].target, pairs[0].params, token.scope, false);

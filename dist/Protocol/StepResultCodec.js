@@ -11,6 +11,9 @@ export class StepResultCodec {
                 if (result.split === true) {
                     data.split = true;
                 }
+                if (result.message !== undefined) {
+                    data.message = result.message;
+                }
                 return data;
             }
             case 'wait':
@@ -53,7 +56,9 @@ export class StepResultCodec {
                 if (data.outputs === undefined) {
                     throw new Error('step result emit without outputs');
                 }
-                return { kind: 'emit', outputs: data.outputs, split: data.split === true };
+                return data.message === undefined ?
+                    { kind: 'emit', outputs: data.outputs, split: data.split === true } :
+                    { kind: 'emit', outputs: data.outputs, split: data.split === true, message: data.message };
             case StepKind.wait: {
                 const wait = { ...data.wait ?? {} };
                 return { kind: 'wait', wait: wait };

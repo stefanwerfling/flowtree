@@ -1102,7 +1102,7 @@ export class WorkflowRuntime {
     protected _apply(r: RunState, token: Token, le: LoadedEntry, result: StepResult, t0: number): Token[] {
         switch (result.kind) {
             case 'emit':
-                return this._emit(r, token, le, result.outputs, result.split === true, 'emit', t0);
+                return this._emit(r, token, le, result.outputs, result.split === true, 'emit', t0, result.message);
 
             case 'wait': {
                 const {wait} = result;
@@ -1180,10 +1180,11 @@ export class WorkflowRuntime {
      * @param {Emit[]} outputs
      * @param {boolean} split
      * @param {string} kind trace kind
+     * @param {string} [message] note of the step for the trace
      * @param {number} t0
      * @returns {Token[]}
      */
-    protected _emit(r: RunState, token: Token, le: LoadedEntry, outputs: readonly Emit[], split: boolean, kind: string, t0: number): Token[] {
+    protected _emit(r: RunState, token: Token, le: LoadedEntry, outputs: readonly Emit[], split: boolean, kind: string, t0: number, message?: string): Token[] {
         const pairs: {target: CompiledTarget; params: Params;}[] = [];
         const missing: string[] = [];
         const ports: string[] = [];
@@ -1212,7 +1213,7 @@ export class WorkflowRuntime {
         if (r.trace !== null) {
             // output only when every target gets the same params (a move or a fan-out, not a split of items)
             const first = pairs[0]?.params;
-            this._trace(r, token, le, kind, t0, undefined, ports, pairs.every((p): boolean => p.params === first) ? first : undefined);
+            this._trace(r, token, le, kind, t0, message, ports, pairs.every((p): boolean => p.params === first) ? first : undefined);
         }
 
         if (!split && pairs.length === 1) {

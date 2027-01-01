@@ -21,7 +21,7 @@ All new files live in `src/Schemas/` (generated), `src/Model/`, `src/Runtime/`, 
   scheduler when the process is due (ready / auto-resume tokens = now, waits, join timeouts).
 - **Ports**: the default output port is `action` (format 1 link name), constants in `Ports`. Implicit ports: `error`
   (`settings.onError: 'port'`), `timeout` (`settings.deadline`: when it passed, the entry is skipped on `timeout`).
-- **Step builders**: `Step.next(port = 'action', params?)`, `Step.split(...emits)` (always opens a split scope, also
+- **Step builders**: `Step.next(port = 'action', params?, message?)` (message: a note in the trace record of the step, e.g. console output), `Step.split(...emits)` (always opens a split scope, also
   for one output), `Step.wait({until?, event?, port?, timeoutPort?, params?})`, `Step.end(params?, terminate?)`,
   `Step.jump(entry, params?)`. One output with several edges = implicit split.
 - **Handlers**: `start: true` marks trigger entries (compile error "no start entry" otherwise); `compile()` returns the

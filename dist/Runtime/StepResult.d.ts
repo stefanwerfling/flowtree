@@ -17,6 +17,7 @@ export type StepResult = {
     kind: 'emit';
     outputs: readonly Emit[];
     split?: boolean;
+    message?: string;
 } | {
     kind: 'wait';
     wait: WaitOptions;
@@ -30,7 +31,7 @@ export type StepResult = {
     params?: Params;
 };
 export declare const Step: {
-    next: (port?: string, params?: Params) => StepResult;
+    next: (port?: string, params?: Params, message?: string) => StepResult;
     split: (...outputs: Emit[]) => StepResult;
     wait: (wait?: WaitOptions) => StepResult;
     end: (params?: Params, terminate?: boolean) => StepResult;

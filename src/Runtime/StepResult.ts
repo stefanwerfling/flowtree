@@ -62,13 +62,14 @@ export type WaitOptions = {
 
 /**
  * Result of a step.
- * - emit: one output moves the token, several outputs (or `split`) create one token per target (parallel split)
+ * - emit: one output moves the token, several outputs (or `split`) create one token per target (parallel split);
+ *   `message` is a note for the run trace (e.g. console output of a Code entry)
  * - wait: the token stops with reason wait (time and/or event)
  * - end: the token ends (terminate: the whole process)
  * - jump: the token moves to an entry of the workflow (EntryExceptionNext in format 1)
  */
 export type StepResult =
-    {kind: 'emit'; outputs: readonly Emit[]; split?: boolean;} |
+    {kind: 'emit'; outputs: readonly Emit[]; split?: boolean; message?: string;} |
     {kind: 'wait'; wait: WaitOptions;} |
     {kind: 'end'; params?: Params; terminate?: boolean;} |
     {kind: 'jump'; entry: string; params?: Params;};
@@ -82,9 +83,12 @@ export const Step = {
      * Continue on one port.
      * @param {string} port
      * @param {Params} params
+     * @param {string} [message] note for the run trace
      * @returns {StepResult}
      */
-    next: (port: string = Ports.ACTION, params?: Params): StepResult => ({kind: 'emit', outputs: [{port: port, params: params}]}),
+    next: (port: string = Ports.ACTION, params?: Params, message?: string): StepResult => message === undefined || message === '' ?
+        {kind: 'emit', outputs: [{port: port, params: params}]} :
+        {kind: 'emit', outputs: [{port: port, params: params}], message: message},
 
     /**
      * Continue on several outputs at once. Always opens a split scope (a following Join collects the tokens),

@@ -176,6 +176,17 @@
           "description": "emit: open a split scope"
         },
         {
+          "unid": "bde8fd14-b446-4c7e-9e6c-3e01abf1100a",
+          "name": "message",
+          "type": {
+            "type": "string",
+            "optional": true,
+            "array": false,
+            "types": []
+          },
+          "description": "emit: note for the run trace (e.g. console output)"
+        },
+        {
           "unid": "cf425b3f-0eee-4c1d-93d5-5af3e98e0aca",
           "name": "wait",
           "type": {
