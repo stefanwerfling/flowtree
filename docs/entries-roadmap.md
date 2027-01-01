@@ -1,6 +1,6 @@
 # Entries roadmap: more building blocks for workflows
 
-Status: plan (2027-01-01). Stages E1–E4, executed in order. Each entry lists where it goes: **core** (flowtree,
+Status: E1 done (2027-01-01), E2–E4 planned. Stages executed in order. Each entry lists where it goes: **core** (flowtree,
 browser safe, no dependencies beyond `vts`), **node** (flowtree-node, needs the server: store, HTTP, credentials,
 users) or **plugin** (flowtree-node entry plugin, may run isolated).
 
